@@ -1,0 +1,11 @@
+{
+  "idf.currentSetup": "G:/Espressif/frameworks/esp-idf-v5.5.4/",
+  "idf.customExtraVars": {},
+  "clangd.path": "G:\\Espressif\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin\\clangd.exe",
+  "clangd.arguments": [
+    "--background-index",
+    "--query-driver=**",
+    "--compile-commands-dir=${workspaceFolder}/CAN_GetWay/build"
+  ],
+  "cmake.sourceDirectory": "G:/CodeXProject/CAN-Gateway/esp32s3/CAN_GetWay"
+}
