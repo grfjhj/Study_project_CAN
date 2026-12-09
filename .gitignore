@@ -1,4 +1,12 @@
-#忽略的
-
-
+# 本地项目方案
 ESP32-S3与STM32双核CAN采集网关-项目方案.md
+
+# 双平台构建输出
+/esp32s3/build/
+/stm32f103/build/
+
+# 在工程目录内运行 CMake 产生的缓存
+/esp32s3/CMakeCache.txt
+/esp32s3/CMakeFiles/
+/stm32f103/CMakeCache.txt
+/stm32f103/CMakeFiles/
