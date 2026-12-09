@@ -1,1 +1,0 @@
-# Study_project_CAN
