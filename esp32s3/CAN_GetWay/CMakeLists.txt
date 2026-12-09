@@ -9,6 +9,8 @@ set(EXTRA_COMPONENT_DIRS
     "${CMAKE_CURRENT_LIST_DIR}/Protocol"
     "${CMAKE_CURRENT_LIST_DIR}/Service"
     "${CMAKE_CURRENT_LIST_DIR}/APP"
+
+    "${CMAKE_CURRENT_LIST_DIR}/../../common"
     )
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
