@@ -2,6 +2,6 @@
 
 idf_component_register(
     SRCS ""
-    INCLUDE_DIRS "include"
-    PRIV_REQUIRES 
+    INCLUDE_DIRS "INC"
+    REQUIRES common 
 )
