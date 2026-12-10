@@ -1,0 +1,39 @@
+#ifndef CAN_ID_H
+#define CAN_ID_H
+
+#include "project_types.h"
+
+#define CAN_STD_ID_MAX              ((CanId_t)0x7FFU)
+#define CAN_ID_F103_NODE            0x01U
+#define CAN_ID_FUNCTION_SHIFT       7U
+
+
+/* 标准 ID 的位 10～7 为功能码，位 6～0 为采集节点号。 */
+#define CAN_FUNCTION_CONFIG_REQUEST  0x01U
+#define CAN_FUNCTION_CONFIG_RESPONSE 0x02U
+#define CAN_FUNCTION_HEARTBEAT       0x03U
+#define CAN_FUNCTION_SAMPLE          0x04U
+#define CAN_FUNCTION_DIAG_REQUEST    0x0EU
+#define CAN_FUNCTION_DIAG_RESPONSE   0x0FU
+
+/* 上行和下行均使用 F103 的节点号。 */
+#define CAN_ID_CONFIG_REQUEST \
+    ((CanId_t)((CAN_FUNCTION_CONFIG_REQUEST << CAN_ID_FUNCTION_SHIFT) | CAN_ID_F103_NODE))
+
+#define CAN_ID_CONFIG_RESPONSE \
+    ((CanId_t)((CAN_FUNCTION_CONFIG_RESPONSE << CAN_ID_FUNCTION_SHIFT) | CAN_ID_F103_NODE))
+
+#define CAN_ID_HEARTBEAT \
+    ((CanId_t)((CAN_FUNCTION_HEARTBEAT << CAN_ID_FUNCTION_SHIFT) | CAN_ID_F103_NODE))
+
+#define CAN_ID_SAMPLE \
+    ((CanId_t)((CAN_FUNCTION_SAMPLE << CAN_ID_FUNCTION_SHIFT) | CAN_ID_F103_NODE))
+
+/* 诊断报文预留 ID，DLC 和载荷格式由诊断阶段定义。 */
+#define CAN_ID_DIAG_REQUEST \
+    ((CanId_t)((CAN_FUNCTION_DIAG_REQUEST << CAN_ID_FUNCTION_SHIFT) | CAN_ID_F103_NODE))
+
+#define CAN_ID_DIAG_RESPONSE \
+    ((CanId_t)((CAN_FUNCTION_DIAG_RESPONSE << CAN_ID_FUNCTION_SHIFT) | CAN_ID_F103_NODE))
+
+#endif /* CAN_ID_H */

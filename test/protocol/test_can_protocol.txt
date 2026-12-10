@@ -1,0 +1,46 @@
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+
+#include "can_protocol.h"
+
+static void test_sample_known_vector(void)
+{
+    /* 直接抄协议表的固定向量，作为编码的预期值和解码的输入。 */
+    const CanFrame_t expected_frame = {
+        .id = 0x201U,
+        .len = 8U,
+        .data = {0x34, 0x12, 0xFF, 0x0F, 0x78, 0x56, 0x34, 0x12}
+    };
+
+    const CanSample_t input = {
+        .sequence = 0x1234U,
+        .value = 4095U,
+        .uptime_ms = 0x12345678U
+    };
+
+    /* 测编码：从业务字段生成报文，逐项对照协议表。 */
+    CanFrame_t encoded = {0};
+    ProjectError_t result = can_protocol_encode_sample(&input, &encoded);
+
+    assert(result == PROJECT_OK);
+    assert(encoded.id == expected_frame.id);
+    assert(encoded.len == expected_frame.len);
+    assert(memcmp(encoded.data, expected_frame.data, expected_frame.len) == 0);
+
+    /* 测解码：直接喂固定报文，检查还原出的三个字段。 */
+    CanSample_t decoded = {0};
+    result = can_protocol_decode_sample(&expected_frame, &decoded);
+
+    assert(result == PROJECT_OK);
+    assert(decoded.sequence == input.sequence);
+    assert(decoded.value == input.value);
+    assert(decoded.uptime_ms == input.uptime_ms);
+}
+
+int main(void)
+{
+    test_sample_known_vector();
+    puts("PASS: sample known vector");
+    return 0;
+}
