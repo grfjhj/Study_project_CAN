@@ -53,12 +53,16 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Platform/SRC/platform_log.c
+    Device/SRC/sample.c
+    APP/SRC/sample_pipeline.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     Platform/INC
+    Device/INC
+    APP/INC
 )
 
 # Add project symbols (macros)
@@ -81,6 +85,7 @@ set(GATEWAY_COMMON_DIR "${CMAKE_CURRENT_LIST_DIR}/../../common")
 
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     "${GATEWAY_COMMON_DIR}/src/can_protocol.c"
+    "${GATEWAY_COMMON_DIR}/src/ring_buffer.c"
 )
 
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
