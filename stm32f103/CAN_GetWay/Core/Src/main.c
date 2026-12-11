@@ -5,6 +5,9 @@
 #include "task.h"
 #include "sample_pipeline.h"
 
+
+#include "bsp_can.h"
+
 ADC_HandleTypeDef hadc1;
 
 CAN_HandleTypeDef hcan;
@@ -35,6 +38,13 @@ int main(void)
   MX_ADC1_Init();
   MX_CAN_Init();
   MX_USART1_UART_Init();
+
+  if (BSP_CAN_Init() != PROJECT_OK)
+  {
+    Platform_LogInfo("F103", "CAN filter init failed");
+    Error_Handler();
+  }
+
 
   if (!sample_pipeline_start())
   {
