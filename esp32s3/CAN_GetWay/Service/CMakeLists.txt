@@ -1,7 +1,8 @@
 # Service/CMakeLists.txt
 
 idf_component_register(
-    SRCS ""
+    SRCS "SRC/service_can.c"
     INCLUDE_DIRS "INC"
-    PRIV_REQUIRES 
+    REQUIRES common
+    PRIV_REQUIRES BSP Platform freertos
 )

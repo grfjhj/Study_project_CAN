@@ -15,10 +15,25 @@
 
 
 #include "platform_log.h"
-#include "sample_source.h"
+
+#include "service_can.h"
 
 void app_main(void)
 {
+    ProjectError_t ret;
+
+    /* 1. 系统启动日志 */
     Platform_LogInfo("APP", "ESP32-S3 startup complete");
+
+    /* 2. 启动 CAN 服务 */
+    ret = Service_CAN_Start();
+
+    if (ret != PROJECT_OK)
+    {
+        Platform_LogInfo("APP", "CAN service start failed");
+        return;
+    }
+
+    Platform_LogInfo("APP", "CAN service started successfully");
     
 }
