@@ -81,6 +81,74 @@ static void test_overwrite_oldest(void)
     assert(buffer.dropped == 2);
 }
 
+enum { TRY_CAPACITY = 4 };
+
+static void fill_with_try_push(RingBuffer *buffer, uint32_t *storage)
+{
+    ring_buffer_init(buffer, storage, sizeof(storage[0]), TRY_CAPACITY);
+    for (uint32_t i = 1; i <= TRY_CAPACITY; ++i) {
+        uint32_t value = 10 * i;
+        bool success = ring_buffer_try_push(buffer, &value);
+        assert(success);
+        assert(buffer->count == i);
+        assert(buffer->dropped == 0);
+    }
+    assert(ring_buffer_is_full(buffer));
+}
+
+static void expect_rejected_u32(RingBuffer *buffer, uint32_t value)
+{
+    const RingBuffer before = *buffer;
+    bool success = ring_buffer_try_push(buffer, &value);
+    assert(!success);
+    assert(buffer->read_pos == before.read_pos);
+    assert(buffer->write_pos == before.write_pos);
+    assert(buffer->count == before.count);
+    assert(buffer->dropped == before.dropped);
+}
+
+static void test_try_push_full(void)
+{
+    uint32_t storage[TRY_CAPACITY];
+    RingBuffer buffer;
+    fill_with_try_push(&buffer, storage);
+
+    expect_rejected_u32(&buffer, 50);
+    expect_rejected_u32(&buffer, 60);
+
+    expect_pop_u32(&buffer, 10);
+    expect_pop_u32(&buffer, 20);
+    expect_pop_u32(&buffer, 30);
+    expect_pop_u32(&buffer, 40);
+    assert(ring_buffer_is_empty(&buffer));
+    assert(buffer.dropped == 0);
+}
+
+static void test_try_push_recovery(void)
+{
+    uint32_t storage[TRY_CAPACITY];
+    RingBuffer buffer;
+    fill_with_try_push(&buffer, storage);
+
+    expect_rejected_u32(&buffer, 50);
+    expect_pop_u32(&buffer, 10);
+    assert(!ring_buffer_is_full(&buffer));
+
+    uint32_t value = 50;
+    bool success = ring_buffer_try_push(&buffer, &value);
+    assert(success);
+    assert(ring_buffer_is_full(&buffer));
+    assert(buffer.dropped == 0);
+    expect_rejected_u32(&buffer, 60);
+
+    expect_pop_u32(&buffer, 20);
+    expect_pop_u32(&buffer, 30);
+    expect_pop_u32(&buffer, 40);
+    expect_pop_u32(&buffer, 50);
+    assert(ring_buffer_is_empty(&buffer));
+    assert(buffer.dropped == 0);
+}
+
 static void test_wraparound(void)
 {
     uint32_t storage[TEST_CAPACITY];
@@ -174,6 +242,10 @@ int main(void)
     puts("PASS: fill and read");
     test_overwrite_oldest();
     puts("PASS: overwrite oldest");
+    test_try_push_full();
+    puts("PASS: try push full");
+    test_try_push_recovery();
+    puts("PASS: try push recovery");
     test_wraparound();
     puts("PASS: wraparound");
     test_reset();

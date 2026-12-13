@@ -23,6 +23,8 @@ bool ring_buffer_is_empty(const RingBuffer *buffer);
 bool ring_buffer_is_full(const RingBuffer *buffer);
 
 void ring_buffer_push(RingBuffer *buffer, const void *element);
+/* 尝试写入记录，缓冲区满时拒绝写入 */
+bool ring_buffer_try_push(RingBuffer *buffer, const void *element);
 bool ring_buffer_pop(RingBuffer *buffer, void *output);
 
 #endif

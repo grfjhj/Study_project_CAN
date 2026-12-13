@@ -1,0 +1,548 @@
+I (50) boot: ## Label            Usage          Type ST Offset   Length
+I (57) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (70) boot:  2 factory          factory app      00 00 00010000 00100000
+I (76) boot: End of partition table
+I (80) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=08acch ( 35532) map
+I (93) esp_image: segment 1: paddr=00018af4 vaddr=3fc93a00 size=0317ch ( 12668) load
+I (97) esp_image: segment 2: paddr=0001bc78 vaddr=40374000 size=043a0h ( 17312) load
+I (106) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=16014h ( 90132) map
+I (125) esp_image: segment 4: paddr=0003603c vaddr=403783a0 size=0b62ch ( 46636) load
+I (136) esp_image: segment 5: paddr=00041670 vaddr=50000000 size=00020h (    32) load
+I (142) boot: Loaded app from partition at offset 0x10000
+I (142) boot: Disabling RNG early entropy source...
+I (153) octal_psram: vendor id    : 0x0d (AP)
+I (154) octal_psram: dev id       : 0x02 (generation 3)
+I (154) octal_psram: density      : 0x03 (64 Mbit)
+I (156) octal_psram: good-die     : 0x01 (Pass)
+I (160) octal_psram: Latency      : 0x01 (Fixed)
+I (164) octal_psram: VCC          : 0x01 (3V)
+I (168) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (173) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (178) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (183) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (188) octal_psram: DriveStrength: 0x00 (1/1)
+I (192) MSPI Timing: Enter psram timing tuning
+I (197) esp_psram: Found 8MB PSRAM device
+I (200) esp_psram: Speed: 80MHz
+I (203) cpu_start: Multicore app
+I (632) esp_psram: SPI SRAM memory test OK
+I (640) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (641) cpu_start: Pro cpu start user code
+I (641) cpu_start: cpu freq: 160000000 Hz
+I (643) app_init: Application information:
+I (646) app_init: Project name:     CAN_GetWay
+I (651) app_init: App version:      day1-7-g3660db1-dirty
+I (656) app_init: Compile time:     Dec 13 2026 21:18:44
+I (661) app_init: ELF file SHA256:  3cd12c1f7...
+I (665) app_init: ESP-IDF:          v5.5.4-dirty
+I (669) efuse_init: Min chip rev:     v0.0
+I (673) efuse_init: Max chip rev:     v0.99 
+I (677) efuse_init: Chip rev:         v0.2
+I (681) heap_init: Initializing. RAM available for dynamic allocation:
+I (687) heap_init: At 3FC97F38 len 000517D8 (325 KiB): RAM
+I (692) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (698) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (703) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (708) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (715) spi_flash: detected chip: boya
+I (718) spi_flash: flash io: dio
+I (721) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (728) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (734) main_task: Started on CPU0
+I (737) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (745) main_task: Calling app_main()
+I (748) APP: [39 ms] ESP32-S3 startup complete
+I (752) CAN_SERVICE: [44 ms] CAN RX and TX buffers initialized
+I (758) CAN_SERVICE: [50 ms] CAN initialized
+I (762) CAN_SERVICE: [53 ms] CAN controller started
+I (766) CAN_SERVICE: [58 ms] CAN controller running
+I (771) CAN_SERVICE: [62 ms] CanRxTask created
+I (771) TASK: [63 ms] Task=CanRxTask Core=1 Priority=12
+I (775) CAN_SERVICE: [67 ms] CanTxTask created
+I (780) TASK: [72 ms] Task=CanTxTask Core=1 Priority=11
+I (784) APP: [76 ms] CAN service started successfully
+I (794) TASK: [85 ms] Task=DataTask Core=0 Priority=10
+I (799) DATA: [90 ms] Count=1 Time=72ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (806) APP: [98 ms] DataTask created
+I (809) TASK: [101 ms] Task=ConfigTask Core=0 Priority=6
+I (814) CONFIG: [106 ms] Submit=1 Seq=1 ID=0x081 Period=20ms
+I (815) CAN_TX: [106 ms] Count=1 ID=0x081 DLC=5
+I (820) APP: [112 ms] ConfigTask created
+I (828) TASK: [120 ms] Task=MonitorTask Core=0 Priority=3
+I (833) APP: [125 ms] MonitorTask created
+I (837) APP: [128 ms] All tasks created successfully
+I (841) main_task: Returned from app_main()
+I (1523) DATA: [815 ms] Count=2 Time=815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (1823) TASK: [1115 ms] Task=CanRxTask Core=1 Priority=12
+I (1833) TASK: [1124 ms] Task=MonitorTask Core=0 Priority=3
+I (2522) TASK: [1814 ms] Task=DataTask Core=0 Priority=10
+I (2522) DATA: [1814 ms] Count=3 Time=1813ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (2809) TASK: [2100 ms] Task=ConfigTask Core=0 Priority=6
+I (2809) CONFIG: [2100 ms] Submit=2 Seq=2 ID=0x081 Period=20ms
+I (2809) TASK: [2100 ms] Task=CanTxTask Core=1 Priority=11
+I (2813) CAN_TX: [2105 ms] Count=2 ID=0x081 DLC=5
+I (2833) TASK: [2124 ms] Task=MonitorTask Core=0 Priority=3
+I (2922) TASK: [2214 ms] Task=CanRxTask Core=1 Priority=12
+I (3522) TASK: [2814 ms] Task=DataTask Core=0 Priority=10
+I (3523) DATA: [2814 ms] Count=4 Time=2814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (3833) TASK: [3124 ms] Task=MonitorTask Core=0 Priority=3
+I (3922) TASK: [3214 ms] Task=CanRxTask Core=1 Priority=12
+I (4523) TASK: [3815 ms] Task=DataTask Core=0 Priority=10
+I (4523) DATA: [3815 ms] Count=5 Time=3814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (4809) TASK: [4100 ms] Task=ConfigTask Core=0 Priority=6
+I (4809) CONFIG: [4100 ms] Submit=3 Seq=3 ID=0x081 Period=20ms
+I (4809) TASK: [4100 ms] Task=CanTxTask Core=1 Priority=11
+I (4813) CAN_TX: [4105 ms] Count=3 ID=0x081 DLC=5
+I (4833) TASK: [4124 ms] Task=MonitorTask Core=0 Priority=3
+I (4923) TASK: [4215 ms] Task=CanRxTask Core=1 Priority=12
+I (5523) TASK: [4815 ms] Task=DataTask Core=0 Priority=10
+I (5523) DATA: [4815 ms] Count=6 Time=4815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (5833) TASK: [5124 ms] Task=MonitorTask Core=0 Priority=3
+I (5833) D07: [5124 ms] RX n=6 min_us=29 max_us=18670 avg_us=3263 peak=1 rejected=0
+I (5834) D07: [5126 ms] TX n=3 min_us=26 max_us=4666 avg_us=3119 peak=1 rejected=0
+I (5842) D07: [5134 ms] Stack CanRxTask min_free_B=1968
+I (5846) D07: [5138 ms] Stack CanTxTask min_free_B=1864
+I (5851) D07: [5143 ms] Stack DataTask min_free_B=1872
+I (5856) D07: [5148 ms] Stack ConfigTask min_free_B=1880
+I (5861) D07: [5153 ms] Stack MonitorTask min_free_B=1856
+I (5923) TASK: [5215 ms] Task=CanRxTask Core=1 Priority=12
+I (6523) TASK: [5815 ms] Task=DataTask Core=0 Priority=10
+I (6524) DATA: [5815 ms] Count=7 Time=5815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (6809) TASK: [6100 ms] Task=ConfigTask Core=0 Priority=6
+I (6809) CONFIG: [6100 ms] Submit=4 Seq=4 ID=0x081 Period=20ms
+I (6809) TASK: [6100 ms] Task=CanTxTask Core=1 Priority=11
+I (6813) CAN_TX: [6105 ms] Count=4 ID=0x081 DLC=5
+I (6866) TASK: [6157 ms] Task=MonitorTask Core=0 Priority=3
+I (6923) TASK: [6215 ms] Task=CanRxTask Core=1 Priority=12
+I (7523) TASK: [6815 ms] Task=DataTask Core=0 Priority=10
+I (7523) DATA: [6815 ms] Count=8 Time=6815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (7866) TASK: [7157 ms] Task=MonitorTask Core=0 Priority=3
+I (7923) TASK: [7215 ms] Task=CanRxTask Core=1 Priority=12
+I (8522) DATA: [7814 ms] Count=9 Time=7814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (8809) TASK: [8100 ms] Task=ConfigTask Core=0 Priority=6
+I (8809) CONFIG: [8100 ms] Submit=5 Seq=5 ID=0x081 Period=20ms
+I (8809) TASK: [8100 ms] Task=CanTxTask Core=1 Priority=11
+I (8813) CAN_TX: [8105 ms] Count=5 ID=0x081 DLC=5
+I (8866) TASK: [8157 ms] Task=MonitorTask Core=0 Priority=3
+I (9022) TASK: [8314 ms] Task=CanRxTask Core=1 Priority=12
+I (9522) TASK: [8814 ms] Task=DataTask Core=0 Priority=10
+I (9523) DATA: [8814 ms] Count=10 Time=8814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (9866) TASK: [9157 ms] Task=MonitorTask Core=0 Priority=3
+I (10022) TASK: [9314 ms] Task=CanRxTask Core=1 Priority=12
+I (10522) TASK: [9814 ms] Task=DataTask Core=0 Priority=10
+I (10522) DATA: [9814 ms] Count=11 Time=9814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (10809) TASK: [10100 ms] Task=ConfigTask Core=0 Priority=6
+I (10809) CONFIG: [10100 ms] Submit=6 Seq=6 ID=0x081 Period=20ms
+I (10809) TASK: [10100 ms] Task=CanTxTask Core=1 Priority=11
+I (10814) CAN_TX: [10106 ms] Count=6 ID=0x081 DLC=5
+I (10866) TASK: [10157 ms] Task=MonitorTask Core=0 Priority=3
+I (10866) D07: [10157 ms] RX n=11 min_us=29 max_us=18670 avg_us=1863 peak=1 rejected=0
+I (10868) D07: [10159 ms] TX n=6 min_us=26 max_us=5187 avg_us=3979 peak=1 rejected=0
+I (10876) D07: [10167 ms] Stack CanRxTask min_free_B=1968
+I (10880) D07: [10172 ms] Stack CanTxTask min_free_B=1864
+I (10885) D07: [10177 ms] Stack DataTask min_free_B=1872
+I (10890) D07: [10182 ms] Stack ConfigTask min_free_B=1880
+I (10895) D07: [10187 ms] Stack MonitorTask min_free_B=1856
+I (10901) D07: [10193 ms] Core0 load=0.89% window_us=5033611
+I (10906) D07: [10198 ms] Core1 load=0.61% window_us=5033611
+I (11022) TASK: [10314 ms] Task=CanRxTask Core=1 Priority=12
+I (11522) TASK: [10814 ms] Task=DataTask Core=0 Priority=10
+I (11523) DATA: [10814 ms] Count=12 Time=10814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (11912) TASK: [11203 ms] Task=MonitorTask Core=0 Priority=3
+I (12022) TASK: [11314 ms] Task=CanRxTask Core=1 Priority=12
+I (12524) TASK: [11815 ms] Task=DataTask Core=0 Priority=10
+I (12524) DATA: [11816 ms] Count=13 Time=11815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (12809) TASK: [12100 ms] Task=ConfigTask Core=0 Priority=6
+I (12809) CONFIG: [12100 ms] Submit=7 Seq=7 ID=0x081 Period=20ms
+I (12809) TASK: [12100 ms] Task=CanTxTask Core=1 Priority=11
+I (12814) CAN_TX: [12106 ms] Count=7 ID=0x081 DLC=5
+I (12912) TASK: [12203 ms] Task=MonitorTask Core=0 Priority=3
+I (13024) TASK: [12316 ms] Task=CanRxTask Core=1 Priority=12
+I (13523) DATA: [12814 ms] Count=14 Time=12814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (13523) TASK: [12815 ms] Task=DataTask Core=0 Priority=10
+I (13912) TASK: [13203 ms] Task=MonitorTask Core=0 Priority=3
+I (14123) TASK: [13415 ms] Task=CanRxTask Core=1 Priority=12
+I (14523) TASK: [13815 ms] Task=DataTask Core=0 Priority=10
+I (14523) DATA: [13815 ms] Count=15 Time=13815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (14809) TASK: [14100 ms] Task=ConfigTask Core=0 Priority=6
+I (14809) CONFIG: [14100 ms] Submit=8 Seq=8 ID=0x081 Period=20ms
+I (14809) TASK: [14100 ms] Task=CanTxTask Core=1 Priority=11
+I (14814) CAN_TX: [14106 ms] Count=8 ID=0x081 DLC=5
+I (14912) TASK: [14203 ms] Task=MonitorTask Core=0 Priority=3
+I (15123) TASK: [14415 ms] Task=CanRxTask Core=1 Priority=12
+I (15522) DATA: [14814 ms] Count=16 Time=14814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (15912) TASK: [15203 ms] Task=MonitorTask Core=0 Priority=3
+I (15912) D07: [15203 ms] RX n=16 min_us=28 max_us=18670 avg_us=1325 peak=1 rejected=0
+I (15914) D07: [15205 ms] TX n=8 min_us=26 max_us=5187 avg_us=4280 peak=1 rejected=0
+I (15922) D07: [15213 ms] Stack CanRxTask min_free_B=1968
+I (15926) D07: [15218 ms] Stack CanTxTask min_free_B=1864
+I (15931) D07: [15223 ms] Stack DataTask min_free_B=1872
+I (15936) D07: [15228 ms] Stack ConfigTask min_free_B=1880
+I (15941) D07: [15233 ms] Stack MonitorTask min_free_B=1856
+I (15947) D07: [15239 ms] Core0 load=1.15% window_us=5046008
+I (15952) D07: [15244 ms] Core1 load=0.43% window_us=5046008
+I (16222) TASK: [15514 ms] Task=CanRxTask Core=1 Priority=12
+I (16523) TASK: [15815 ms] Task=DataTask Core=0 Priority=10
+I (16523) DATA: [15815 ms] Count=17 Time=15815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (16809) TASK: [16100 ms] Task=ConfigTask Core=0 Priority=6
+I (16809) CONFIG: [16100 ms] Submit=9 Seq=9 ID=0x081 Period=20ms
+I (16809) TASK: [16100 ms] Task=CanTxTask Core=1 Priority=11
+I (16814) CAN_TX: [16106 ms] Count=9 ID=0x081 DLC=5
+I (16958) TASK: [16249 ms] Task=MonitorTask Core=0 Priority=3
+I (17223) TASK: [16515 ms] Task=CanRxTask Core=1 Priority=12
+I (17523) TASK: [16815 ms] Task=DataTask Core=0 Priority=10
+I (17524) DATA: [16815 ms] Count=18 Time=16815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (17958) TASK: [17249 ms] Task=MonitorTask Core=0 Priority=3
+I (18223) TASK: [17515 ms] Task=CanRxTask Core=1 Priority=12
+I (18522) DATA: [17814 ms] Count=19 Time=17814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (18809) TASK: [18100 ms] Task=ConfigTask Core=0 Priority=6
+I (18809) CONFIG: [18100 ms] Submit=10 Seq=10 ID=0x081 Period=20ms
+I (18809) TASK: [18100 ms] Task=CanTxTask Core=1 Priority=11
+I (18814) CAN_TX: [18106 ms] Count=10 ID=0x081 DLC=5
+I (18958) TASK: [18249 ms] Task=MonitorTask Core=0 Priority=3
+I (19322) TASK: [18614 ms] Task=CanRxTask Core=1 Priority=12
+I (19523) TASK: [18814 ms] Task=DataTask Core=0 Priority=10
+I (19523) DATA: [18815 ms] Count=20 Time=18814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (19958) TASK: [19249 ms] Task=MonitorTask Core=0 Priority=3
+I (20323) TASK: [19615 ms] Task=CanRxTask Core=1 Priority=12
+I (20523) TASK: [19815 ms] Task=DataTask Core=0 Priority=10
+I (20524) DATA: [19815 ms] Count=21 Time=19815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (20809) TASK: [20100 ms] Task=ConfigTask Core=0 Priority=6
+I (20809) CONFIG: [20100 ms] Submit=11 Seq=11 ID=0x081 Period=20ms
+I (20809) TASK: [20100 ms] Task=CanTxTask Core=1 Priority=11
+I (20814) CAN_TX: [20106 ms] Count=11 ID=0x081 DLC=5
+I (20958) TASK: [20249 ms] Task=MonitorTask Core=0 Priority=3
+I (20958) D07: [20250 ms] RX n=21 min_us=28 max_us=18670 avg_us=1055 peak=1 rejected=0
+I (20960) D07: [20251 ms] TX n=11 min_us=26 max_us=5360 avg_us=4559 peak=1 rejected=0
+I (20968) D07: [20259 ms] Stack CanRxTask min_free_B=1968
+I (20972) D07: [20264 ms] Stack CanTxTask min_free_B=1864
+I (20977) D07: [20269 ms] Stack DataTask min_free_B=1872
+I (20982) D07: [20274 ms] Stack ConfigTask min_free_B=1880
+I (20988) D07: [20279 ms] Stack MonitorTask min_free_B=1856
+I (20993) D07: [20285 ms] Core0 load=1.16% window_us=5046093
+I (20998) D07: [20290 ms] Core1 load=0.61% window_us=5046093
+I (21323) TASK: [20615 ms] Task=CanRxTask Core=1 Priority=12
+I (21523) DATA: [20814 ms] Count=22 Time=20814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (22004) TASK: [21295 ms] Task=MonitorTask Core=0 Priority=3
+I (22422) TASK: [21714 ms] Task=CanRxTask Core=1 Priority=12
+I (22524) TASK: [21816 ms] Task=DataTask Core=0 Priority=10
+I (22524) DATA: [21816 ms] Count=23 Time=21816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (22809) TASK: [22100 ms] Task=ConfigTask Core=0 Priority=6
+I (22809) CONFIG: [22100 ms] Submit=12 Seq=12 ID=0x081 Period=20ms
+I (22809) TASK: [22100 ms] Task=CanTxTask Core=1 Priority=11
+I (22814) CAN_TX: [22106 ms] Count=12 ID=0x081 DLC=5
+I (23004) TASK: [22295 ms] Task=MonitorTask Core=0 Priority=3
+I (23424) TASK: [22716 ms] Task=CanRxTask Core=1 Priority=12
+I (23523) DATA: [22815 ms] Count=24 Time=22815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (24004) TASK: [23295 ms] Task=MonitorTask Core=0 Priority=3
+I (24523) TASK: [23815 ms] Task=CanRxTask Core=1 Priority=12
+I (24523) TASK: [23815 ms] Task=DataTask Core=0 Priority=10
+I (24524) DATA: [23815 ms] Count=25 Time=23815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (24809) TASK: [24100 ms] Task=ConfigTask Core=0 Priority=6
+I (24809) CONFIG: [24100 ms] Submit=13 Seq=13 ID=0x081 Period=20ms
+I (24809) TASK: [24100 ms] Task=CanTxTask Core=1 Priority=11
+I (24814) CAN_TX: [24106 ms] Count=13 ID=0x081 DLC=5
+I (25004) TASK: [24295 ms] Task=MonitorTask Core=0 Priority=3
+I (25523) TASK: [24815 ms] Task=CanRxTask Core=1 Priority=12
+I (25524) TASK: [24816 ms] Task=DataTask Core=0 Priority=10
+I (25524) DATA: [24816 ms] Count=26 Time=24816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (26004) TASK: [25295 ms] Task=MonitorTask Core=0 Priority=3
+I (26004) D07: [25295 ms] RX n=26 min_us=27 max_us=18670 avg_us=878 peak=1 rejected=0
+I (26005) D07: [25297 ms] TX n=13 min_us=26 max_us=5361 avg_us=4682 peak=1 rejected=0
+I (26014) D07: [25305 ms] Stack CanRxTask min_free_B=1968
+I (26018) D07: [25310 ms] Stack CanTxTask min_free_B=1864
+I (26023) D07: [25315 ms] Stack DataTask min_free_B=1872
+I (26028) D07: [25320 ms] Stack ConfigTask min_free_B=1880
+I (26033) D07: [25325 ms] Stack MonitorTask min_free_B=1856
+I (26039) D07: [25331 ms] Core0 load=1.30% window_us=5045894
+I (26044) D07: [25336 ms] Core1 load=0.46% window_us=5045894
+I (26524) TASK: [25816 ms] Task=DataTask Core=0 Priority=10
+I (26524) TASK: [25816 ms] Task=CanRxTask Core=1 Priority=12
+I (26524) DATA: [25816 ms] Count=27 Time=25816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (26809) TASK: [26100 ms] Task=ConfigTask Core=0 Priority=6
+I (26809) CONFIG: [26100 ms] Submit=14 Seq=14 ID=0x081 Period=20ms
+I (26809) TASK: [26100 ms] Task=CanTxTask Core=1 Priority=11
+I (26814) CAN_TX: [26106 ms] Count=14 ID=0x081 DLC=5
+I (27050) TASK: [26341 ms] Task=MonitorTask Core=0 Priority=3
+I (27524) TASK: [26816 ms] Task=DataTask Core=0 Priority=10
+I (27524) TASK: [26816 ms] Task=CanRxTask Core=1 Priority=12
+I (27524) DATA: [26816 ms] Count=28 Time=26816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (28050) TASK: [27341 ms] Task=MonitorTask Core=0 Priority=3
+I (28524) TASK: [27816 ms] Task=CanRxTask Core=1 Priority=12
+I (28524) TASK: [27816 ms] Task=DataTask Core=0 Priority=10
+I (28524) DATA: [27816 ms] Count=29 Time=27816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (28809) TASK: [28100 ms] Task=ConfigTask Core=0 Priority=6
+I (28809) CONFIG: [28100 ms] Submit=15 Seq=15 ID=0x081 Period=20ms
+I (28809) TASK: [28100 ms] Task=CanTxTask Core=1 Priority=11
+I (28814) CAN_TX: [28106 ms] Count=15 ID=0x081 DLC=5
+I (29050) TASK: [28341 ms] Task=MonitorTask Core=0 Priority=3
+I (29522) DATA: [28814 ms] Count=30 Time=28814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (29622) TASK: [28914 ms] Task=CanRxTask Core=1 Priority=12
+I (30050) TASK: [29341 ms] Task=MonitorTask Core=0 Priority=3
+I (30524) TASK: [29816 ms] Task=DataTask Core=0 Priority=10
+I (30524) DATA: [29816 ms] Count=31 Time=29816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (30624) TASK: [29916 ms] Task=CanRxTask Core=1 Priority=12
+I (30809) TASK: [30100 ms] Task=ConfigTask Core=0 Priority=6
+I (30809) CONFIG: [30100 ms] Submit=16 Seq=16 ID=0x081 Period=20ms
+I (30809) TASK: [30100 ms] Task=CanTxTask Core=1 Priority=11
+I (30814) CAN_TX: [30106 ms] Count=16 ID=0x081 DLC=5
+I (31050) TASK: [30341 ms] Task=MonitorTask Core=0 Priority=3
+I (31050) D07: [30342 ms] RX n=31 min_us=27 max_us=18670 avg_us=771 peak=1 rejected=0
+I (31051) D07: [30343 ms] TX n=16 min_us=26 max_us=5361 avg_us=4809 peak=1 rejected=0
+I (31060) D07: [30351 ms] Stack CanRxTask min_free_B=1968
+I (31064) D07: [30356 ms] Stack CanTxTask min_free_B=1864
+I (31069) D07: [30361 ms] Stack DataTask min_free_B=1824
+I (31074) D07: [30366 ms] Stack ConfigTask min_free_B=1880
+I (31079) D07: [30371 ms] Stack MonitorTask min_free_B=1856
+I (31085) D07: [30377 ms] Core0 load=1.47% window_us=5046009
+I (31090) D07: [30382 ms] Core1 load=0.64% window_us=5046009
+I (31524) TASK: [30816 ms] Task=DataTask Core=0 Priority=10
+I (31524) DATA: [30816 ms] Count=32 Time=30816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (31624) TASK: [30916 ms] Task=CanRxTask Core=1 Priority=12
+I (32096) TASK: [31387 ms] Task=MonitorTask Core=0 Priority=3
+I (32524) TASK: [31816 ms] Task=DataTask Core=0 Priority=10
+I (32524) DATA: [31816 ms] Count=33 Time=31816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (32624) TASK: [31916 ms] Task=CanRxTask Core=1 Priority=12
+I (32809) TASK: [32100 ms] Task=ConfigTask Core=0 Priority=6
+I (32809) CONFIG: [32100 ms] Submit=17 Seq=17 ID=0x081 Period=20ms
+I (32809) TASK: [32100 ms] Task=CanTxTask Core=1 Priority=11
+I (32814) CAN_TX: [32106 ms] Count=17 ID=0x081 DLC=5
+I (33096) TASK: [32387 ms] Task=MonitorTask Core=0 Priority=3
+I (33523) DATA: [32815 ms] Count=34 Time=32815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (33723) TASK: [33015 ms] Task=CanRxTask Core=1 Priority=12
+I (34096) TASK: [33387 ms] Task=MonitorTask Core=0 Priority=3
+I (34523) TASK: [33815 ms] Task=DataTask Core=0 Priority=10
+I (34523) DATA: [33815 ms] Count=35 Time=33815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (34723) TASK: [34015 ms] Task=CanRxTask Core=1 Priority=12
+I (34809) TASK: [34100 ms] Task=ConfigTask Core=0 Priority=6
+I (34809) CONFIG: [34100 ms] Submit=18 Seq=18 ID=0x081 Period=20ms
+I (34809) TASK: [34100 ms] Task=CanTxTask Core=1 Priority=11
+I (34814) CAN_TX: [34106 ms] Count=18 ID=0x081 DLC=5
+I (35096) TASK: [34387 ms] Task=MonitorTask Core=0 Priority=3
+I (35523) TASK: [34815 ms] Task=DataTask Core=0 Priority=10
+I (35524) DATA: [34815 ms] Count=36 Time=34815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (35723) TASK: [35015 ms] Task=CanRxTask Core=1 Priority=12
+I (36096) TASK: [35387 ms] Task=MonitorTask Core=0 Priority=3
+I (36096) D07: [35387 ms] RX n=36 min_us=27 max_us=18670 avg_us=690 peak=1 rejected=0
+I (36097) D07: [35389 ms] TX n=18 min_us=26 max_us=5361 avg_us=4870 peak=1 rejected=0
+I (36106) D07: [35397 ms] Stack CanRxTask min_free_B=1968
+I (36110) D07: [35402 ms] Stack CanTxTask min_free_B=1864
+I (36115) D07: [35407 ms] Stack DataTask min_free_B=1824
+I (36120) D07: [35412 ms] Stack ConfigTask min_free_B=1880
+I (36125) D07: [35417 ms] Stack MonitorTask min_free_B=1824
+I (36131) D07: [35423 ms] Core0 load=1.14% window_us=5045973
+I (36136) D07: [35428 ms] Core1 load=0.44% window_us=5045973
+I (36523) DATA: [35814 ms] Count=37 Time=35814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (36523) TASK: [35815 ms] Task=DataTask Core=0 Priority=10
+I (36723) TASK: [36015 ms] Task=CanRxTask Core=1 Priority=12
+I (36809) TASK: [36100 ms] Task=ConfigTask Core=0 Priority=6
+I (36809) CONFIG: [36100 ms] Submit=19 Seq=19 ID=0x081 Period=20ms
+I (36809) TASK: [36100 ms] Task=CanTxTask Core=1 Priority=11
+I (36814) CAN_TX: [36106 ms] Count=19 ID=0x081 DLC=5
+I (37141) TASK: [36432 ms] Task=MonitorTask Core=0 Priority=3
+I (37523) TASK: [36815 ms] Task=DataTask Core=0 Priority=10
+I (37523) DATA: [36815 ms] Count=38 Time=36815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (37723) TASK: [37015 ms] Task=CanRxTask Core=1 Priority=12
+I (38141) TASK: [37432 ms] Task=MonitorTask Core=0 Priority=3
+I (38523) TASK: [37815 ms] Task=DataTask Core=0 Priority=10
+I (38523) DATA: [37815 ms] Count=39 Time=37815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (38723) TASK: [38015 ms] Task=CanRxTask Core=1 Priority=12
+I (38809) TASK: [38100 ms] Task=ConfigTask Core=0 Priority=6
+I (38809) CONFIG: [38100 ms] Submit=20 Seq=20 ID=0x081 Period=20ms
+I (38809) TASK: [38100 ms] Task=CanTxTask Core=1 Priority=11
+I (38814) CAN_TX: [38106 ms] Count=20 ID=0x081 DLC=5
+I (39141) TASK: [38432 ms] Task=MonitorTask Core=0 Priority=3
+I (39523) DATA: [38814 ms] Count=40 Time=38814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (39523) TASK: [38815 ms] Task=DataTask Core=0 Priority=10
+I (39822) TASK: [39114 ms] Task=CanRxTask Core=1 Priority=12
+I (40141) TASK: [39432 ms] Task=MonitorTask Core=0 Priority=3
+I (40524) TASK: [39815 ms] Task=DataTask Core=0 Priority=10
+I (40524) DATA: [39816 ms] Count=41 Time=39815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (40809) TASK: [40100 ms] Task=ConfigTask Core=0 Priority=6
+I (40809) CONFIG: [40100 ms] Submit=21 Seq=21 ID=0x081 Period=20ms
+I (40809) TASK: [40100 ms] Task=CanTxTask Core=1 Priority=11
+I (40814) CAN_TX: [40106 ms] Count=21 ID=0x081 DLC=5
+I (40824) TASK: [40116 ms] Task=CanRxTask Core=1 Priority=12
+I (41141) TASK: [40432 ms] Task=MonitorTask Core=0 Priority=3
+I (41141) D07: [40432 ms] RX n=41 min_us=27 max_us=18670 avg_us=623 peak=1 rejected=0
+I (41142) D07: [40434 ms] TX n=21 min_us=26 max_us=5361 avg_us=4940 peak=1 rejected=0
+I (41151) D07: [40442 ms] Stack CanRxTask min_free_B=1968
+I (41155) D07: [40447 ms] Stack CanTxTask min_free_B=1864
+I (41160) D07: [40452 ms] Stack DataTask min_free_B=1824
+I (41165) D07: [40457 ms] Stack ConfigTask min_free_B=1880
+I (41170) D07: [40462 ms] Stack MonitorTask min_free_B=1824
+I (41176) D07: [40468 ms] Core0 load=1.20% window_us=5045003
+I (41181) D07: [40473 ms] Core1 load=0.64% window_us=5045003
+I (41523) TASK: [40815 ms] Task=DataTask Core=0 Priority=10
+I (41524) DATA: [40815 ms] Count=42 Time=40815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (41923) TASK: [41215 ms] Task=CanRxTask Core=1 Priority=12
+I (42186) TASK: [41477 ms] Task=MonitorTask Core=0 Priority=3
+I (42523) TASK: [41815 ms] Task=DataTask Core=0 Priority=10
+I (42524) DATA: [41815 ms] Count=43 Time=41815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (42809) TASK: [42100 ms] Task=ConfigTask Core=0 Priority=6
+I (42809) TASK: [42100 ms] Task=CanTxTask Core=1 Priority=11
+I (42809) CONFIG: [42100 ms] Submit=22 Seq=22 ID=0x081 Period=20ms
+I (42809) CAN_TX: [42101 ms] Count=22 ID=0x081 DLC=5
+I (42923) TASK: [42215 ms] Task=CanRxTask Core=1 Priority=12
+I (43186) TASK: [42477 ms] Task=MonitorTask Core=0 Priority=3
+I (43524) TASK: [42816 ms] Task=DataTask Core=0 Priority=10
+I (43524) DATA: [42816 ms] Count=44 Time=42816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (43924) TASK: [43216 ms] Task=CanRxTask Core=1 Priority=12
+I (44186) TASK: [43477 ms] Task=MonitorTask Core=0 Priority=3
+I (44524) DATA: [43815 ms] Count=45 Time=43815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (44809) TASK: [44100 ms] Task=ConfigTask Core=0 Priority=6
+I (44809) CONFIG: [44100 ms] Submit=23 Seq=23 ID=0x081 Period=20ms
+I (44809) TASK: [44100 ms] Task=CanTxTask Core=1 Priority=11
+I (44814) CAN_TX: [44106 ms] Count=23 ID=0x081 DLC=5
+I (45023) TASK: [44315 ms] Task=CanRxTask Core=1 Priority=12
+I (45186) TASK: [44477 ms] Task=MonitorTask Core=0 Priority=3
+I (45524) TASK: [44816 ms] Task=DataTask Core=0 Priority=10
+I (45525) DATA: [44816 ms] Count=46 Time=44816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (46024) TASK: [45316 ms] Task=CanRxTask Core=1 Priority=12
+I (46186) TASK: [45477 ms] Task=MonitorTask Core=0 Priority=3
+I (46186) D07: [45477 ms] RX n=46 min_us=25 max_us=18670 avg_us=576 peak=1 rejected=0
+I (46187) D07: [45479 ms] TX n=23 min_us=26 max_us=5361 avg_us=4752 peak=1 rejected=0
+I (46196) D07: [45487 ms] Stack CanRxTask min_free_B=1968
+I (46200) D07: [45492 ms] Stack CanTxTask min_free_B=1864
+I (46205) D07: [45497 ms] Stack DataTask min_free_B=1824
+I (46210) D07: [45502 ms] Stack ConfigTask min_free_B=1880
+I (46215) D07: [45507 ms] Stack MonitorTask min_free_B=1824
+I (46221) D07: [45512 ms] Core0 load=1.25% window_us=5044994
+I (46226) D07: [45518 ms] Core1 load=0.34% window_us=5044994
+I (46523) DATA: [45814 ms] Count=47 Time=45814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (46809) TASK: [46100 ms] Task=ConfigTask Core=0 Priority=6
+I (46809) TASK: [46101 ms] Task=CanTxTask Core=1 Priority=11
+I (46809) CONFIG: [46101 ms] Submit=24 Seq=24 ID=0x081 Period=20ms
+I (46809) CAN_TX: [46101 ms] Count=24 ID=0x081 DLC=5
+I (47123) TASK: [46415 ms] Task=CanRxTask Core=1 Priority=12
+I (47231) TASK: [46522 ms] Task=MonitorTask Core=0 Priority=3
+I (47525) TASK: [46816 ms] Task=DataTask Core=0 Priority=10
+I (47525) DATA: [46817 ms] Count=48 Time=46816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (48124) TASK: [47416 ms] Task=CanRxTask Core=1 Priority=12
+I (48231) TASK: [47522 ms] Task=MonitorTask Core=0 Priority=3
+I (48523) DATA: [47815 ms] Count=49 Time=47814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (48809) TASK: [48100 ms] Task=ConfigTask Core=0 Priority=6
+I (48809) CONFIG: [48100 ms] Submit=25 Seq=25 ID=0x081 Period=20ms
+I (48809) TASK: [48100 ms] Task=CanTxTask Core=1 Priority=11
+I (48814) CAN_TX: [48106 ms] Count=25 ID=0x081 DLC=5
+I (49223) TASK: [48515 ms] Task=CanRxTask Core=1 Priority=12
+I (49231) TASK: [48522 ms] Task=MonitorTask Core=0 Priority=3
+I (49523) TASK: [48815 ms] Task=DataTask Core=0 Priority=10
+I (49523) DATA: [48815 ms] Count=50 Time=48815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (50223) TASK: [49515 ms] Task=CanRxTask Core=1 Priority=12
+I (50231) TASK: [49522 ms] Task=MonitorTask Core=0 Priority=3
+I (50523) TASK: [49815 ms] Task=DataTask Core=0 Priority=10
+I (50523) DATA: [49815 ms] Count=51 Time=49815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (50809) TASK: [50100 ms] Task=ConfigTask Core=0 Priority=6
+I (50809) CONFIG: [50100 ms] Submit=26 Seq=26 ID=0x081 Period=20ms
+I (50809) TASK: [50100 ms] Task=CanTxTask Core=1 Priority=11
+I (50814) CAN_TX: [50106 ms] Count=26 ID=0x081 DLC=5
+I (51223) TASK: [50515 ms] Task=CanRxTask Core=1 Priority=12
+I (51231) TASK: [50522 ms] Task=MonitorTask Core=0 Priority=3
+I (51231) D07: [50522 ms] RX n=51 min_us=24 max_us=18670 avg_us=534 peak=1 rejected=0
+I (51232) D07: [50524 ms] TX n=26 min_us=26 max_us=5361 avg_us=4623 peak=1 rejected=0
+I (51241) D07: [50532 ms] Stack CanRxTask min_free_B=1968
+I (51245) D07: [50537 ms] Stack CanTxTask min_free_B=1864
+I (51250) D07: [50542 ms] Stack DataTask min_free_B=1824
+I (51255) D07: [50547 ms] Stack ConfigTask min_free_B=1880
+I (51260) D07: [50552 ms] Stack MonitorTask min_free_B=1824
+I (51266) D07: [50558 ms] Core0 load=1.21% window_us=5045000
+I (51271) D07: [50563 ms] Core1 load=0.54% window_us=5045000
+I (51523) TASK: [50815 ms] Task=DataTask Core=0 Priority=10
+I (51523) DATA: [50815 ms] Count=52 Time=50815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (52223) TASK: [51515 ms] Task=CanRxTask Core=1 Priority=12
+I (52276) TASK: [51567 ms] Task=MonitorTask Core=0 Priority=3
+I (52524) TASK: [51816 ms] Task=DataTask Core=0 Priority=10
+I (52525) DATA: [51816 ms] Count=53 Time=51816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (52809) TASK: [52100 ms] Task=ConfigTask Core=0 Priority=6
+I (52809) CONFIG: [52100 ms] Submit=27 Seq=27 ID=0x081 Period=20ms
+I (52809) TASK: [52100 ms] Task=CanTxTask Core=1 Priority=11
+I (52814) CAN_TX: [52106 ms] Count=27 ID=0x081 DLC=5
+I (53224) TASK: [52516 ms] Task=CanRxTask Core=1 Priority=12
+I (53276) TASK: [52567 ms] Task=MonitorTask Core=0 Priority=3
+I (53523) DATA: [52814 ms] Count=54 Time=52814ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (54276) TASK: [53567 ms] Task=MonitorTask Core=0 Priority=3
+I (54323) TASK: [53615 ms] Task=CanRxTask Core=1 Priority=12
+I (54524) TASK: [53816 ms] Task=DataTask Core=0 Priority=10
+I (54524) DATA: [53816 ms] Count=55 Time=53816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (54809) TASK: [54100 ms] Task=ConfigTask Core=0 Priority=6
+I (54809) CONFIG: [54100 ms] Submit=28 Seq=28 ID=0x081 Period=20ms
+I (54809) TASK: [54100 ms] Task=CanTxTask Core=1 Priority=11
+I (54814) CAN_TX: [54106 ms] Count=28 ID=0x081 DLC=5
+I (55276) TASK: [54567 ms] Task=MonitorTask Core=0 Priority=3
+I (55324) TASK: [54616 ms] Task=CanRxTask Core=1 Priority=12
+I (55523) DATA: [54815 ms] Count=56 Time=54815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (56276) TASK: [55567 ms] Task=MonitorTask Core=0 Priority=3
+I (56276) D07: [55567 ms] RX n=56 min_us=24 max_us=18670 avg_us=499 peak=1 rejected=0
+I (56277) D07: [55569 ms] TX n=28 min_us=26 max_us=5361 avg_us=4676 peak=1 rejected=0
+I (56286) D07: [55577 ms] Stack CanRxTask min_free_B=1968
+I (56290) D07: [55582 ms] Stack CanTxTask min_free_B=1864
+I (56295) D07: [55587 ms] Stack DataTask min_free_B=1824
+I (56300) D07: [55592 ms] Stack ConfigTask min_free_B=1880
+I (56305) D07: [55597 ms] Stack MonitorTask min_free_B=1824
+I (56311) D07: [55603 ms] Core0 load=1.10% window_us=5045029
+I (56316) D07: [55608 ms] Core1 load=0.44% window_us=5045029
+I (56423) TASK: [55715 ms] Task=CanRxTask Core=1 Priority=12
+I (56523) TASK: [55815 ms] Task=DataTask Core=0 Priority=10
+I (56523) DATA: [55815 ms] Count=57 Time=55815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (56809) TASK: [56100 ms] Task=ConfigTask Core=0 Priority=6
+I (56809) TASK: [56100 ms] Task=CanTxTask Core=1 Priority=11
+I (56809) CONFIG: [56100 ms] Submit=29 Seq=29 ID=0x081 Period=20ms
+I (56809) CAN_TX: [56101 ms] Count=29 ID=0x081 DLC=5
+I (57322) TASK: [56613 ms] Task=MonitorTask Core=0 Priority=3
+I (57423) TASK: [56715 ms] Task=CanRxTask Core=1 Priority=12
+I (57524) TASK: [56816 ms] Task=DataTask Core=0 Priority=10
+I (57525) DATA: [56816 ms] Count=58 Time=56816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (58322) TASK: [57613 ms] Task=MonitorTask Core=0 Priority=3
+I (58424) TASK: [57716 ms] Task=CanRxTask Core=1 Priority=12
+I (58523) DATA: [57815 ms] Count=59 Time=57815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (58809) TASK: [58100 ms] Task=ConfigTask Core=0 Priority=6
+I (58809) CONFIG: [58100 ms] Submit=30 Seq=30 ID=0x081 Period=20ms
+I (58809) TASK: [58100 ms] Task=CanTxTask Core=1 Priority=11
+I (58814) CAN_TX: [58106 ms] Count=30 ID=0x081 DLC=5
+I (59322) TASK: [58613 ms] Task=MonitorTask Core=0 Priority=3
+I (59523) TASK: [58815 ms] Task=CanRxTask Core=1 Priority=12
+I (59524) TASK: [58815 ms] Task=DataTask Core=0 Priority=10
+I (59524) DATA: [58816 ms] Count=60 Time=58815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (60322) TASK: [59613 ms] Task=MonitorTask Core=0 Priority=3
+I (60524) TASK: [59816 ms] Task=DataTask Core=0 Priority=10
+I (60524) TASK: [59816 ms] Task=CanRxTask Core=1 Priority=12
+I (60524) DATA: [59816 ms] Count=61 Time=59816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (60809) TASK: [60100 ms] Task=ConfigTask Core=0 Priority=6
+I (60809) CONFIG: [60100 ms] Submit=31 Seq=31 ID=0x081 Period=20ms
+I (60809) TASK: [60100 ms] Task=CanTxTask Core=1 Priority=11
+I (60814) CAN_TX: [60106 ms] Count=31 ID=0x081 DLC=5
+I (61322) TASK: [60613 ms] Task=MonitorTask Core=0 Priority=3
+I (61322) D07: [60613 ms] RX n=61 min_us=24 max_us=18670 avg_us=474 peak=1 rejected=0
+I (61323) D07: [60615 ms] TX n=31 min_us=26 max_us=5361 avg_us=4575 peak=1 rejected=0
+I (61332) D07: [60623 ms] Stack CanRxTask min_free_B=1968
+I (61336) D07: [60628 ms] Stack CanTxTask min_free_B=1864
+I (61341) D07: [60633 ms] Stack DataTask min_free_B=1824
+I (61346) D07: [60638 ms] Stack ConfigTask min_free_B=1880
+I (61351) D07: [60643 ms] Stack MonitorTask min_free_B=1824
+I (61357) D07: [60649 ms] Core0 load=1.45% window_us=5045998
+I (61362) D07: [60654 ms] Core1 load=0.54% window_us=5045998
+I (61523) DATA: [60815 ms] Count=62 Time=60815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (61623) TASK: [60915 ms] Task=CanRxTask Core=1 Priority=12
+I (62368) TASK: [61659 ms] Task=MonitorTask Core=0 Priority=3
+I (62524) TASK: [61815 ms] Task=DataTask Core=0 Priority=10
+I (62524) DATA: [61816 ms] Count=63 Time=61815ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (62624) TASK: [61916 ms] Task=CanRxTask Core=1 Priority=12
+I (62809) TASK: [62100 ms] Task=ConfigTask Core=0 Priority=6
+I (62809) CONFIG: [62100 ms] Submit=32 Seq=32 ID=0x081 Period=20ms
+I (62809) TASK: [62100 ms] Task=CanTxTask Core=1 Priority=11
+I (62814) CAN_TX: [62106 ms] Count=32 ID=0x081 DLC=5
+I (63368) TASK: [62659 ms] Task=MonitorTask Core=0 Priority=3
+I (63524) TASK: [62816 ms] Task=DataTask Core=0 Priority=10
+I (63524) DATA: [62816 ms] Count=64 Time=62816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (63624) TASK: [62916 ms] Task=CanRxTask Core=1 Priority=12
+I (64368) TASK: [63659 ms] Task=MonitorTask Core=0 Priority=3
+I (64524) TASK: [63816 ms] Task=DataTask Core=0 Priority=10
+I (64524) DATA: [63816 ms] Count=65 Time=63816ms ID=0x201 DLC=8 Data= 34 12 FF 0F 78 56 34 12
+I (64624) TASK: [63916 ms] Task=CanRxTask Core=1 Priority=12
+I (64809) TASK: [64100 ms] Task=ConfigTask Core=0 Priority=6
+I (64809) CONFIG: [64100 ms] Submit=33 Seq=33 ID=0x081 Period=20ms
+I (64809) TASK: [64100 ms] Task=CanTxTask Core=1 Priority=11
+I (64814) CAN_TX: [64106 ms] Count=33 ID=0x081 DLC=5
+I (65368) TASK: [64659 ms] Task=MonitorTask Core=0 Priority=3

@@ -50,6 +50,20 @@ void ring_buffer_push(RingBuffer *buffer, const void *element)
     buffer->write_pos = next_position(buffer->write_pos, buffer->capacity);
 }
 
+bool ring_buffer_try_push(RingBuffer *buffer, const void *element)
+{
+    // 缓冲区已满，拒绝写入
+    if (ring_buffer_is_full(buffer))
+    {
+        return false;
+    }
+
+    // 缓冲区未满，复用原有写入接口
+    ring_buffer_push(buffer, element);
+
+    return true;
+}
+
 bool ring_buffer_pop(RingBuffer *buffer, void *output)
 {
     if (ring_buffer_is_empty(buffer)) {

@@ -1,22 +1,8 @@
-/*
- * SPDX-FileCopyrightText: 2010-2022 Espressif Systems (Shanghai) CO LTD
- *
- * SPDX-License-Identifier: CC0-1.0
- */
-
-#include <stdio.h>
-#include <inttypes.h>
-#include "sdkconfig.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "esp_chip_info.h"
-#include "esp_flash.h"
-#include "esp_system.h"
-
-
 #include "platform_log.h"
-
 #include "service_can.h"
+#include "service_data.h"
+#include "service_config.h"
+#include "service_monitor.h"
 
 void app_main(void)
 {
@@ -35,5 +21,21 @@ void app_main(void)
     }
 
     Platform_LogInfo("APP", "CAN service started successfully");
-    
+
+    if (Service_Data_Start() != PROJECT_OK)
+    {
+        return;
+    }
+
+    if (Service_Config_Start() != PROJECT_OK)
+    {
+        return;
+    }
+
+    if (Service_Monitor_Start() != PROJECT_OK)
+    {
+        return;
+    }
+
+    Platform_LogInfo("APP", "All tasks created successfully");
 }

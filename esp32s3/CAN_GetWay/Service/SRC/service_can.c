@@ -2,7 +2,7 @@
 
 #include "bsp_can.h"
 #include "platform_log.h"
-#include "can_protocol.h"
+#include "service_can_buffer.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -13,48 +13,59 @@
 /* ==================== CAN 接收任务配置 ==================== */
 
 #define CAN_RX_TASK_STACK_SIZE    4096U
-#define CAN_RX_TASK_PRIORITY      10U
+#define CAN_RX_TASK_PRIORITY      12U
 #define CAN_RX_TASK_CORE          1
 
 #define CAN_RX_TIMEOUT_MS         100U
 #define CAN_RX_ERROR_DELAY_MS     100U
-#define CAN_RX_LOG_BUFFER_SIZE    128U
 
 /* ==================== CAN 发送任务配置 ==================== */
 
 #define CAN_TX_TASK_STACK_SIZE    4096U
-#define CAN_TX_TASK_PRIORITY      9U
+#define CAN_TX_TASK_PRIORITY      11U
 #define CAN_TX_TASK_CORE          1
 
-#define CAN_TX_PERIOD_MS          2000U
+
 #define CAN_TX_TIMEOUT_MS         100U
+#define CAN_TX_ERROR_DELAY_MS     1U
 #define CAN_TX_LOG_BUFFER_SIZE    128U
 
-/* 独立联调使用的配置请求参数 */
-#define CAN_TX_TEST_REPORT_PERIOD_MS    20U
+
+
+/* ==================== 任务句柄 ==================== */
+
+static TaskHandle_t can_rx_task_handle = NULL;
+static TaskHandle_t can_tx_task_handle = NULL;
 
 static void CanRxTask(void *arg)
 {
-    CanFrame_t frame = {0};
+    CanRxRecord_t record = {0};
     ProjectError_t ret;
 
-    uint64_t rx_time_ms;
-    uint32_t rx_count = 0U;
+    uint64_t last_log_time_ms = 0U;
 
-    char log_buffer[CAN_RX_LOG_BUFFER_SIZE];
+    
+
     (void)arg;
 
     //输出任务启动信息及实际运行核心
-    snprintf(log_buffer,
-             sizeof(log_buffer),
-             "CanRxTask started, Core=%d",
-             (int)xPortGetCoreID());
+    Platform_LogCurrentTaskInfo();
 
-    Platform_LogInfo("CAN_RX", log_buffer);
+    last_log_time_ms = Platform_GetUptimeMs();
 
     for(;;)
     {
-        ret = BSP_CAN_Receive(&frame, CAN_RX_TIMEOUT_MS);
+        // 每隔 1 秒输出一次任务运行信息
+        uint64_t now_ms = Platform_GetUptimeMs();
+
+        if (now_ms - last_log_time_ms >= 1000U)
+        {
+            Platform_LogCurrentTaskInfo();
+            last_log_time_ms = now_ms;
+        }
+
+        //从 CAN 控制器接收报文
+        ret = BSP_CAN_Receive(&record.frame, CAN_RX_TIMEOUT_MS);
 
         if (ret == PROJECT_ERR_TIMEOUT ||
             ret == PROJECT_ERR_NO_DATA)
@@ -78,180 +89,117 @@ static void CanRxTask(void *arg)
             continue;
         }
 
-        //记录接收时间及成功接收次数
-        rx_time_ms = Platform_GetUptimeMs();
-        rx_count++;
+        // 记录实际接收时间
+        record.rx_time_ms = Platform_GetUptimeMs();
 
-        //格式化报文基本信息
-        int offset = snprintf(log_buffer,
-                              sizeof(log_buffer),
-                              "Count=%" PRIu32
-                              " Time=%" PRIu64
-                              "ms ID=0x%03" PRIX32
-                              " DLC=%u Data=",
-                              rx_count,
-                              rx_time_ms,
-                              frame.id,
-                              (unsigned int)frame.len);
+        // 将接收记录写入跨核 RX 缓冲区
+        ret = Service_CAN_PushRx(&record);
 
-        if (offset < 0 ||
-            (size_t)offset >= sizeof(log_buffer))
+        // RX 缓冲区已满，拒绝计数由缓冲区模块维护
+        if (ret == PROJECT_ERR_BUSY)
         {
             continue;
         }
 
-        //逐字节追加 CAN 报文数据
-        for (uint8_t i = 0U; i < frame.len; i++)
+        if (ret != PROJECT_OK)
         {
-            size_t remaining = sizeof(log_buffer) - (size_t)offset;
-
-            int written = snprintf(log_buffer + offset,
-                                   remaining,
-                                   " %02X",
-                                   (unsigned int)frame.data[i]);
-
-            if (written < 0 || (size_t)written >= remaining)
-            {
-                break;
-            }
-
-            offset += written;
+            Platform_LogInfo("CAN_RX", "RX buffer push failed");
         }
-        //输出完整报文日志
-        Platform_LogInfo("CAN_RX", log_buffer);
     }
 }
 
 static void CanTxTask(void *arg)
 {
-    CanConfigRequest_t request = {0};
     CanFrame_t frame = {0};
-
     ProjectError_t ret;
 
-    uint16_t request_sequence = 1U;
     uint32_t tx_count = 0U;
-
-    TickType_t last_wake_time;
+    uint64_t last_log_time_ms;
 
     char log_buffer[CAN_TX_LOG_BUFFER_SIZE];
 
     (void)arg;
 
-    //输出任务启动信息及实际运行核心
-    snprintf(log_buffer,
-             sizeof(log_buffer),
-             "CanTxTask started, Core=%d",
-             (int)xPortGetCoreID());
+    // 注册当前任务为 TX 缓冲区消费者
+    Service_CAN_RegisterTxConsumer();
 
-    Platform_LogInfo("CAN_TX", log_buffer);
+    // 输出任务启动信息
+    Platform_LogCurrentTaskInfo();
 
-    //初始化周期调度时间基准 
-    last_wake_time = xTaskGetTickCount();
+    last_log_time_ms = Platform_GetUptimeMs();
     for(;;)
     {
-        //构造配置请求
-        request.request_sequence = request_sequence;
-        request.parameter_id = CAN_CONFIG_PARAM_REPORT_PERIOD;
-        request.period_ms = CAN_TX_TEST_REPORT_PERIOD_MS;
+        uint64_t now_ms = Platform_GetUptimeMs();
 
-        //调用公共协议层进行报文编码
-        ret = can_protocol_encode_config_request(&request,
-                                                 &frame);
+        if (now_ms - last_log_time_ms >= 1000U)
+        {
+            Platform_LogCurrentTaskInfo();
+            last_log_time_ms = now_ms;
+        }
+
+        // 从 TX 缓冲区读取待发送帧
+        ret = Service_CAN_PopTx(&frame);
+
+        // 缓冲区为空，阻塞等待生产者通知
+        if (ret == PROJECT_ERR_NO_DATA)
+        {
+            ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+            continue;
+        }
+
+        // 处理其他读取异常
         if (ret != PROJECT_OK)
         {
-            Platform_LogInfo("CAN_TX",
-                             "Config request encode failed");
+            Platform_LogInfo("CAN_TX", "TX buffer pop failed");
+
+            vTaskDelay(pdMS_TO_TICKS(CAN_TX_ERROR_DELAY_MS));
+            continue;
         }
-        else
+
+        // 调用 BSP 发送 CAN 帧
+        ret = BSP_CAN_Send(&frame, CAN_TX_TIMEOUT_MS);
+
+        switch (ret)
         {
-            ret = BSP_CAN_Send(&frame, CAN_TX_TIMEOUT_MS);
-            switch (ret)
+            case PROJECT_OK:
             {
-                case PROJECT_OK:
-                {
-                    /* 成功提交发送请求 */
-                    tx_count++;
+                tx_count++;
 
-                    /* 格式化发送报文基本信息 */
-                    int offset = snprintf(
-                        log_buffer,
-                        sizeof(log_buffer),
-                        "Count=%" PRIu32
-                        " Seq=%u"
-                        " ID=0x%03" PRIX32
-                        " DLC=%u Data=",
-                        tx_count,
-                        (unsigned int)request_sequence,
-                        frame.id,
-                        (unsigned int)frame.len
-                    );
+                snprintf(log_buffer,
+                         sizeof(log_buffer),
+                         "Count=%" PRIu32
+                         " ID=0x%03" PRIX32
+                         " DLC=%u",
+                         tx_count,
+                         frame.id,
+                         (unsigned int)frame.len);
 
-                    if (offset >= 0 &&
-                        (size_t)offset < sizeof(log_buffer))
-                    {
-                        /* 逐字节追加 CAN 报文数据 */
-                        for (uint8_t i = 0U;
-                             i < frame.len;
-                             i++)
-                        {
-                            size_t remaining =
-                                sizeof(log_buffer)
-                                - (size_t)offset;
+                Platform_LogInfo("CAN_TX", log_buffer);
 
-                            int written = snprintf(
-                                log_buffer + offset,
-                                remaining,
-                                " %02X",
-                                (unsigned int)frame.data[i]
-                            );
+                break;
+            }
 
-                            if (written < 0 ||
-                                (size_t)written >= remaining)
-                            {
-                                break;
-                            }
+            case PROJECT_ERR_BUSY:
+                Platform_LogInfo("CAN_TX", "CAN TX busy");
+                break;
 
-                            offset += written;
-                        }
+            case PROJECT_ERR_TIMEOUT:
+                Platform_LogInfo("CAN_TX", "CAN TX timeout");
+                break;
 
-                        Platform_LogInfo("CAN_TX", log_buffer);
-                    }
+            case PROJECT_ERR_INVALID_ARG:
+                Platform_LogInfo("CAN_TX", "Invalid CAN frame");
+                break;
 
-                    /* 更新请求序号 */
-                    request_sequence++;
+            case PROJECT_ERR_UNAVAILABLE:
+                Platform_LogInfo("CAN_TX",
+                                 "CAN controller unavailable");
+                break;
 
-                    break;
-                }
-
-                case PROJECT_ERR_BUSY:
-                    Platform_LogInfo("CAN_TX",
-                                     "CAN TX busy");
-                    break;
-
-                case PROJECT_ERR_TIMEOUT:
-                    Platform_LogInfo("CAN_TX",
-                                     "CAN TX timeout");
-                    break;
-
-                case PROJECT_ERR_INVALID_ARG:
-                    Platform_LogInfo("CAN_TX",
-                                     "Invalid CAN frame");
-                    break;
-
-                case PROJECT_ERR_UNAVAILABLE:
-                    Platform_LogInfo("CAN_TX",
-                                     "CAN controller unavailable");
-                    break;
-
-                default:
-                    Platform_LogInfo("CAN_TX",
-                                     "CAN transmit failed");
-                    break;
-            }                                         
+            default:
+                Platform_LogInfo("CAN_TX", "CAN transmit failed");
+                break;
         }
-        xTaskDelayUntil(&last_wake_time,
-                        pdMS_TO_TICKS(CAN_TX_PERIOD_MS));
     }
 }
 
@@ -261,6 +209,13 @@ ProjectError_t Service_CAN_Start(void)
     ProjectError_t ret;
     BspCanState_t state;
     BaseType_t task_ret;
+
+    // 初始化跨核收发缓冲区
+    Service_CAN_BufferInit();
+
+    Platform_LogInfo("CAN_SERVICE",
+                     "CAN RX and TX buffers initialized");
+                     
     //初始化 CAN 驱动
     ret = BSP_CAN_Init();
 
@@ -305,7 +260,7 @@ ProjectError_t Service_CAN_Start(void)
         CAN_RX_TASK_STACK_SIZE,
         NULL,
         CAN_RX_TASK_PRIORITY,
-        NULL,
+        &can_rx_task_handle,
         CAN_RX_TASK_CORE
     );
 
@@ -324,7 +279,7 @@ ProjectError_t Service_CAN_Start(void)
         CAN_TX_TASK_STACK_SIZE,
         NULL,
         CAN_TX_TASK_PRIORITY,
-        NULL,
+        &can_tx_task_handle,
         CAN_TX_TASK_CORE
     );
 
@@ -339,4 +294,3 @@ ProjectError_t Service_CAN_Start(void)
     
     return PROJECT_OK;
 }
-
