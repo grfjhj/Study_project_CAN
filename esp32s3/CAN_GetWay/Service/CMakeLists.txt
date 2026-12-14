@@ -1,12 +1,24 @@
 # Service/CMakeLists.txt
 
+option(DAY08_CACHE_TEST "Run the Day 08 offline cache test" OFF)
+if(DAY08_CACHE_TEST)
+    set(upload_source "SRC/service_mock_upload_test.c")
+else()
+    set(upload_source "SRC/service_mock_upload.c")
+endif()
+
 idf_component_register(
     SRCS
         "SRC/service_can.c"
         "SRC/service_can_buffer.c"
         "SRC/service_data.c"
+        "SRC/service_snapshot.c"
+        "SRC/service_memory.c"
         "SRC/service_config.c"
         "SRC/service_monitor.c"
+        "SRC/service_mock_ui.c"
+        "SRC/service_offline_cache.c"
+        "${upload_source}"
     INCLUDE_DIRS "INC"
     REQUIRES common
     PRIV_REQUIRES BSP Platform freertos

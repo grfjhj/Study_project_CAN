@@ -2,6 +2,7 @@
 ESP32-S3与STM32双核CAN采集网关-项目方案.md
 
 # 双平台构建输出
+/.venv-day08/
 /esp32s3/build/
 /stm32f103/build/
 

@@ -27,4 +27,7 @@ void ring_buffer_push(RingBuffer *buffer, const void *element);
 bool ring_buffer_try_push(RingBuffer *buffer, const void *element);
 bool ring_buffer_pop(RingBuffer *buffer, void *output);
 
+/* 批量复制最旧的若干条记录，不移除原始记录 */
+size_t ring_buffer_peek_batch(const RingBuffer *buffer,void *output,size_t max_count);
+
 #endif
