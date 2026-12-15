@@ -1,6 +1,9 @@
 #include "service_monitor.h"
 
+#include "bsp_can.h"
 #include "platform_log.h"
+#include "service_can.h"
+#include "service_can_buffer.h"
 #include "service_data.h"
 #include "service_offline_cache.h"
 
@@ -8,6 +11,7 @@
 #include "freertos/task.h"
 
 #include <inttypes.h>
+#include <stdarg.h>
 #include <stdio.h>
 
 /* ==================== 任务参数 ==================== */
@@ -68,6 +72,130 @@ static void Monitor_LogSnapshot(
     Platform_LogInfo("MONITOR", log_buffer);
 }
 
+
+static void __attribute__((format(printf, 2, 3)))
+Monitor_LogFormat(const char *tag, const char *format, ...)
+{
+    char log_buffer[MONITOR_LOG_BUFFER_SIZE];
+    va_list args;
+
+    va_start(args, format);
+    int written = vsnprintf(log_buffer, sizeof(log_buffer), format, args);
+    va_end(args);
+
+    if (written < 0 || (size_t)written >= sizeof(log_buffer))
+    {
+        Platform_LogInfo(tag, "Statistics formatting failed");
+        return;
+    }
+
+    Platform_LogInfo(tag, log_buffer);
+}
+
+// 驱动接受发送请求与控制器实际发送失败分别统计
+static void Monitor_LogCanStats(void)
+{
+    CanStats_t stats = {0};
+    if (Service_CAN_GetStats(&stats) != PROJECT_OK)
+    {
+        Platform_LogInfo("CAN_STAT", "Get CAN statistics failed");
+        return;
+    }
+
+    Monitor_LogFormat(
+        "CAN_RX_STAT",
+        "RX=%" PRIu32 " Invalid=%" PRIu32 " Error=%" PRIu32,
+        stats.rx_success_count, stats.rx_invalid_count, stats.rx_error_count
+    );
+    Monitor_LogFormat(
+        "CAN_TX_STAT",
+        "Submit=%" PRIu32 " Busy=%" PRIu32 " Timeout=%" PRIu32
+        " Invalid=%" PRIu32 " Unavailable=%" PRIu32 " Other=%" PRIu32,
+        stats.tx_submit_count, stats.tx_busy_count, stats.tx_timeout_count,
+        stats.tx_invalid_count, stats.tx_unavailable_count, stats.tx_other_error_count
+    );
+    Monitor_LogFormat(
+        "CAN_TX_STAT", "ConfigTxReject=%" PRIu32,
+        stats.config_tx_result_reject_count
+    );
+}
+
+static void Monitor_LogBufferStats(void)
+{
+    CanBufferStats_t stats = {0};
+    if (Service_CAN_GetBufferStats(&stats) != PROJECT_OK)
+    {
+        Platform_LogInfo("CAN_BUFFER", "Get buffer statistics failed");
+        return;
+    }
+
+    Monitor_LogFormat(
+        "CAN_BUFFER", "RX_Reject=%" PRIu32 " TX_Reject=%" PRIu32,
+        stats.rx_reject_count, stats.tx_reject_count
+    );
+}
+
+static void Monitor_LogControllerStats(void)
+{
+    BspCanErrorInfo_t error_info = {0};
+    if (BSP_CAN_GetError(&error_info) != PROJECT_OK)
+    {
+        Platform_LogInfo("CAN_CTRL", "Get controller statistics failed");
+        return;
+    }
+
+    Monitor_LogFormat(
+        "CAN_CTRL", "TEC=%" PRIu32 " REC=%" PRIu32,
+        error_info.tx_error_counter, error_info.rx_error_counter
+    );
+    Monitor_LogFormat(
+        "CAN_CTRL",
+        "TX_Failed=%" PRIu32 " RX_Missed=%" PRIu32
+        " RX_Overrun=%" PRIu32 " BusError=%" PRIu32,
+        error_info.tx_failed_count, error_info.rx_missed_count,
+        error_info.rx_overrun_count, error_info.bus_error_count
+    );
+}
+
+static void Monitor_LogDataStats(void)
+{
+    DataStats_t stats = {0};
+    if (Service_Data_GetStats(&stats) != PROJECT_OK)
+    {
+        Platform_LogInfo("DATA_STAT", "Get data statistics failed");
+        return;
+    }
+
+    Monitor_LogFormat(
+        "DATA_STAT",
+        "RX=%" PRIu32 " Valid=%" PRIu32 " Invalid=%" PRIu32 " Duplicate=%" PRIu32,
+        stats.rx_count, stats.sample_valid_count,
+        stats.sample_invalid_count, stats.sample_duplicate_count
+    );
+    Monitor_LogFormat(
+        "DATA_STAT",
+        "HB=%" PRIu32 " Config=%" PRIu32 " ConfigReject=%" PRIu32
+        " OtherInvalid=%" PRIu32 " Unknown=%" PRIu32,
+        stats.heartbeat_count, stats.config_response_count,
+        stats.config_response_reject_count, stats.other_invalid_count,
+        stats.unknown_count
+    );
+    // DownsampleGap 是 Gap 的子集，不能相加作为丢帧数
+    Monitor_LogFormat(
+        "DATA_SEQ",
+        "GapEvent=%" PRIu32 " Gap=%" PRIu32
+        " DownsampleGap=%" PRIu32 " SeqWrap=%" PRIu32,
+        stats.sample_gap_event_count, stats.sample_gap_count,
+        stats.downsample_gap_count, stats.sample_sequence_wrap_count
+    );
+    Monitor_LogFormat(
+        "DATA_NODE",
+        "SampleWrap=%" PRIu32 " HeartbeatWrap=%" PRIu32
+        " Restart=%" PRIu32 " BaselineReset=%" PRIu32,
+        stats.sample_uptime_wrap_count, stats.heartbeat_uptime_wrap_count,
+        stats.node_restart_count, stats.baseline_reset_count
+    );
+}
 
 static void MonitorTask(void *arg)
 {
@@ -142,10 +270,16 @@ static void MonitorTask(void *arg)
 
                 break;
         }
-        // 4. 输出离线缓存统计
+        // 4. 无有效采样时也输出通信统计
+        Monitor_LogCanStats();
+        Monitor_LogBufferStats();
+        Monitor_LogControllerStats();
+        Monitor_LogDataStats();
+
+        // 5. 输出离线缓存统计
         Service_OfflineCache_LogStats();
 
-        // 5. 保持固定监控周期
+        // 6. 保持固定监控周期
         vTaskDelayUntil(&last_wake_time,monitor_period);
     }
 }

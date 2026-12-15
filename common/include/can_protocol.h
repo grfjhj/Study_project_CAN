@@ -18,6 +18,12 @@
 #define CAN_CONFIG_PARAM_SAMPLE_PERIOD 0x01U    //采样周期，允许 1～1000 ms
 #define CAN_CONFIG_PARAM_REPORT_PERIOD 0x02U    //上报周期，允许 1～10000 ms
 
+#define CAN_CONFIG_QUERY_SAMPLE_PERIOD 0x81U
+#define CAN_CONFIG_QUERY_REPORT_PERIOD 0x82U
+#define CAN_CONFIG_QUERY_SOURCE        0x83U
+#define CAN_CONFIG_QUERY_ENABLED       0x84U
+#define CAN_CONFIG_RESULT_UNAVAILABLE  0x03U
+
 //配置应答的 result_code 字段，用于指明配置设置的结果
 #define CAN_CONFIG_RESULT_OK              0x00U //设置成功，应答携带新生效周期
 #define CAN_CONFIG_RESULT_UNKNOWN_PARAM   0x01U //参数编号未知，应答中的生效周期填 0
@@ -37,14 +43,14 @@ typedef struct {
 typedef struct {
     uint16_t request_sequence; /* [0..1] 网关分配的请求序号 */
     uint8_t parameter_id;      /* [2] 参数编号 */
-    uint16_t period_ms;        /* [3..4] 请求设置的周期，单位 ms */
+    uint16_t period_ms;        /* [3..4] 设置值或查询占位值 0 */
 } CanConfigRequest_t;
 
 typedef struct {
     uint16_t request_sequence;    /* [0..1] 原样回送请求序号 */
     uint8_t parameter_id;         /* [2] 原样回送参数编号 */
     uint8_t result_code;          /* [3] 配置处理结果 */
-    uint16_t effective_period_ms; /* [4..5] 实际生效周期，单位 ms */
+    uint16_t effective_period_ms; /* [4..5] 实际生效值，周期单位 ms */
 } CanConfigResponse_t;
 
 

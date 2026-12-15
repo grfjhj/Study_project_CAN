@@ -224,3 +224,31 @@ ProjectError_t Service_CAN_PopTx(CanFrame_t *frame)
 
     return PROJECT_OK;
 }
+
+
+//CAN 缓冲区统计查询
+ProjectError_t Service_CAN_GetBufferStats(CanBufferStats_t *out_stats)
+{
+    // 1. 检查输出参数
+    if (out_stats == NULL)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+    // 2. 获取 RX 缓冲区拒绝计数
+    portENTER_CRITICAL(&can_rx_lock);
+
+    out_stats->rx_reject_count =
+        can_rx_reject_count;
+
+    portEXIT_CRITICAL(&can_rx_lock);
+
+    // 3. 获取 TX 缓冲区拒绝计数
+    portENTER_CRITICAL(&can_tx_lock);
+
+    out_stats->tx_reject_count =
+        can_tx_reject_count;
+
+    portEXIT_CRITICAL(&can_tx_lock);
+
+    return PROJECT_OK;
+}

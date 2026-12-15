@@ -14,6 +14,16 @@ typedef struct
     uint64_t rx_time_ms;    // CAN 帧接收时间戳，单位 ms
 } CanRxRecord_t;
 
+/* ==================== CAN 缓冲区统计 ==================== */
+
+typedef struct
+{
+    uint32_t rx_reject_count;    // RX 缓冲区满时拒绝写入次数
+
+    uint32_t tx_reject_count;    // TX 缓冲区满时拒绝写入次数
+
+} CanBufferStats_t;
+
 /* ==================== 缓冲区初始化接口 ==================== */
 
 // 在启动 CAN 收发任务前调用，初始化两个方向的缓冲区
@@ -41,4 +51,8 @@ ProjectError_t Service_CAN_PushTx(const CanFrame_t *frame);
 // 从 TX 缓冲区读取一帧待发送数据
 ProjectError_t Service_CAN_PopTx(CanFrame_t *frame);
 
+// 获取 RX、TX 缓冲区累计拒绝计数
+ProjectError_t Service_CAN_GetBufferStats(CanBufferStats_t *out_stats);
+
 #endif /* SERVICE_CAN_BUFFER_H */
+

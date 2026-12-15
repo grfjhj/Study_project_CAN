@@ -1,6 +1,7 @@
 # Service/CMakeLists.txt
 
 option(DAY08_CACHE_TEST "Run the Day 08 offline cache test" OFF)
+option(DAY09_CONFIG_TEST "Submit periodic Day 09 configuration requests" OFF)
 if(DAY08_CACHE_TEST)
     set(upload_source "SRC/service_mock_upload_test.c")
 else()
@@ -18,8 +19,13 @@ idf_component_register(
         "SRC/service_monitor.c"
         "SRC/service_mock_ui.c"
         "SRC/service_offline_cache.c"
+        "SRC/service_node.c"
         "${upload_source}"
     INCLUDE_DIRS "INC"
     REQUIRES common
     PRIV_REQUIRES BSP Platform freertos
+)
+
+target_compile_definitions(${COMPONENT_LIB} PRIVATE
+    DAY09_CONFIG_TEST=$<BOOL:${DAY09_CONFIG_TEST}>
 )
