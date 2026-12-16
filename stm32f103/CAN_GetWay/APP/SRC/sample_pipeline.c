@@ -1,441 +1,950 @@
 #include "sample_pipeline.h"
 
+#include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
-#include <stdio.h>
-#include <sys/_types.h>
-#include "main.h"  
+
+#include "main.h"
 
 #include "FreeRTOS.h"
 #include "task.h"
 #include "queue.h"
 
 #include "bsp_can.h"
+#include "platform_log.h"
 
 #include "can_protocol.h"
 #include "can_id.h"
-#include "platform_log.h"
 #include "ring_buffer.h"
-#include "sample.h"
+
+#include "sample_service.h"
+#include "can_service.h"
+#include "config_service.h"
+#include "health_service.h"
 
 enum {
-    SAMPLE_PERIOD_MS = 10,
     SAMPLE_BUFFER_CAPACITY = 32,
-    SAMPLE_LOG_LIMIT = 10,
+
     SAMPLE_STACK_WORDS = 128,
     CAN_TX_STACK_WORDS = 384,
-    CAN_REPORT_PERIOD_MS = 10,
+    CAN_RX_STACK_WORDS = 256,
+
     CAN_HEARTBEAT_PERIOD_MS = 1000,
-    CAN_MAILBOX_TIMEOUT_MS = 2,
     CAN_RX_QUEUE_LENGTH = 16,
-    CAN_RX_STACK_WORDS = 256
+
+    CONFIG_APPLY_TIMEOUT_MS = 100,
+    CAN_TX_IDLE_TIMEOUT_MS = 100,
+
+    CAN_TX_MAILBOX_COUNT = 3
 };
 
-static CanSample_t sample_storage[SAMPLE_BUFFER_CAPACITY];  //存放样本的数组
-static RingBuffer sample_buffer;                            //管理这个数组的结构体
+/* ==================== 采样缓冲区 ==================== */
+
+static CanSample_t sample_storage[SAMPLE_BUFFER_CAPACITY];
+
+static RingBuffer sample_buffer;
+
+/* ==================== CAN 接收队列 ==================== */
 
 static StaticQueue_t rx_queue_control;
-static uint8_t rx_queue_storage[CAN_RX_QUEUE_LENGTH * sizeof(CanFrame_t)];  //实际存放 CAN 帧的内存
-static QueueHandle_t rx_queue;      
+
+static uint8_t rx_queue_storage[
+    CAN_RX_QUEUE_LENGTH * sizeof(CanFrame_t)
+];
+
+static QueueHandle_t rx_queue;
+
+/* ==================== 任务句柄 ==================== */
 
 static TaskHandle_t sample_task_handle;
 static TaskHandle_t tx_task_handle;
 static TaskHandle_t rx_task_handle;
 
-static uint16_t effective_sample_ms = SAMPLE_PERIOD_MS;     //多久采一次样
-static uint16_t effective_report_ms = CAN_REPORT_PERIOD_MS; //多久尝试上报一次采样帧
+/* ==================== 采样共享状态 ==================== */
 
-static volatile uint32_t rx_queue_drops;        //帧已读出，但放不进软件接收队列
-static volatile uint32_t rx_read_errors;        //从 CAN 外设读帧失败
-static volatile uint32_t response_send_errors;  //命令处理完，但提交应答帧失败
+/* 成功生成过首个有效样本后保持为 true */
+static bool sample_ready;
+
+/* 当前是否存在等待发送或重试的样本 */
+static bool sample_pending;
+
+/* CanTxTask 是否正在执行一次样本发送 */
+static bool sample_tx_busy;
+
+/* ==================== 配置交换状态 ==================== */
+
+/*
+ * 同一时刻只有 CanRxTask 可以提交一个配置请求。
+ * 所属任务在短临界区内完成配置应用及结果更新。
+ *
+ * owner 为 NULL 表示当前没有待执行的配置。
+ */
+typedef struct {
+    TaskHandle_t owner;
+    uint8_t parameter_id;
+    uint16_t target_value;
+    uint16_t applied_value;
+    ProjectError_t result;
+} ConfigExchange_t;
+
+static ConfigExchange_t config_exchange;
+
+/* ==================== 重复请求记录 ==================== */
+
+/*
+ * 保存最近一次成功完成的设置请求及应答。
+ * 仅由 CanRxTask 访问。
+ */
+static bool last_request_valid;
+
+static CanConfigRequest_t last_request;
+
+static CanConfigResponse_t last_response;
+
+/* ==================== CAN 接收中断 ==================== */
 
 void BSP_CAN_OnRxPendingFromISR(void)
 {
     CanFrame_t frame;
+
     BaseType_t higher_priority_task_woken = pdFALSE;
 
-    //当前 BSP 的 0 超时路径立即取帧，成功后会重新开启 FIFO0 通知
+    /* 0 超时，立即读取当前接收帧 */
     if (BSP_CAN_Receive(&frame, 0U) != PROJECT_OK) {
-        ++rx_read_errors;
+        health_service_record_rx_error_from_isr();
         return;
     }
-    if (xQueueSendFromISR(rx_queue, &frame,
-                          &higher_priority_task_woken) != pdPASS) {
-        ++rx_queue_drops;
+
+    if (xQueueSendFromISR(
+            rx_queue,
+            &frame,
+            &higher_priority_task_woken) != pdPASS) {
+
+        health_service_record_rx_drop_from_isr();
     }
 
     portYIELD_FROM_ISR(higher_priority_task_woken);
 }
 
+/* ==================== 配置应用 ==================== */
+
+/*
+ * 由 SampleTask 调用。
+ * 调用期间已经进入临界区。
+ *
+ * 此函数内不允许进行阻塞等待、串口输出或 CAN 发送。
+ */
+static ProjectError_t apply_sample_config(
+    uint8_t parameter_id,
+    uint16_t value,
+    TickType_t *period,
+    TickType_t *last_wake,
+    bool *enabled)
+{
+    ProjectError_t result;
+
+    switch (parameter_id)
+    {
+    case CAN_CONFIG_PARAM_SAMPLE_PERIOD:
+
+        result = sample_service_set_period(value);
+
+        if (result == PROJECT_OK) {
+            *period = pdMS_TO_TICKS(value);
+            *last_wake = xTaskGetTickCount();
+        }
+
+        return result;
+
+    case CAN_CONFIG_PARAM_SOURCE:
+    {
+        SampleSource source;
+
+        result = config_service_decode_source(
+            value,
+            &source);
+
+        if (result != PROJECT_OK) {
+            return result;
+        }
+
+        return sample_service_set_source(source);
+    }
+
+    case CAN_CONFIG_PARAM_ENABLED:
+
+        result = sample_service_set_enabled(value);
+
+        if (result != PROJECT_OK) {
+            return result;
+        }
+
+        *enabled = (value != 0U);
+
+        if (!*enabled)
+        {
+            /*
+             * 停采时清空尚未上报的样本。
+             * 保留累计覆盖次数。
+             */
+            size_t dropped = sample_buffer.dropped;
+
+            ring_buffer_reset(&sample_buffer);
+
+            sample_buffer.dropped = dropped;
+
+            /* 丢弃之前等待邮箱重试的样本 */
+            sample_pending = false;
+        }
+        else
+        {
+            /* 恢复后从当前时间重新计算采样节拍 */
+            *last_wake = xTaskGetTickCount();
+        }
+
+        return PROJECT_OK;
+
+    default:
+        return PROJECT_ERR_INVALID_ARG;
+    }
+}
+
+/*
+ * SampleTask 处理属于自己的配置通知。
+ */
+static void process_sample_config(
+    TickType_t *period,
+    TickType_t *last_wake,
+    bool *enabled)
+{
+    bool completed = false;
+
+    taskENTER_CRITICAL();
+
+    if (config_exchange.owner == sample_task_handle)
+    {
+        ProjectError_t result = apply_sample_config(
+            config_exchange.parameter_id,
+            config_exchange.target_value,
+            period,
+            last_wake,
+            enabled);
+
+        config_exchange.result = result;
+
+        if (result == PROJECT_OK) {
+            config_exchange.applied_value =
+                config_exchange.target_value;
+        }
+
+        config_exchange.owner = NULL;
+
+        completed = true;
+    }
+
+    taskEXIT_CRITICAL();
+
+    if (completed) {
+        xTaskNotifyGive(rx_task_handle);
+    }
+}
+
+/*
+ * CanTxTask 处理上报周期配置。
+ */
+static void process_report_config(
+    TickType_t *report_period,
+    TickType_t *last_report)
+{
+    bool completed = false;
+
+    taskENTER_CRITICAL();
+
+    if (config_exchange.owner == tx_task_handle)
+    {
+        uint16_t value = config_exchange.target_value;
+
+        if (config_exchange.parameter_id ==
+                CAN_CONFIG_PARAM_REPORT_PERIOD &&
+            value >= CONFIG_MIN_REPORT_PERIOD_MS &&
+            value <= CONFIG_MAX_REPORT_PERIOD_MS)
+        {
+            *report_period = pdMS_TO_TICKS(value);
+            *last_report = xTaskGetTickCount();
+
+            config_exchange.applied_value = value;
+            config_exchange.result = PROJECT_OK;
+        }
+        else
+        {
+            config_exchange.result =
+                PROJECT_ERR_INVALID_ARG;
+        }
+
+        config_exchange.owner = NULL;
+
+        completed = true;
+    }
+
+    taskEXIT_CRITICAL();
+
+    if (completed) {
+        xTaskNotifyGive(rx_task_handle);
+    }
+}
+
+/*
+ * CanRxTask 向所属任务提交配置并等待确认。
+ *
+ * 所属任务应用配置和写回结果在同一个短临界区完成。
+ * 超时时只撤销仍未执行的配置。
+ */
+static ProjectError_t request_config_apply(
+    TaskHandle_t owner,
+    const CanConfigRequest_t *request,
+    uint16_t *out_applied_value)
+{
+    if (owner == NULL ||
+        request == NULL ||
+        out_applied_value == NULL) {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    /* 清除上一次可能遗留的唤醒通知 */
+    (void)ulTaskNotifyTake(pdTRUE, 0U);
+
+    taskENTER_CRITICAL();
+
+    config_exchange.owner = owner;
+
+    config_exchange.parameter_id =
+        request->parameter_id & CAN_CONFIG_PARAM_MASK;
+
+    config_exchange.target_value = request->period_ms;
+
+    config_exchange.applied_value = 0U;
+    config_exchange.result = PROJECT_ERR_BUSY;
+
+    taskEXIT_CRITICAL();
+
+    xTaskNotifyGive(owner);
+
+    TickType_t start = xTaskGetTickCount();
+
+    const TickType_t timeout =
+        pdMS_TO_TICKS(CONFIG_APPLY_TIMEOUT_MS);
+
+    for (;;)
+    {
+        TickType_t elapsed =
+            xTaskGetTickCount() - start;
+
+        taskENTER_CRITICAL();
+
+        /* 所属任务已经完成配置应用 */
+        if (config_exchange.owner == NULL)
+        {
+            ProjectError_t result =
+                config_exchange.result;
+
+            *out_applied_value =
+                config_exchange.applied_value;
+
+            taskEXIT_CRITICAL();
+
+            return result;
+        }
+
+        /* 配置仍未执行，撤销本次请求 */
+        if (elapsed >= timeout)
+        {
+            config_exchange.owner = NULL;
+
+            taskEXIT_CRITICAL();
+
+            return PROJECT_ERR_TIMEOUT;
+        }
+
+        taskEXIT_CRITICAL();
+
+        /*
+         * 通知仅用于唤醒。
+         * 收到通知后仍需重新检查配置交换状态。
+         */
+        (void)ulTaskNotifyTake(
+            pdTRUE,
+            timeout - elapsed);
+    }
+}
+
+/* ==================== 采样任务 ==================== */
 
 static void SampleTask(void *argument)
 {
     (void)argument;
 
-    TickType_t period = pdMS_TO_TICKS(SAMPLE_PERIOD_MS);
+    TickType_t period =
+        pdMS_TO_TICKS(SAMPLE_SERVICE_DEFAULT_PERIOD_MS);
+
     TickType_t last_wake = xTaskGetTickCount();
-    uint16_t sequence = 0;
+
+    bool enabled = true;
 
     for (;;)
     {
+        TickType_t wait_ticks = portMAX_DELAY;
+
+        if (enabled)
+        {
+            TickType_t now = xTaskGetTickCount();
+
+            TickType_t elapsed = now - last_wake;
+
+            wait_ticks = (elapsed < period)
+                       ? period - elapsed
+                       : 0U;
+        }
+
+        /*
+         * 正常采集时等待下一个采样周期。
+         * 停采时仅等待新的配置通知。
+         */
+        if (ulTaskNotifyTake(pdTRUE, wait_ticks) != 0U)
+        {
+            process_sample_config(
+                &period,
+                &last_wake,
+                &enabled);
+
+            continue;
+        }
+
+        if (!enabled) {
+            continue;
+        }
+
         TickType_t now = xTaskGetTickCount();
+
         TickType_t elapsed = now - last_wake;
-        TickType_t wait_ticks = 0U;
 
-        if (elapsed < period) {
-            wait_ticks = period - elapsed;  //距离下一次采样还有多久
-        }
-
-        uint32_t requested_ms = 0U;
-
-        if (xTaskNotifyWait(0U, UINT32_MAX,
-                            &requested_ms, wait_ticks) == pdTRUE) {
-            period = pdMS_TO_TICKS(requested_ms);
-            last_wake = xTaskGetTickCount();
-
-            /* 已切换采样节拍，通知 CanRxTask 可以应答。 */
-            xTaskNotify(rx_task_handle, requested_ms, eSetValueWithOverwrite);
-            continue;
-        }
-
-        now = xTaskGetTickCount();
-        elapsed = now - last_wake;
         if (elapsed < period) {
             continue;
         }
 
+        /* 跳过已经错过的采样周期，避免连续补采 */
         last_wake += elapsed - elapsed % period;
 
         CanSample_t sample;
-        if (!sample_read(&sample.value)) {
+
+        ProjectError_t result =
+            sample_service_generate(&sample);
+
+        health_service_record_sample(result);
+
+        if (result != PROJECT_OK) {
             continue;
         }
 
-        sample.uptime_ms = (uint32_t)Platform_GetUptimeMs();
-        sample.sequence = sequence++;
-
         taskENTER_CRITICAL();
-        ring_buffer_push(&sample_buffer, &sample);
+
+        ring_buffer_push(
+            &sample_buffer,
+            &sample);
+
+        sample_ready = sample_service_is_ready();
+
         taskEXIT_CRITICAL();
-
-        
     }
 }
 
-static void log_sample_frame(const CanSample_t *sample,
-                             const CanFrame_t *frame,
-                             size_t dropped)
+/* ==================== 采样帧上报 ==================== */
+
+/*
+ * 从环形缓冲区取出最新样本。
+ *
+ * 如果上一帧发送失败且没有更新的样本，
+ * 可以继续尝试发送原有待发送样本。
+ */
+static void report_latest_sample(void)
 {
-    char message[96];
-    int length = snprintf(
-        message, sizeof(message),
-        "seq=%u t=%lums val=%u id=0x%03X dlc=%u "
-        "data=%02X %02X %02X %02X %02X %02X %02X %02X drop=%lu",
-        (unsigned)sample->sequence,
-        (unsigned long)sample->uptime_ms,
-        (unsigned)sample->value,
-        (unsigned)frame->id,
-        (unsigned)frame->len,
-        (unsigned)frame->data[0], (unsigned)frame->data[1],
-        (unsigned)frame->data[2], (unsigned)frame->data[3],
-        (unsigned)frame->data[4], (unsigned)frame->data[5],
-        (unsigned)frame->data[6], (unsigned)frame->data[7],
-        (unsigned long)dropped);
+    static CanSample_t pending_sample;
 
-    if (length > 0 && (size_t)length < sizeof(message)) {
-        Platform_LogInfo("CanTx", message);
+    bool new_sample = false;
+    bool should_send = false;
+
+    size_t dropped;
+
+    taskENTER_CRITICAL();
+
+    while (ring_buffer_pop(
+               &sample_buffer,
+               &pending_sample)) {
+
+        new_sample = true;
     }
+
+    if (new_sample) {
+        sample_pending = true;
+    }
+
+    dropped = sample_buffer.dropped;
+
+    if (sample_pending) {
+        sample_tx_busy = true;
+        should_send = true;
+    }
+
+    taskEXIT_CRITICAL();
+
+    if (!should_send) {
+        return;
+    }
+
+    /*
+     * 只有选中新的上报样本时才增加计划上报次数。
+     * 同一帧重复尝试发送不重复统计。
+     */
+    if (new_sample) {
+        health_service_record_report();
+    }
+
+    ProjectError_t result =
+        can_service_send_sample(
+            &pending_sample,
+            dropped);
+
+    taskENTER_CRITICAL();
+
+    /*
+     * 发送成功后清除待发送标志。
+     * 编码参数错误时也放弃该样本。
+     *
+     * 邮箱超时等异常保留待发送样本。
+     * 若停采已经清除了标志，此处不能重新置位。
+     */
+    if (result == PROJECT_OK ||
+        result == PROJECT_ERR_INVALID_ARG) {
+
+        sample_pending = false;
+    }
+
+    sample_tx_busy = false;
+
+    taskEXIT_CRITICAL();
 }
+
+/* ==================== CAN 发送任务 ==================== */
 
 static void CanTxTask(void *argument)
 {
     (void)argument;
 
-    TickType_t report_period = pdMS_TO_TICKS(CAN_REPORT_PERIOD_MS);
-    const TickType_t heartbeat_period = pdMS_TO_TICKS(CAN_HEARTBEAT_PERIOD_MS);
+    TickType_t report_period =
+        pdMS_TO_TICKS(CONFIG_DEFAULT_REPORT_PERIOD_MS);
+
+    const TickType_t heartbeat_period =
+        pdMS_TO_TICKS(CAN_HEARTBEAT_PERIOD_MS);
 
     TickType_t last_report = xTaskGetTickCount();
+
     TickType_t last_heartbeat = last_report;
 
-    CanSample_t pending_sample = {0};
-    bool sample_pending = false;
-    bool sample_ready = false;
-    size_t dropped = 0U;
-
-    unsigned logged = 0U;
-    uint32_t sample_submitted = 0U;
-    uint32_t heartbeat_submitted = 0U;
-    uint32_t mailbox_timeouts = 0U;
-    uint32_t errors = 0U;
-    for(;;)
+    for (;;)
     {
         TickType_t now = xTaskGetTickCount();
+
         TickType_t elapsed = now - last_report;
 
+        /* 周期上报最新样本 */
         if (elapsed >= report_period)
         {
-            //跳到最近的上报周期边界，任务晚醒时避免连续补发
-            last_report += elapsed - elapsed % report_period;
-            taskENTER_CRITICAL();
-            while (ring_buffer_pop(&sample_buffer, &pending_sample)) {
-                sample_pending = true;
-                sample_ready = true;
-            }
-            dropped = sample_buffer.dropped;
-            taskEXIT_CRITICAL();
+            last_report +=
+                elapsed - elapsed % report_period;
 
-            if (sample_pending)
-            {
-                CanFrame_t frame;
-                ProjectError_t result =
-                    can_protocol_encode_sample(&pending_sample, &frame);
-                
-                if (result != PROJECT_OK) 
-                {
-                    ++errors;
-                    sample_pending = false;
-                }
-                else 
-                {
-                    result = BSP_CAN_Send(&frame, CAN_MAILBOX_TIMEOUT_MS);
-                    if (result == PROJECT_OK)
-                    {
-                        ++sample_submitted;
-                        sample_pending = false;
-
-                        if (logged < SAMPLE_LOG_LIMIT)
-                        {
-                            log_sample_frame(&pending_sample, &frame, dropped);
-                            ++logged;
-                        }
-                    }
-                    else if(result == PROJECT_ERR_TIMEOUT)
-                    {
-                        ++mailbox_timeouts;
-                    }
-                    else 
-                    {
-                        ++errors;
-                    }
-                }
-            }
+            report_latest_sample();
         }
-        //即使采样失败或邮箱超时，也要检查心跳是否到期
+
+        /*
+         * 即使采样停止或采样帧发送失败，
+         * 也需要继续检查心跳周期。
+         */
         now = xTaskGetTickCount();
+
         elapsed = now - last_heartbeat;
 
         if (elapsed >= heartbeat_period)
         {
-            last_heartbeat += elapsed - elapsed % heartbeat_period;
+            last_heartbeat +=
+                elapsed - elapsed % heartbeat_period;
+
+            bool ready;
 
             taskENTER_CRITICAL();
-            if (!ring_buffer_is_empty(&sample_buffer)) {
-                sample_ready = true;
-            }
+
+            ready = sample_ready;
+
             taskEXIT_CRITICAL();
 
-            CanHeartbeat_t heartbeat = {
-                .uptime_ms = (uint32_t)Platform_GetUptimeMs(),
-                .status = sample_ready ? CAN_HEARTBEAT_STATUS_SAMPLE_READY : 0U
-            };
+            (void)can_service_send_heartbeat(ready);
 
-            CanFrame_t frame;
-            ProjectError_t result =
-                can_protocol_encode_heartbeat(&heartbeat, &frame);
-
-            if (result == PROJECT_OK) {
-                result = BSP_CAN_Send(&frame, CAN_MAILBOX_TIMEOUT_MS);
-            }
-
-            if (result == PROJECT_OK) {
-                ++heartbeat_submitted;
-            } else if (result == PROJECT_ERR_TIMEOUT) {
-                ++mailbox_timeouts;
-            } else {
-                ++errors;
-            }
-
-            char message[128];
-            int length = snprintf(
-                message, sizeof(message),
-                "sample_submit=%lu hb_submit=%lu complete=%lu "
-                "mb_timeout=%lu err=%lu",
-                (unsigned long)sample_submitted,
-                (unsigned long)heartbeat_submitted,
-                (unsigned long)BSP_CAN_GetTxCompleteCount(),
-                (unsigned long)mailbox_timeouts,
-                (unsigned long)errors);
-
-            if (length > 0 && (size_t)length < sizeof(message)) {
-                Platform_LogInfo("CanTx", message);
-            }
+            health_service_log();
         }
-        //发送和日志都会耗时，重新取 tick，再等最近的周期边界
+
+        /* 重新计算距离下一个周期边界的等待时间 */
         now = xTaskGetTickCount();
-        TickType_t report_elapsed = now - last_report;
-        TickType_t heartbeat_elapsed = now - last_heartbeat;
+
+        TickType_t report_elapsed =
+            now - last_report;
+
+        TickType_t heartbeat_elapsed =
+            now - last_heartbeat;
 
         TickType_t wait_ticks = 0U;
 
         if (report_elapsed < report_period &&
             heartbeat_elapsed < heartbeat_period)
         {
-            TickType_t wait_report = report_period - report_elapsed;
-            TickType_t wait_heartbeat = heartbeat_period - heartbeat_elapsed;
+            TickType_t wait_report =
+                report_period - report_elapsed;
+
+            TickType_t wait_heartbeat =
+                heartbeat_period - heartbeat_elapsed;
 
             wait_ticks = (wait_report < wait_heartbeat)
-                       ? wait_report : wait_heartbeat;
+                       ? wait_report
+                       : wait_heartbeat;
         }
-        uint32_t requested_ms = 0U;
 
-        if (xTaskNotifyWait(0U, UINT32_MAX,
-                            &requested_ms, wait_ticks) == pdTRUE) {
-            report_period = pdMS_TO_TICKS(requested_ms);
-            last_report = xTaskGetTickCount();
-            xTaskNotify(rx_task_handle, requested_ms, eSetValueWithOverwrite);
+        /* 等待下一次上报、心跳或配置通知 */
+        if (ulTaskNotifyTake(pdTRUE, wait_ticks) != 0U)
+        {
+            process_report_config(
+                &report_period,
+                &last_report);
         }
     }
-
 }
 
-static void handle_config_request(const CanConfigRequest_t *request)
+/* ==================== 重复请求判断 ==================== */
+
+static bool is_duplicate_request(
+    const CanConfigRequest_t *request)
 {
-    CanConfigResponse_t response = {
-        .request_sequence = request->request_sequence,
-        .parameter_id = request->parameter_id,
-        .result_code = CAN_CONFIG_RESULT_UNKNOWN_PARAM,
-        .effective_period_ms = 0U
-    };
-
-    TaskHandle_t owner = NULL;
-    uint16_t *effective_ms = NULL;
-    uint16_t max_ms = 0U;
-
-    switch (request->parameter_id) {
-    case CAN_CONFIG_PARAM_SAMPLE_PERIOD:
-        owner = sample_task_handle;
-        effective_ms = &effective_sample_ms;
-        max_ms = 1000U;
-        break;
-
-    case CAN_CONFIG_PARAM_REPORT_PERIOD:
-        owner = tx_task_handle;
-        effective_ms = &effective_report_ms;
-        max_ms = 10000U;
-        break;
-
-    default:
-        /* 未知参数按协议回送 UNKNOWN_PARAM，生效周期为 0。 */
-        break;
+    if (!last_request_valid) {
+        return false;
     }
 
-    if (owner != NULL)
+    return request->request_sequence ==
+               last_request.request_sequence &&
+           request->parameter_id ==
+               last_request.parameter_id &&
+           request->period_ms ==
+               last_request.period_ms;
+}
+
+/*
+ * 停采成功后，等待正在执行的采样发送结束。
+ * 同时等待已提交的 CAN 邮箱释放。
+ *
+ * 避免成功停采应答发出后，
+ * 之前已提交的采样帧仍滞留在发送邮箱中。
+ */
+static bool wait_sample_tx_idle(void)
+{
+    TickType_t start = xTaskGetTickCount();
+
+    const TickType_t timeout =
+        pdMS_TO_TICKS(CAN_TX_IDLE_TIMEOUT_MS);
+
+    for (;;)
     {
-         if (request->period_ms == 0U || request->period_ms > max_ms)
-        {
-            response.result_code = CAN_CONFIG_RESULT_PERIOD_RANGE;
-            response.effective_period_ms = *effective_ms;
+        bool busy;
+
+        taskENTER_CRITICAL();
+
+        busy = sample_tx_busy;
+
+        taskEXIT_CRITICAL();
+
+        if (!busy &&
+            BSP_CAN_GetFreeMailboxCount() ==
+                CAN_TX_MAILBOX_COUNT) {
+
+            return true;
         }
-        else
+
+        if ((xTaskGetTickCount() - start) >= timeout) {
+            return false;
+        }
+
+        vTaskDelay(1U);
+    }
+}
+
+/* ==================== 配置请求处理 ==================== */
+
+static void handle_config_request(
+    const CanConfigRequest_t *request)
+{
+    CanConfigResponse_t response;
+
+    ConfigAction_t action;
+
+    ProjectError_t result;
+
+    bool is_query =
+        (request->parameter_id &
+         CAN_CONFIG_QUERY_FLAG) != 0U;
+
+    /*
+     * 仅复用最近一次成功设置请求的应答。
+     * 查询始终读取当前已确认配置。
+     */
+    if (!is_query && is_duplicate_request(request))
+    {
+        response = last_response;
+    }
+    else
+    {
+        result = config_service_prepare(
+            request,
+            &action,
+            &response);
+
+        if (result != PROJECT_OK) {
+            return;
+        }
+
+        if (action != CONFIG_ACTION_REPLY)
         {
-            uint32_t applied_ms = 0U;
+            TaskHandle_t owner;
 
-            /* 一次处理一个请求，等待对应任务确认已经采用新周期。 */
-            xTaskNotify(owner, request->period_ms, eSetValueWithOverwrite);
-
-            if (xTaskNotifyWait(0U, UINT32_MAX,
-                                &applied_ms, portMAX_DELAY) != pdTRUE) {
+            if (action == CONFIG_ACTION_APPLY_SAMPLE) {
+                owner = sample_task_handle;
+            }
+            else if (action == CONFIG_ACTION_APPLY_REPORT) {
+                owner = tx_task_handle;
+            }
+            else {
                 return;
             }
 
-            *effective_ms = (uint16_t)applied_ms;
-            response.result_code = CAN_CONFIG_RESULT_OK;
-            response.effective_period_ms = *effective_ms;
+            uint16_t applied_value = 0U;
+
+            ProjectError_t apply_result =
+                request_config_apply(
+                    owner,
+                    request,
+                    &applied_value);
+
+            if (apply_result == PROJECT_ERR_TIMEOUT)
+            {
+                Platform_LogInfo(
+                    "CanRx",
+                    "config apply timeout");
+
+                return;
+            }
+
+            result = config_service_complete(
+                request,
+                apply_result,
+                applied_value,
+                &response);
+
+            if (result != PROJECT_OK)
+            {
+                Platform_LogInfo(
+                    "CanRx",
+                    "config confirmation failed");
+
+                return;
+            }
+        }
+
+        /*
+         * 配置已经确认生效后再记录。
+         * 即使第一次应答发送失败，重复请求也无需重新应用。
+         */
+        if (!is_query &&
+            response.result_code ==
+                CAN_CONFIG_RESULT_OK)
+        {
+            last_request = *request;
+
+            last_response = response;
+
+            last_request_valid = true;
         }
     }
 
-    CanFrame_t response_frame;
-    if (can_protocol_encode_config_response(&response, &response_frame)
-            != PROJECT_OK) {
-        ++response_send_errors;
-        return;
+    /*
+     * 停采请求已经生效后，
+     * 对首次请求和重复请求都执行发送收尾检查。
+     */
+    if (request->parameter_id ==
+            CAN_CONFIG_PARAM_ENABLED &&
+        request->period_ms == 0U &&
+        response.result_code ==
+            CAN_CONFIG_RESULT_OK)
+    {
+        if (!wait_sample_tx_idle())
+        {
+            Platform_LogInfo(
+                "CanRx",
+                "stop sampling: CAN busy");
+
+            return;
+        }
     }
 
-    if (BSP_CAN_Send(&response_frame, CAN_MAILBOX_TIMEOUT_MS) != PROJECT_OK) {
-        ++response_send_errors;
-    }
+    /*
+     * 编码、提交及错误统计由 CAN 服务负责。
+     * 此处不重复累加发送统计。
+     */
+    (void)can_service_send_config_response(&response);
 }
+
+/* ==================== CAN 接收任务 ==================== */
 
 static void CanRxTask(void *argument)
 {
     (void)argument;
 
-    if (BSP_CAN_Start() != PROJECT_OK) {
-        Platform_LogInfo("CanRx", "CAN start failed");
+    if (BSP_CAN_Start() != PROJECT_OK)
+    {
+        Platform_LogInfo(
+            "CanRx",
+            "CAN start failed");
+
         Error_Handler();
     }
 
-    for(;;)
+    for (;;)
     {
         CanFrame_t frame;
 
-        if (xQueueReceive(rx_queue, &frame, portMAX_DELAY) != pdPASS) {
+        if (xQueueReceive(
+                rx_queue,
+                &frame,
+                portMAX_DELAY) != pdPASS) {
+
             continue;
         }
 
-        /* 回环还会收到本机采样、心跳和应答。只处理配置请求。 */
+        /*
+         * 保留原有回环测试兼容性。
+         * 仅处理配置请求，忽略本机其他类型报文。
+         */
         if (frame.id != CAN_ID_CONFIG_REQUEST) {
             continue;
         }
 
         CanConfigRequest_t request;
 
-        if (can_protocol_decode_config_request(&frame, &request) == PROJECT_OK) {
-            handle_config_request(&request);
+        ProjectError_t result =
+            can_service_decode_config_request(
+                &frame,
+                &request);
+
+        if (result != PROJECT_OK) {
+            continue;
         }
+
+        handle_config_request(&request);
     }
 }
 
-
+/* ==================== 应用启动 ==================== */
 
 bool sample_pipeline_start(void)
 {
-    sample_init(SAMPLE_SOURCE_CONSTANT);
-    ring_buffer_init(&sample_buffer, sample_storage,
-                     sizeof(sample_storage[0]), SAMPLE_BUFFER_CAPACITY);
+    /* 初始化共享状态 */
+    sample_ready = false;
+    sample_pending = false;
+    sample_tx_busy = false;
 
-    rx_queue = xQueueCreateStatic(CAN_RX_QUEUE_LENGTH,
-                                  sizeof(CanFrame_t),
-                                  rx_queue_storage,
-                                  &rx_queue_control);
+    last_request_valid = false;
+
+    config_exchange = (ConfigExchange_t){0};
+
+    /* 初始化原有采样环形缓冲区 */
+    ring_buffer_init(
+        &sample_buffer,
+        sample_storage,
+        sizeof(sample_storage[0]),
+        SAMPLE_BUFFER_CAPACITY);
+
+    /* 初始化四个服务 */
+    health_service_init();
+
+    sample_service_init();
+
+    can_service_init();
+
+    if (config_service_init() != PROJECT_OK)
+    {
+        Platform_LogInfo(
+            "F103",
+            "config service init failed");
+
+        return false;
+    }
+
+    /* 创建静态 CAN 接收队列 */
+    rx_queue = xQueueCreateStatic(
+        CAN_RX_QUEUE_LENGTH,
+        sizeof(CanFrame_t),
+        rx_queue_storage,
+        &rx_queue_control);
+
     if (rx_queue == NULL) {
         return false;
     }
 
-    if (rx_queue == NULL) {
+    /* 创建 CAN 发送任务 */
+    if (xTaskCreate(
+            CanTxTask,
+            "CanTxTask",
+            CAN_TX_STACK_WORDS,
+            NULL,
+            tskIDLE_PRIORITY + 1U,
+            &tx_task_handle) != pdPASS) {
+
         return false;
     }
 
-    if (xTaskCreate(CanTxTask, "CanTxTask",
-                    CAN_TX_STACK_WORDS, NULL,
-                    tskIDLE_PRIORITY + 1U, &tx_task_handle) != pdPASS) {
-        return false;
-    }
-
-    if (xTaskCreate(SampleTask, "SampleTask",
-                    SAMPLE_STACK_WORDS, NULL,
-                    tskIDLE_PRIORITY + 2U, &sample_task_handle) != pdPASS) {
+    /* 创建采样任务 */
+    if (xTaskCreate(
+            SampleTask,
+            "SampleTask",
+            SAMPLE_STACK_WORDS,
+            NULL,
+            tskIDLE_PRIORITY + 2U,
+            &sample_task_handle) != pdPASS)
+    {
         vTaskDelete(tx_task_handle);
+
         tx_task_handle = NULL;
+
         return false;
     }
 
-    if (xTaskCreate(CanRxTask, "CanRxTask",
-                    CAN_RX_STACK_WORDS, NULL,
-                    tskIDLE_PRIORITY + 3U, &rx_task_handle) != pdPASS) {
+    /* 创建 CAN 接收任务 */
+    if (xTaskCreate(
+            CanRxTask,
+            "CanRxTask",
+            CAN_RX_STACK_WORDS,
+            NULL,
+            tskIDLE_PRIORITY + 3U,
+            &rx_task_handle) != pdPASS)
+    {
         vTaskDelete(sample_task_handle);
         vTaskDelete(tx_task_handle);
+
         sample_task_handle = NULL;
         tx_task_handle = NULL;
+
         return false;
     }
 
