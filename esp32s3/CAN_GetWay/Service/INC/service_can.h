@@ -48,6 +48,23 @@ typedef struct
     // 配置发送结果队列拒绝次数
     uint32_t config_tx_result_reject_count;
 
+    /* ---------- CAN 控制器恢复统计 ---------- */
+
+    // 独立 Bus-Off 故障发生次数
+    uint32_t bus_off_count;
+
+    // 成功发起恢复请求次数
+    uint32_t recovery_request_count;
+
+    // 控制器恢复并重新启动成功次数
+    uint32_t recovery_success_count;
+
+    // 发起恢复或重新启动失败次数
+    uint32_t recovery_fail_count;
+
+    // 恢复等待超时次数
+    uint32_t recovery_timeout_count;
+
 } CanStats_t;
 
 

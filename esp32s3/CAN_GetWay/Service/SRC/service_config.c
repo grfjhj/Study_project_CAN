@@ -31,12 +31,152 @@
 // 日志缓冲区大小
 #define CONFIG_LOG_BUFFER_SIZE          192U
 // 调试日志开关
-#define CONFIG_DEBUG_LOG_ENABLE         DAY09_CONFIG_TEST
+#define CONFIG_PERIODIC_TEST            (DAY09_CONFIG_TEST || DAY10_CONFIG_FAULT_TEST)
+#define CONFIG_DEBUG_LOG_ENABLE         (CONFIG_PERIODIC_TEST || DAY10_CONFIG_TEST)
 
-#if DAY09_CONFIG_TEST
+#if CONFIG_DEBUG_LOG_ENABLE
 #define CONFIG_TEST_START_DELAY_MS      3000U
+#endif
+
+#if CONFIG_PERIODIC_TEST
 #define CONFIG_TEST_INTERVAL_MS         6000U
 #endif
+
+#if DAY10_CONFIG_FAULT_TEST
+#define CONFIG_FAULT_CASE_COUNT         11U
+#endif
+
+/* ==================== Day10 自动化配置测试 ==================== */
+#if DAY10_CONFIG_TEST
+
+// 应答完成后的观察时间，独立于应答超时
+#define CONFIG_TEST_NORMAL_WAIT_MS      3000U
+#define CONFIG_TEST_EFFECT_WAIT_MS      5000U
+#define CONFIG_TEST_QUERY_WAIT_MS       1000U
+
+typedef struct
+{
+    const char *name;
+    uint8_t parameter_id;
+    uint16_t request_value;
+    uint8_t expected_result;    // 预期协议结果码
+    uint16_t expected_value;    // 预期实际生效值
+    uint32_t observe_ms;
+} ConfigTestCase_t;
+
+// 按 CAN 通信协议 A、B 组顺序执行，查询沿用 A 组结束时的配置。
+static const ConfigTestCase_t config_test_cases[] =
+{
+    // 设置采样周期为 10 ms
+    {
+        .name = "A01",
+        .parameter_id = CAN_CONFIG_PARAM_SAMPLE_PERIOD,
+        .request_value = 10U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = 10U,
+        .observe_ms = CONFIG_TEST_NORMAL_WAIT_MS
+    },
+    // 设置上报周期为 20 ms
+    {
+        .name = "A02",
+        .parameter_id = CAN_CONFIG_PARAM_REPORT_PERIOD,
+        .request_value = 20U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = 20U,
+        .observe_ms = CONFIG_TEST_EFFECT_WAIT_MS
+    },
+    // 切换至三角波
+    {
+        .name = "A03",
+        .parameter_id = CAN_CONFIG_PARAM_SOURCE,
+        .request_value = CAN_CONFIG_SOURCE_TRIANGLE,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = CAN_CONFIG_SOURCE_TRIANGLE,
+        .observe_ms = CONFIG_TEST_EFFECT_WAIT_MS
+    },
+    // ADC 暂不可用，保留三角波
+    {
+        .name = "A04",
+        .parameter_id = CAN_CONFIG_PARAM_SOURCE,
+        .request_value = CAN_CONFIG_SOURCE_ADC,
+        .expected_result = CAN_CONFIG_RESULT_UNAVAILABLE,
+        .expected_value = CAN_CONFIG_SOURCE_TRIANGLE,
+        .observe_ms = CONFIG_TEST_NORMAL_WAIT_MS
+    },
+    // 停止采集
+    {
+        .name = "A05",
+        .parameter_id = CAN_CONFIG_PARAM_ENABLED,
+        .request_value = 0U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = 0U,
+        .observe_ms = CONFIG_TEST_EFFECT_WAIT_MS
+    },
+    // 恢复采集
+    {
+        .name = "A06",
+        .parameter_id = CAN_CONFIG_PARAM_ENABLED,
+        .request_value = 1U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = 1U,
+        .observe_ms = CONFIG_TEST_EFFECT_WAIT_MS
+    },
+    // 查询采样周期
+    {
+        .name = "B01",
+        .parameter_id = CAN_CONFIG_QUERY_SAMPLE_PERIOD,
+        .request_value = 0U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = 10U,
+        .observe_ms = CONFIG_TEST_QUERY_WAIT_MS
+    },
+    // 查询上报周期
+    {
+        .name = "B02",
+        .parameter_id = CAN_CONFIG_QUERY_REPORT_PERIOD,
+        .request_value = 0U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = 20U,
+        .observe_ms = CONFIG_TEST_QUERY_WAIT_MS
+    },
+    // 查询数据源
+    {
+        .name = "B03",
+        .parameter_id = CAN_CONFIG_QUERY_SOURCE,
+        .request_value = 0U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = CAN_CONFIG_SOURCE_TRIANGLE,
+        .observe_ms = CONFIG_TEST_QUERY_WAIT_MS
+    },
+    // 查询采集使能
+    {
+        .name = "B04",
+        .parameter_id = CAN_CONFIG_QUERY_ENABLED,
+        .request_value = 0U,
+        .expected_result = CAN_CONFIG_RESULT_OK,
+        .expected_value = 1U,
+        .observe_ms = CONFIG_TEST_QUERY_WAIT_MS
+    }
+};
+
+#define CONFIG_TEST_CASE_COUNT \
+    (sizeof(config_test_cases) / sizeof(config_test_cases[0]))
+
+// 仅由 ConfigTask 推进，每次启动执行一轮。
+typedef struct
+{
+    size_t index;
+    uint32_t pass_count;
+    uint32_t fail_count;
+    uint32_t retry_count;
+    uint16_t request_sequence;
+    uint64_t next_time_ms;
+    bool started;
+    bool waiting_result;
+    bool finished;
+} ConfigTestContext_t;
+
+#endif /* DAY10_CONFIG_TEST */
 
 /* ==================== 模块私有变量 ==================== */
 // 配置任务句柄
@@ -185,6 +325,12 @@ static bool Config_IsValidRequest(const ConfigRequest_t *request)
 
             return request->value >= 1U &&
                    request->value <= 10000U;
+
+        case CAN_CONFIG_PARAM_SOURCE:
+            return request->value <= CAN_CONFIG_SOURCE_ADC;
+
+        case CAN_CONFIG_PARAM_ENABLED:
+            return request->value <= 1U;
 
         default:
             return false;
@@ -494,6 +640,7 @@ static void Config_UpdateConfirmed(const CanConfigResponse_t *response)
             break;
 
         case CAN_CONFIG_QUERY_SOURCE:
+        case CAN_CONFIG_PARAM_SOURCE:
             changed = !confirmed_config.data_source_confirmed ||
                       confirmed_config.data_source != response->effective_period_ms;
             confirmed_config.data_source = (uint8_t)response->effective_period_ms;
@@ -501,6 +648,7 @@ static void Config_UpdateConfirmed(const CanConfigResponse_t *response)
             break;
 
         case CAN_CONFIG_QUERY_ENABLED:
+        case CAN_CONFIG_PARAM_ENABLED:
             changed = !confirmed_config.sampling_enabled_confirmed ||
                       confirmed_config.sampling_enabled != (response->effective_period_ms != 0U);
             confirmed_config.sampling_enabled = response->effective_period_ms != 0U;
@@ -1111,6 +1259,176 @@ static void Config_CheckTimeout(uint64_t now_ms)
     );
 }
 
+#if DAY10_CONFIG_TEST
+
+static void ConfigTest_Finish(
+    ConfigTestContext_t *test,
+    const char *abort_reason)
+{
+    if (test->finished)
+    {
+        return;
+    }
+
+    test->finished = true;
+    test->waiting_result = false;
+    size_t executed = test->pass_count + test->fail_count;
+
+    if (abort_reason != NULL)
+    {
+        Config_Log("CONFIG_TEST ABORT Index=%zu Reason=%s",
+                   test->index, abort_reason);
+    }
+
+    Config_Log(
+        "CONFIG_TEST SUMMARY Total=%zu Executed=%zu Pass=%" PRIu32
+        " Fail=%" PRIu32 " Skipped=%zu Retry=%" PRIu32,
+        CONFIG_TEST_CASE_COUNT, executed, test->pass_count,
+        test->fail_count, CONFIG_TEST_CASE_COUNT - executed, test->retry_count
+    );
+}
+
+static bool ConfigTest_CheckResult(
+    const ConfigTestCase_t *test_case,
+    uint16_t request_sequence,
+    const ConfigResult_t *result)
+{
+    // A04 的预期结果是节点明确拒绝 ADC，且保留三角波。
+    ConfigState_t expected_state =
+        test_case->expected_result == CAN_CONFIG_RESULT_OK
+            ? CONFIG_STATE_SUCCESS : CONFIG_STATE_FAILED;
+
+    return result->valid &&
+           result->node_id == CAN_ID_F103_NODE &&
+           result->request_sequence == request_sequence &&
+           result->parameter_id == test_case->parameter_id &&
+           result->requested_value == test_case->request_value &&
+           result->response_valid &&
+           result->error_code == PROJECT_OK &&
+           result->result_code == test_case->expected_result &&
+           result->effective_value == test_case->expected_value &&
+           result->state == expected_state;
+}
+
+// 每次只推进当前步骤，观察期间仍由原任务处理 CAN 事件及超时。
+static void ConfigTest_Process(ConfigTestContext_t *test, uint64_t now_ms)
+{
+    if (test->finished || config_context.busy || now_ms < test->next_time_ms)
+    {
+        return;
+    }
+
+    if (test->index >= CONFIG_TEST_CASE_COUNT)
+    {
+        ConfigTest_Finish(test, NULL);
+        return;
+    }
+
+    const ConfigTestCase_t *test_case = &config_test_cases[test->index];
+    if (test->waiting_result)
+    {
+        const ConfigResult_t *result = &config_context.last_result;
+        if (!result->valid || result->request_sequence != test->request_sequence)
+        {
+            ConfigTest_Finish(test, "RequestSequenceMismatch");
+            return;
+        }
+
+        test->retry_count += result->retry_count;
+        Config_Log(
+            "CONFIG_TEST RESULT %s Seq=%u Param=0x%02X State=%s "
+            "Response=%u Result=0x%02X Effective=%u Retry=%u Error=%d",
+            test_case->name, (unsigned int)result->request_sequence,
+            (unsigned int)result->parameter_id,
+            Service_Config_StateToString(result->state),
+            (unsigned int)result->response_valid,
+            (unsigned int)result->result_code,
+            (unsigned int)result->effective_value,
+            (unsigned int)result->retry_count, (int)result->error_code
+        );
+
+        if (ConfigTest_CheckResult(test_case, test->request_sequence, result))
+        {
+            test->pass_count++;
+            Config_Log("CONFIG_TEST PASS %s", test_case->name);
+        }
+        else
+        {
+            test->fail_count++;
+            Config_Log(
+                "CONFIG_TEST FAIL %s ExpectedResult=0x%02X ActualResult=0x%02X "
+                "ExpectedValue=%u ActualValue=%u",
+                test_case->name, (unsigned int)test_case->expected_result,
+                (unsigned int)result->result_code,
+                (unsigned int)test_case->expected_value,
+                (unsigned int)result->effective_value
+            );
+        }
+
+        // 没有有效应答时无法确认后续用例依赖的节点配置。
+        if (!result->response_valid)
+        {
+            ConfigTest_Finish(test, "NoValidResponse");
+            return;
+        }
+
+        test->waiting_result = false;
+        test->next_time_ms = now_ms + test_case->observe_ms;
+        test->index++;
+        return;
+    }
+
+    NodeSnapshot_t node = {0};
+    if (recovery_query != 0U || Service_Node_GetSnapshot(&node) != PROJECT_OK)
+    {
+        return;
+    }
+
+    if (node.state != NODE_STATE_ONLINE)
+    {
+        if (test->started)
+        {
+            ConfigTest_Finish(test, "NodeNotOnline");
+        }
+        return;
+    }
+
+    if (!test->started)
+    {
+        test->started = true;
+        Config_Log("CONFIG_TEST START Total=%zu", CONFIG_TEST_CASE_COUNT);
+    }
+
+    const ConfigRequest_t request = {
+        .node_id = CAN_ID_F103_NODE,
+        .parameter_id = test_case->parameter_id,
+        .value = test_case->request_value
+    };
+    ProjectError_t ret = Service_Config_Submit(&request);
+    if (ret == PROJECT_ERR_BUSY)
+    {
+        return;
+    }
+    if (ret != PROJECT_OK)
+    {
+        test->fail_count++;
+        Config_Log("CONFIG_TEST FAIL %s SubmitError=%d", test_case->name, (int)ret);
+        ConfigTest_Finish(test, "SubmitFailed");
+        return;
+    }
+
+    // 入口已独占，随后的 Config_StartRequest 在本任务内分配该序号。
+    test->request_sequence = next_request_sequence;
+    test->waiting_result = true;
+    Config_Log(
+        "CONFIG_TEST REQUEST %s Seq=%u Param=0x%02X Value=%u",
+        test_case->name, (unsigned int)test->request_sequence,
+        (unsigned int)request.parameter_id, (unsigned int)request.value
+    );
+}
+
+#endif /* DAY10_CONFIG_TEST */
+
 //配置服务任务
 static void ConfigTask(void *arg)
 {
@@ -1132,14 +1450,30 @@ static void ConfigTask(void *arg)
 
     Platform_LogCurrentTaskInfo();
 
-#if DAY09_CONFIG_TEST
+#if DAY10_CONFIG_TEST
+    ConfigTestContext_t day10_test = {
+        .next_time_ms = Platform_GetUptimeMs() + CONFIG_TEST_START_DELAY_MS
+    };
+    Config_Log("CONFIG_TEST DAY10 enabled Total=%zu", CONFIG_TEST_CASE_COUNT);
+#endif
+
+#if CONFIG_PERIODIC_TEST
     const ConfigRequest_t test_request = {
         .node_id = CAN_ID_F103_NODE,
         .parameter_id = CAN_CONFIG_PARAM_REPORT_PERIOD,
+#if DAY10_CONFIG_FAULT_TEST
+        .value = 20U
+#else
         .value = 10U
+#endif
     };
     uint64_t next_test_ms = Platform_GetUptimeMs() + CONFIG_TEST_START_DELAY_MS;
+#if DAY10_CONFIG_FAULT_TEST
+    unsigned int fault_case = 0U;
+    Config_Log("DAY10_CONFIG_FAULT_TEST enabled: D01-D11 report=20ms interval=6000ms");
+#else
     Config_Log("DAY09_CONFIG_TEST enabled: report=10ms interval=6000ms");
+#endif
 #endif
 
     for(;;)
@@ -1147,6 +1481,12 @@ static void ConfigTask(void *arg)
         // 1. 处理节点离线事件
         if (Config_HasInvalidateEvent())
         {
+#if DAY10_CONFIG_TEST
+            if (day10_test.started && !day10_test.finished)
+            {
+                ConfigTest_Finish(&day10_test, "NodeOfflineOrRestarted");
+            }
+#endif
             Config_InvalidateConfirmed();
 
             // 离线时原有在途配置失去确认基础
@@ -1197,7 +1537,7 @@ static void ConfigTask(void *arg)
         // 心跳恢复后逐项确认，沿用正式请求的互斥、匹配与超时机制。
         NodeSnapshot_t node = {0};
         bool need_snapshot = recovery_query != 0U && !config_context.busy;
-#if DAY09_CONFIG_TEST
+#if CONFIG_PERIODIC_TEST
         need_snapshot = need_snapshot || now_ms >= next_test_ms;
 #endif
         if (need_snapshot && Service_Node_GetSnapshot(&node) == PROJECT_OK &&
@@ -1212,7 +1552,7 @@ static void ConfigTask(void *arg)
             (void)Service_Config_Submit(&query);
         }
 
-#if DAY09_CONFIG_TEST
+#if CONFIG_PERIODIC_TEST
         // 无有效心跳或正在恢复时，不发送周期测试请求。
         if (now_ms >= next_test_ms &&
             (node.state == NODE_STATE_ONLINE || node.state == NODE_STATE_STALE))
@@ -1221,9 +1561,26 @@ static void ConfigTask(void *arg)
             ProjectError_t ret = Service_Config_Submit(&test_request);
             if (ret != PROJECT_OK)
             {
-                Config_Log("Day09 request skipped Error=%d", (int)ret);
+                Config_Log("Periodic request skipped Error=%d", (int)ret);
             }
+#if DAY10_CONFIG_FAULT_TEST
+            else
+            {
+                // 仅计新请求。重试由正式配置服务处理，保持原序号。
+                fault_case++;
+                Config_Log("CONFIG_FAULT D%02u Seq=%u", fault_case,
+                           (unsigned int)next_request_sequence);
+                if (fault_case == CONFIG_FAULT_CASE_COUNT)
+                {
+                    next_test_ms = UINT64_MAX;
+                }
+            }
+#endif
         }
+#endif
+
+#if DAY10_CONFIG_TEST
+        ConfigTest_Process(&day10_test, now_ms);
 #endif
 
         // 5. 当前没有正在处理的请求

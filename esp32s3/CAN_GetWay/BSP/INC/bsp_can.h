@@ -45,6 +45,8 @@ ProjectError_t BSP_CAN_Receive(CanFrame_t *out_frame,
 ProjectError_t BSP_CAN_GetState(BspCanState_t *out_state);  
 //输出当前错误计数及累计异常信息
 ProjectError_t BSP_CAN_GetError(BspCanErrorInfo_t *out_error);
+// 发起 Bus-Off 恢复，完成后控制器进入 STOPPED
+ProjectError_t BSP_CAN_InitiateRecovery(void);
 
 
 #endif

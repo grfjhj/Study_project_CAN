@@ -11,6 +11,17 @@ extern CAN_HandleTypeDef hcan;
 static volatile uint32_t tx_complete_count;
 static volatile uint32_t last_irq_error;
 
+/* ==================== CAN 故障恢复统计 ==================== */
+
+// 是否已经记录当前 Bus-Off 故障
+static volatile bool bus_off_active;
+
+// 累计观察到的 Bus-Off 次数
+static volatile uint32_t bus_off_count;
+
+// 累计确认恢复次数
+static volatile uint32_t recovery_count;
+
 static const uint32_t can_notifications =
     CAN_IT_TX_MAILBOX_EMPTY     |
     CAN_IT_RX_FIFO0_MSG_PENDING |
@@ -24,6 +35,36 @@ static const uint32_t can_notifications =
 static uint16_t filter_std_data_id(CanId_t id)
 {
     return (uint16_t)(id << 5U);
+}
+
+// 根据硬件当前状态更新 Bus-Off 及恢复统计
+// 调用方应处于 CAN 中断或任务临界区
+static void BSP_CAN_UpdateBusOffState(uint32_t esr)
+{
+    bool current_bus_off =
+        (esr & CAN_ESR_BOFF) != 0U;
+
+    // 1. 检测首次进入 Bus-Off
+    if (current_bus_off && !bus_off_active)
+    {
+        bus_off_active = true;
+
+        ++bus_off_count;
+    }
+
+    // 2. 检测硬件已经退出 Bus-Off
+    else if (!current_bus_off && bus_off_active)
+    {
+        // 排除控制器处于初始化或睡眠状态
+        uint32_t msr = hcan.Instance->MSR;
+
+        if ((msr & (CAN_MSR_INAK | CAN_MSR_SLAK)) == 0U)
+        {
+            bus_off_active = false;
+
+            ++recovery_count;
+        }
+    }
 }
 
 ProjectError_t BSP_CAN_Init(void)
@@ -109,6 +150,70 @@ uint32_t BSP_CAN_GetLastIrqError(void)
 {
     return last_irq_error;
 }
+
+// 获取 CAN 控制器当前状态及恢复统计
+ProjectError_t BSP_CAN_GetControllerStats(
+    BspCanControllerStats_t *out_stats)
+{
+    BspCanControllerStats_t stats = {0};
+
+    uint32_t esr;
+
+    // 1. 检查输出参数
+    if (out_stats == NULL)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    // 2. 检查 CAN 外设是否已初始化
+    if (hcan.Instance == NULL ||
+        HAL_CAN_GetState(&hcan) == HAL_CAN_STATE_RESET)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    // 3. 获取一致的控制器状态及统计快照
+    taskENTER_CRITICAL();
+
+    esr = hcan.Instance->ESR;
+
+    // 更新故障及恢复状态
+    BSP_CAN_UpdateBusOffState(esr);
+
+    // 保存累计统计
+    stats.bus_off_count = bus_off_count;
+    stats.recovery_count = recovery_count;
+
+    taskEXIT_CRITICAL();
+
+    // 4. 提取发送错误计数器
+    stats.tec = (uint8_t)(
+        (esr & CAN_ESR_TEC) >> CAN_ESR_TEC_Pos
+    );
+
+    // 5. 提取接收错误计数器
+    stats.rec = (uint8_t)(
+        (esr & CAN_ESR_REC) >> CAN_ESR_REC_Pos
+    );
+
+    // 6. 提取错误警告状态
+    stats.error_warning =
+        (esr & CAN_ESR_EWGF) != 0U;
+
+    // 7. 提取错误被动状态
+    stats.error_passive =
+        (esr & CAN_ESR_EPVF) != 0U;
+
+    // 8. 提取 Bus-Off 状态
+    stats.bus_off =
+        (esr & CAN_ESR_BOFF) != 0U;
+
+    // 9. 输出完整统计副本
+    *out_stats = stats;
+
+    return PROJECT_OK;
+}
+
 
 ProjectError_t BSP_CAN_Send(const CanFrame_t *frame, uint32_t timeout_ms)
 {
@@ -230,6 +335,11 @@ void HAL_CAN_TxMailbox0CompleteCallback(CAN_HandleTypeDef *handle)
     if (handle == &hcan)
     {
         ++tx_complete_count;
+
+        if (bus_off_active)
+        {
+            BSP_CAN_UpdateBusOffState(handle->Instance->ESR);
+        }
     }
 }
 
@@ -238,6 +348,11 @@ void HAL_CAN_TxMailbox1CompleteCallback(CAN_HandleTypeDef *handle)
     if (handle == &hcan)
     {
         ++tx_complete_count;
+
+        if (bus_off_active)
+        {
+            BSP_CAN_UpdateBusOffState(handle->Instance->ESR);
+        }
     }
 }
 
@@ -246,6 +361,11 @@ void HAL_CAN_TxMailbox2CompleteCallback(CAN_HandleTypeDef *handle)
     if (handle == &hcan)
     {
         ++tx_complete_count;
+
+        if (bus_off_active)
+        {
+            BSP_CAN_UpdateBusOffState(handle->Instance->ESR);
+        }
     }
 }
 
@@ -268,7 +388,13 @@ void HAL_CAN_ErrorCallback(CAN_HandleTypeDef *handle)
 {
     if (handle == &hcan)
     {
+        // 保留原有 HAL 错误记录
         last_irq_error = HAL_CAN_GetError(handle);
+
+        // 根据当前硬件状态更新 Bus-Off 统计
+        BSP_CAN_UpdateBusOffState(
+            handle->Instance->ESR
+        );
     }
 }
 

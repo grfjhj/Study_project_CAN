@@ -94,14 +94,68 @@ ProjectError_t health_service_get_stats(HealthStats_t *out_stats)
 
     taskEXIT_CRITICAL();
 
+    ProjectError_t ret =
+        BSP_CAN_GetControllerStats(
+            &snapshot.can_controller
+        );
+
+    if (ret != PROJECT_OK)
+    {
+        return ret;
+    }
+
     *out_stats = snapshot;
 
     return PROJECT_OK;
 }
 
+// 输出 CAN 控制器状态及恢复统计
+static void health_log_can_controller(
+    const BspCanControllerStats_t *stats)
+{
+    char message[104];
+
+    int length;
+
+    // 1. 输出错误计数器及控制器状态
+    length = snprintf(
+        message,
+        sizeof(message),
+        "TEC=%u REC=%u Warning=%u Passive=%u BusOff=%u",
+        (unsigned int)stats->tec,
+        (unsigned int)stats->rec,
+        (unsigned int)stats->error_warning,
+        (unsigned int)stats->error_passive,
+        (unsigned int)stats->bus_off
+    );
+
+    if (length > 0 &&
+        (size_t)length < sizeof(message))
+    {
+        Platform_LogInfo("CAN_CTRL", message);
+    }
+
+    // 2. 输出 Bus-Off 及恢复累计次数
+    length = snprintf(
+        message,
+        sizeof(message),
+        "BusOffCount=%lu RecoveryCount=%lu",
+        (unsigned long)stats->bus_off_count,
+        (unsigned long)stats->recovery_count
+    );
+
+    if (length > 0 &&
+        (size_t)length < sizeof(message))
+    {
+        Platform_LogInfo("CAN_RECOVERY", message);
+    }
+}
+
 void health_service_log(void)
 {
     static HealthStats_t last_stats;
+    // 首次输出控制器初始状态
+    static bool controller_log_initialized = false;
 
     HealthStats_t stats;
 
@@ -169,5 +223,26 @@ void health_service_log(void)
     }
 
     /* 保存本次统计，供下一次日志输出时比较 */
+    /* CAN 控制器状态或恢复统计发生变化时输出 */
+
+    const BspCanControllerStats_t *current =
+        &stats.can_controller;
+
+    const BspCanControllerStats_t *previous =
+        &last_stats.can_controller;
+
+    if (!controller_log_initialized ||
+        current->tec != previous->tec ||
+        current->rec != previous->rec ||
+        current->error_warning != previous->error_warning ||
+        current->error_passive != previous->error_passive ||
+        current->bus_off != previous->bus_off ||
+        current->bus_off_count != previous->bus_off_count ||
+        current->recovery_count != previous->recovery_count)
+    {
+        health_log_can_controller(current);
+
+        controller_log_initialized = true;
+    }
     last_stats = stats;
 }

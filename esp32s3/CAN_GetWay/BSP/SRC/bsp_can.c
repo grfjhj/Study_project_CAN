@@ -66,6 +66,19 @@ ProjectError_t BSP_CAN_Stop(void)
     return PROJECT_OK;
 }
 
+// 发起 CAN 控制器 Bus-Off 恢复
+ProjectError_t BSP_CAN_InitiateRecovery(void)
+{
+    esp_err_t ret = twai_initiate_recovery();
+
+    if (ret != ESP_OK)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    return PROJECT_OK;
+}
+
 ProjectError_t BSP_CAN_Send(const CanFrame_t *frame,
                             uint32_t timeout_ms)
 {   

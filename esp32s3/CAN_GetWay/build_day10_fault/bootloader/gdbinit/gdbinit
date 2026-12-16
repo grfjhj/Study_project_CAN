@@ -1,0 +1,2 @@
+source G:/CodeXProject/CAN-Gateway/esp32s3/CAN_GetWay/build_day10_fault/bootloader/gdbinit/symbols
+source G:/CodeXProject/CAN-Gateway/esp32s3/CAN_GetWay/build_day10_fault/bootloader/gdbinit/connect

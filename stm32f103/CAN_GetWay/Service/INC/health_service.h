@@ -4,6 +4,8 @@
 #include <stdint.h>
 
 #include "error_code.h"
+#include "bsp_can.h"
+
 
 /* 节点运行统计 */
 typedef struct {
@@ -30,6 +32,9 @@ typedef struct {
     /* CAN 控制器状态 */
     uint32_t can_error;              // 当前 HAL CAN 错误码
     uint32_t last_irq_error;         // 最近一次错误中断记录
+
+    /* CAN 控制器实时状态及恢复统计 */
+    BspCanControllerStats_t can_controller;
 } HealthStats_t;
 
 /* 初始化健康统计，任务启动前调用一次 */

@@ -12,6 +12,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
+#include <stdbool.h>
+
 
 /* ==================== CAN 接收任务配置 ==================== */
 
@@ -21,6 +23,14 @@
 
 #define CAN_RX_TIMEOUT_MS         100U
 #define CAN_RX_ERROR_DELAY_MS     100U
+
+/* ==================== CAN 控制器恢复参数 ==================== */
+
+// 等待硬件完成 Bus-Off 恢复的超时阈值
+#define CAN_RECOVERY_TIMEOUT_MS       3000U
+
+// 恢复请求或重新启动失败后的重试间隔
+#define CAN_RECOVERY_RETRY_MS         1000U
 
 /* ==================== CAN 发送任务配置 ==================== */
 
@@ -32,7 +42,26 @@
 #define CAN_TX_TIMEOUT_MS         100U
 #define CAN_TX_ERROR_DELAY_MS     1U
 
+/* ==================== CAN 控制器恢复上下文 ==================== */
 
+typedef struct
+{
+    // 当前是否正在处理一次 Bus-Off 故障
+    bool active;
+
+    // 是否已经成功发起恢复
+    bool recovery_requested;
+
+    // 本轮是否已经记录过恢复超时
+    bool timeout_recorded;
+
+    // 成功发起恢复的时间
+    uint64_t recovery_start_ms;
+
+    // 下一次允许执行恢复操作的时间
+    uint64_t next_retry_ms;
+
+} CanRecoveryContext_t;
 
 /* ==================== 任务句柄 ==================== */
 
@@ -126,6 +155,17 @@ static void Can_RecordTxResult(ProjectError_t result)
     portEXIT_CRITICAL(&can_stats_lock);
 }
 
+// 更新 CAN 控制器恢复统计
+// counter 必须指向 can_stats 内部的统计字段
+static void Can_IncrementRecoveryStat(uint32_t *counter)
+{
+    portENTER_CRITICAL(&can_stats_lock);
+
+    (*counter)++;
+
+    portEXIT_CRITICAL(&can_stats_lock);
+}
+
 //CAN 收发统计查询
 ProjectError_t Service_CAN_GetStats(
     CanStats_t *out_stats
@@ -150,10 +190,205 @@ ProjectError_t Service_CAN_GetStats(
 }
 
 
+// 非阻塞推进 CAN 控制器恢复，返回 true 时可立即继续接收
+static bool Can_ProcessRecovery(
+    CanRecoveryContext_t *recovery,
+    uint64_t now_ms)
+{
+    BspCanState_t state;
+    ProjectError_t ret;
+
+    // 1. 获取控制器实际状态
+    ret = BSP_CAN_GetState(&state);
+
+    if (ret != PROJECT_OK)
+    {
+        // 状态读取失败时保留原恢复上下文
+        return false;
+    }
+
+    switch (state)
+    {
+        /* ---------- 控制器正常运行 ---------- */
+
+        case BSP_CAN_STATE_RUNNING:
+
+            // 控制器已经恢复运行，清除旧恢复记录
+            if (recovery->active)
+            {
+                *recovery = (CanRecoveryContext_t){0};
+            }
+
+            return true;
+
+
+        /* ---------- 控制器进入 Bus-Off ---------- */
+
+        case BSP_CAN_STATE_BUS_OFF:
+
+            // 同一次 Bus-Off 只统计一次
+            if (!recovery->active)
+            {
+                recovery->active = true;
+
+                Can_IncrementRecoveryStat(
+                    &can_stats.bus_off_count
+                );
+
+                Platform_LogInfo(
+                    "CAN_RECOVERY",
+                    "Bus-Off detected"
+                );
+            }
+
+            // 驱动已经接受恢复请求
+            if (recovery->recovery_requested)
+            {
+                break;
+            }
+
+            // 恢复接口调用失败后，限制重试频率
+            if (now_ms < recovery->next_retry_ms)
+            {
+                break;
+            }
+
+            // 发起硬件恢复
+            ret = BSP_CAN_InitiateRecovery();
+
+            if (ret == PROJECT_OK)
+            {
+                recovery->recovery_requested = true;
+
+                recovery->recovery_start_ms = now_ms;
+
+                recovery->timeout_recorded = false;
+
+                recovery->next_retry_ms = 0U;
+
+                Can_IncrementRecoveryStat(
+                    &can_stats.recovery_request_count
+                );
+
+                Platform_LogInfo(
+                    "CAN_RECOVERY",
+                    "Recovery requested"
+                );
+            }
+            else
+            {
+                Can_IncrementRecoveryStat(
+                    &can_stats.recovery_fail_count
+                );
+
+                recovery->next_retry_ms =
+                    now_ms + CAN_RECOVERY_RETRY_MS;
+
+                Platform_LogInfo(
+                    "CAN_RECOVERY",
+                    "Recovery request failed"
+                );
+            }
+
+            break;
+
+
+        /* ---------- 控制器正在恢复 ---------- */
+
+        case BSP_CAN_STATE_RECOVERING:
+
+            // 恢复过程中不重复调用恢复接口
+            if (recovery->active &&
+                recovery->recovery_requested &&
+                !recovery->timeout_recorded)
+            {
+                uint64_t elapsed_ms =
+                    now_ms - recovery->recovery_start_ms;
+
+                if (elapsed_ms >= CAN_RECOVERY_TIMEOUT_MS)
+                {
+                    recovery->timeout_recorded = true;
+
+                    Can_IncrementRecoveryStat(
+                        &can_stats.recovery_timeout_count
+                    );
+
+                    Platform_LogInfo(
+                        "CAN_RECOVERY",
+                        "Recovery waiting timeout"
+                    );
+                }
+            }
+
+            break;
+
+
+        /* ---------- 恢复完成，控制器已停止 ---------- */
+
+        case BSP_CAN_STATE_STOPPED:
+
+            // 避免把主动停止误认为故障恢复完成
+            if (!recovery->active ||
+                !recovery->recovery_requested)
+            {
+                break;
+            }
+
+            // 限制重新启动失败后的重试频率
+            if (now_ms < recovery->next_retry_ms)
+            {
+                break;
+            }
+
+            // 硬件恢复完成后，重新启动控制器
+            ret = BSP_CAN_Start();
+
+            if (ret == PROJECT_OK)
+            {
+                Can_IncrementRecoveryStat(
+                    &can_stats.recovery_success_count
+                );
+
+                // 清除本轮恢复上下文
+                *recovery = (CanRecoveryContext_t){0};
+
+                Platform_LogInfo(
+                    "CAN_RECOVERY",
+                    "Controller restarted successfully"
+                );
+                return true;
+            }
+            else
+            {
+                Can_IncrementRecoveryStat(
+                    &can_stats.recovery_fail_count
+                );
+
+                recovery->next_retry_ms =
+                    now_ms + CAN_RECOVERY_RETRY_MS;
+
+                Platform_LogInfo(
+                    "CAN_RECOVERY",
+                    "Controller restart failed"
+                );
+            }
+
+            break;
+
+
+        default:
+            break;
+    }
+
+    return false;
+}
+
 static void CanRxTask(void *arg)
 {
     CanRxRecord_t record = {0};
     ProjectError_t ret;
+    // 仅由本接收任务维护的控制器恢复上下文
+    CanRecoveryContext_t recovery = {0};
 
     uint64_t last_log_time_ms = 0U;
 
@@ -208,14 +443,27 @@ static void CanRxTask(void *arg)
             continue;
         }
 
-        // 8. 其他接收异常
+        // 8. 控制器不可用或其他接收异常
         if (ret != PROJECT_OK)
         {
-            Platform_LogInfo(
-                "CAN_RX",
-                "CAN receive failed"
-            );
+            if (ret == PROJECT_ERR_UNAVAILABLE)
+            {
+                // 接收可能已经等待一段时间，重新获取时间
+                if (Can_ProcessRecovery(&recovery, Platform_GetUptimeMs()))
+                {
+                    // 控制器已运行，跳过异常延时，立即读取下一帧
+                    continue;
+                }
+            }
+            else
+            {
+                Platform_LogInfo(
+                    "CAN_RX",
+                    "CAN receive failed"
+                );
+            }
 
+            // 限制异常状态下的轮询频率
             vTaskDelay(
                 pdMS_TO_TICKS(CAN_RX_ERROR_DELAY_MS)
             );

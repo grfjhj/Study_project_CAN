@@ -92,6 +92,29 @@ Monitor_LogFormat(const char *tag, const char *format, ...)
     Platform_LogInfo(tag, log_buffer);
 }
 
+// 将 CAN 控制器状态转换为日志字符串
+static const char *Monitor_CanStateToString(
+    BspCanState_t state)
+{
+    switch (state)
+    {
+        case BSP_CAN_STATE_STOPPED:
+            return "STOPPED";
+
+        case BSP_CAN_STATE_RUNNING:
+            return "RUNNING";
+
+        case BSP_CAN_STATE_BUS_OFF:
+            return "BUS_OFF";
+
+        case BSP_CAN_STATE_RECOVERING:
+            return "RECOVERING";
+
+        default:
+            return "UNKNOWN";
+    }
+}
+
 // 驱动接受发送请求与控制器实际发送失败分别统计
 static void Monitor_LogCanStats(void)
 {
@@ -118,6 +141,20 @@ static void Monitor_LogCanStats(void)
         "CAN_TX_STAT", "ConfigTxReject=%" PRIu32,
         stats.config_tx_result_reject_count
     );
+    // CAN 控制器恢复累计统计
+    Monitor_LogFormat(
+        "CAN_RECOVERY",
+        "BusOff=%" PRIu32
+        " Request=%" PRIu32
+        " Success=%" PRIu32
+        " Fail=%" PRIu32
+        " Timeout=%" PRIu32,
+        stats.bus_off_count,
+        stats.recovery_request_count,
+        stats.recovery_success_count,
+        stats.recovery_fail_count,
+        stats.recovery_timeout_count
+    );
 }
 
 static void Monitor_LogBufferStats(void)
@@ -138,22 +175,49 @@ static void Monitor_LogBufferStats(void)
 static void Monitor_LogControllerStats(void)
 {
     BspCanErrorInfo_t error_info = {0};
+
+    BspCanState_t state;
+
+    const char *state_name = "UNKNOWN";
+
+    // 1. 获取控制器运行状态
+    if (BSP_CAN_GetState(&state) == PROJECT_OK)
+    {
+        state_name = Monitor_CanStateToString(state);
+    }
+
+    // 2. 获取控制器错误统计
     if (BSP_CAN_GetError(&error_info) != PROJECT_OK)
     {
-        Platform_LogInfo("CAN_CTRL", "Get controller statistics failed");
+        Monitor_LogFormat(
+            "CAN_CTRL",
+            "State=%s Get controller statistics failed",
+            state_name
+        );
+
         return;
     }
 
-    Monitor_LogFormat(
-        "CAN_CTRL", "TEC=%" PRIu32 " REC=%" PRIu32,
-        error_info.tx_error_counter, error_info.rx_error_counter
-    );
+    // 3. 输出控制器状态及错误计数器
     Monitor_LogFormat(
         "CAN_CTRL",
-        "TX_Failed=%" PRIu32 " RX_Missed=%" PRIu32
-        " RX_Overrun=%" PRIu32 " BusError=%" PRIu32,
-        error_info.tx_failed_count, error_info.rx_missed_count,
-        error_info.rx_overrun_count, error_info.bus_error_count
+        "State=%s TEC=%" PRIu32 " REC=%" PRIu32,
+        state_name,
+        error_info.tx_error_counter,
+        error_info.rx_error_counter
+    );
+
+    // 4. 输出控制器累计异常统计
+    Monitor_LogFormat(
+        "CAN_CTRL",
+        "TX_Failed=%" PRIu32
+        " RX_Missed=%" PRIu32
+        " RX_Overrun=%" PRIu32
+        " BusError=%" PRIu32,
+        error_info.tx_failed_count,
+        error_info.rx_missed_count,
+        error_info.rx_overrun_count,
+        error_info.bus_error_count
     );
 }
 
