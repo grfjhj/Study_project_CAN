@@ -8,6 +8,7 @@
 #include "esp_err.h"
 #include "esp_heap_caps.h"
 #include "esp_attr.h"
+#include "esp_timer.h"
 
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_panel_ops.h"
@@ -52,8 +53,14 @@
 
 /* ==================== LCD DMA 参数 ==================== */
 
-// 单次 DMA 完成等待超时
-#define LCD_DMA_TIMEOUT_MS         2000U
+// 正常 DMA 完成等待超时
+#define LCD_DMA_TIMEOUT_MS             50U
+
+// DMA 超时后的恢复等待时间
+#define LCD_DMA_RECOVERY_TIMEOUT_MS    100U
+
+// 持续故障时的日志输出周期
+#define LCD_DMA_FAULT_LOG_PERIOD_MS    1000U
 
 // 单缓冲最大像素数量
 #define LCD_DMA_PIXELS             \
@@ -68,6 +75,18 @@ _Static_assert(
     LCD_DMA_BYTES == BSP_LCD_MAX_TRANSFER_SIZE,
     "LCD DMA buffer size mismatch"
 );
+
+/* ==================== LCD DMA 传输状态 ==================== */
+
+typedef enum
+{
+    LCD_DMA_IDLE = 0,     // 当前无未完成的传输
+    LCD_DMA_BUSY,         // 已提交，等待 DMA 完成
+    LCD_DMA_TIMEOUT,      // 正常等待超时
+    LCD_DMA_FAULT         // 恢复等待超时，禁止复用缓冲区
+
+} LcdDmaState_t;
+
 
 /* ==================== 模块私有变量 ==================== */
 
@@ -86,8 +105,24 @@ static SemaphoreHandle_t lcd_flush_done = NULL;
 // LCD 完整初始化状态
 static bool lcd_ready = false;
 
-// 传输故障标志，故障后禁止继续覆盖 DMA 缓冲区
-static bool lcd_tx_fault = false;
+// 当前 DMA 传输状态
+static LcdDmaState_t lcd_dma_state = LCD_DMA_IDLE;
+
+// DMA 运行统计
+static DeviceLcdDmaStats_t lcd_dma_stats = {0};
+
+// DMA 等待开始时间
+static int64_t lcd_dma_wait_start_us = 0;
+
+// 持续故障日志时间
+static uint64_t lcd_dma_fault_log_ms = 0U;
+
+#if DAY13_DMA_SUBMIT_FAIL_TEST || DAY13_DMA_TIMEOUT_TEST
+
+// 每次启动只注入一次故障
+static bool lcd_dma_test_injected = false;
+
+#endif
 
 // 背光 GPIO 初始化状态
 static bool lcd_bl_initialized = false;
@@ -300,6 +335,28 @@ static bool IRAM_ATTR LCD_ColorDoneCallback(
     return task_woken == pdTRUE;
 }
 
+//更新 DMA 等待时间统计
+static void LCD_UpdateDmaWaitStats(void)
+{
+    int64_t now_us = esp_timer_get_time();
+
+    if (now_us < lcd_dma_wait_start_us)
+    {
+        return;
+    }
+
+    uint64_t wait_us =
+        (uint64_t)(now_us - lcd_dma_wait_start_us);
+
+    lcd_dma_stats.last_wait_us = wait_us;
+
+    if (wait_us > lcd_dma_stats.max_wait_us)
+    {
+        lcd_dma_stats.max_wait_us = wait_us;
+    }
+}
+
+
 //LCD 窗口及像素传输
 static ProjectError_t LCD_SendWindow(
     int x,
@@ -310,7 +367,7 @@ static ProjectError_t LCD_SendWindow(
     /* ---------- 1. 检查设备状态 ---------- */
 
     if (!lcd_ready ||
-        lcd_tx_fault ||
+        lcd_dma_state != LCD_DMA_IDLE ||
         lcd_io_handle == NULL ||
         lcd_dma_buffer == NULL ||
         lcd_flush_done == NULL)
@@ -327,8 +384,7 @@ static ProjectError_t LCD_SendWindow(
         x >= (int)BSP_LCD_WIDTH ||
         y >= (int)BSP_LCD_HEIGHT ||
         width > (int)BSP_LCD_WIDTH - x ||
-        height > (int)BSP_LCD_HEIGHT - y ||
-        height > (int)BSP_LCD_BATCH_LINES)
+        height > (int)BSP_LCD_HEIGHT - y)
     {
         return PROJECT_ERR_INVALID_ARG;
     }
@@ -340,6 +396,7 @@ static ProjectError_t LCD_SendWindow(
     {
         return PROJECT_ERR_INVALID_ARG;
     }
+
     /* ---------- 3. 计算实际窗口终点 ---------- */
 
     uint16_t x_start = (uint16_t)x;
@@ -351,7 +408,7 @@ static ProjectError_t LCD_SendWindow(
     uint16_t y_end =
         (uint16_t)(y + height - 1);
 
-    /* ---------- 4. 准备列地址参数 ---------- */
+     /* ---------- 4. 准备列地址参数 ---------- */
 
     const uint8_t column_data[4] =
     {
@@ -407,7 +464,41 @@ static ProjectError_t LCD_SendWindow(
         );
     }
 
-    /* ---------- 8. 提交 RGB565 像素数据 ---------- */
+    /* ---------- 8. 检查残留完成通知 ---------- */
+
+    // 仅在确认上一笔传输已经结束时清理
+    if (xSemaphoreTake(
+            lcd_flush_done,
+            0
+        ) == pdTRUE)
+    {
+        Platform_LogInfo(
+            LCD_LOG_TAG,
+            "Unexpected DMA completion cleared"
+        );
+    }
+
+    /* ---------- 9. 模拟一次提交失败 ---------- */
+
+#if DAY13_DMA_SUBMIT_FAIL_TEST
+
+    if (!lcd_dma_test_injected)
+    {
+        lcd_dma_test_injected = true;
+
+        lcd_dma_stats.submit_fail_count++;
+
+        Platform_LogInfo(
+            LCD_LOG_TAG,
+            "TEST: DMA submission failure injected"
+        );
+
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+#endif
+
+    /* ---------- 10. 提交 RGB565 像素数据 ---------- */
 
     ret = esp_lcd_panel_io_tx_color(
         lcd_io_handle,
@@ -418,31 +509,81 @@ static ProjectError_t LCD_SendWindow(
 
     if (ret != ESP_OK)
     {
-        // 保守处理，禁止继续覆盖可能仍在使用的缓冲区
-        lcd_tx_fault = true;
+        lcd_dma_stats.submit_fail_count++;
+
+        // 当前 IDF 版本及 SPI 配置下，
+        // 单次刷新只需一笔像素事务。
+        // 提交失败时没有成功入队的像素事务。
 
         return LCD_HandleError(
-            "LCD pixel transmission",
+            "LCD pixel submission",
             ret
         );
     }
 
-    /* ---------- 9. 等待 DMA 传输完成 ---------- */
+    /* ---------- 11. 记录 DMA 提交状态 ---------- */
 
-    if (xSemaphoreTake(
-            lcd_flush_done,
-            pdMS_TO_TICKS(LCD_DMA_TIMEOUT_MS)
-        ) != pdTRUE)
+    lcd_dma_stats.submit_count++;
+
+    lcd_dma_state = LCD_DMA_BUSY;
+
+    lcd_dma_wait_start_us = esp_timer_get_time();
+
+    /* ---------- 12. 等待 DMA 传输完成 ---------- */
+
+    BaseType_t dma_done;
+
+#if DAY13_DMA_TIMEOUT_TEST
+
+    if (!lcd_dma_test_injected)
     {
-        lcd_tx_fault = true;
+        lcd_dma_test_injected = true;
 
         Platform_LogInfo(
             LCD_LOG_TAG,
-            "LCD DMA timeout, buffer reuse disabled"
+            "TEST: DMA timeout injected"
+        );
+
+        // 模拟正常等待阶段超时
+        // 保留真实完成信号量供恢复阶段读取
+        dma_done = pdFALSE;
+    }
+    else
+
+#endif
+
+    {
+        dma_done = xSemaphoreTake(
+            lcd_flush_done,
+            pdMS_TO_TICKS(LCD_DMA_TIMEOUT_MS)
+        );
+    }
+
+    /* ---------- 13. 更新等待耗时 ---------- */
+
+    LCD_UpdateDmaWaitStats();
+
+    /* ---------- 14. 处理等待超时 ---------- */
+
+    if (dma_done != pdTRUE)
+    {
+        lcd_dma_state = LCD_DMA_TIMEOUT;
+
+        lcd_dma_stats.timeout_count++;
+
+        Platform_LogInfo(
+            LCD_LOG_TAG,
+            "DMA timeout, recovery required"
         );
 
         return PROJECT_ERR_TIMEOUT;
     }
+
+    /* ---------- 15. 确认正常完成 ---------- */
+
+    lcd_dma_state = LCD_DMA_IDLE;
+
+    lcd_dma_stats.done_count++;
 
     return PROJECT_OK;
 }
@@ -470,7 +611,7 @@ static ProjectError_t LCD_ReleaseResources(void)
 
     /* ---------- 2. 检查 DMA 安全状态 ---------- */
 
-    if (lcd_tx_fault)
+    if (lcd_dma_state != LCD_DMA_IDLE)
     {
         Platform_LogInfo(
             LCD_LOG_TAG,
@@ -566,7 +707,7 @@ ProjectError_t Device_LCD_Init(void)
 
     /* ---------- 1. 检查设备状态 ---------- */
 
-    if (lcd_tx_fault)
+    if (lcd_dma_state != LCD_DMA_IDLE)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
@@ -872,7 +1013,7 @@ ProjectError_t Device_LCD_BacklightSet(bool on)
     }
 
     // 传输故障时允许关闭背光，禁止重新开启
-    if (on && lcd_tx_fault)
+    if (on && lcd_dma_state != LCD_DMA_IDLE)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
@@ -927,6 +1068,201 @@ ProjectError_t Device_LCD_GetSize(
     return PROJECT_OK;
 }
 
+//获取 LCD 内部 DMA 绘图缓冲区
+ProjectError_t Device_LCD_GetDmaBuffer(
+    uint16_t **out_buffer,
+    size_t *out_size_bytes)
+{
+    /* ---------- 1. 初始化输出参数 ---------- */
+
+    if (out_buffer != NULL)
+    {
+        *out_buffer = NULL;
+    }
+
+    if (out_size_bytes != NULL)
+    {
+        *out_size_bytes = 0U;
+    }
+
+    /* ---------- 2. 检查输出参数 ---------- */
+
+    if (out_buffer == NULL ||
+        out_size_bytes == NULL)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+    /* ---------- 3. 检查 LCD 及 DMA 状态 ---------- */
+
+    if (!lcd_ready ||
+        lcd_dma_state != LCD_DMA_IDLE ||
+        lcd_dma_buffer == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    /* ---------- 4. 返回已有 DMA 缓冲区 ---------- */
+
+    *out_buffer = lcd_dma_buffer;
+    *out_size_bytes = LCD_DMA_BYTES;
+
+    return PROJECT_OK;
+}
+
+//刷新指定矩形区域，直接使用已有 DMA 缓冲区
+ProjectError_t Device_LCD_FlushRect(
+    int x,
+    int y,
+    int width,
+    int height,
+    const uint16_t *pixels)
+{
+    /* ---------- 1. 检查像素指针 ---------- */
+
+    if (pixels == NULL)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    /* ---------- 2. 检查 LCD 及 DMA 状态 ---------- */
+
+    if (!lcd_ready ||
+        lcd_dma_state != LCD_DMA_IDLE ||
+        lcd_dma_buffer == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    /* ---------- 3. 检查缓冲区地址 ---------- */
+
+    if (pixels != lcd_dma_buffer)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    /* ---------- 4. 设置窗口并发送像素 ---------- */
+
+    return LCD_SendWindow(
+        x,
+        y,
+        width,
+        height
+    );
+}
+
+//确认 DMA 已停止访问当前绘图缓冲区
+ProjectError_t Device_LCD_EnsureBufferIdle(void)
+{
+    /* ---------- 1. 检查设备资源 ---------- */
+
+    if (!lcd_ready ||
+        lcd_dma_buffer == NULL ||
+        lcd_flush_done == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    /* ---------- 2. 当前无未完成传输 ---------- */
+
+    if (lcd_dma_state == LCD_DMA_IDLE)
+    {
+        return PROJECT_OK;
+    }
+
+    /* ---------- 3. 检查可恢复状态 ---------- */
+
+    if (lcd_dma_state != LCD_DMA_BUSY &&
+        lcd_dma_state != LCD_DMA_TIMEOUT &&
+        lcd_dma_state != LCD_DMA_FAULT)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    /* ---------- 4. 等待迟到的 DMA 完成通知 ---------- */
+
+    BaseType_t dma_done = xSemaphoreTake(
+        lcd_flush_done,
+        pdMS_TO_TICKS(LCD_DMA_RECOVERY_TIMEOUT_MS)
+    );
+
+    /* ---------- 5. 收到真实完成通知 ---------- */
+
+    if (dma_done == pdTRUE)
+    {
+        LCD_UpdateDmaWaitStats();
+
+        lcd_dma_stats.done_count++;
+
+        if (lcd_dma_state == LCD_DMA_TIMEOUT ||
+            lcd_dma_state == LCD_DMA_FAULT)
+        {
+            lcd_dma_stats.recovery_count++;
+
+            Platform_LogInfo(
+                LCD_LOG_TAG,
+                "DMA recovery succeeded"
+            );
+        }
+
+        lcd_dma_state = LCD_DMA_IDLE;
+
+        return PROJECT_OK;
+    }
+
+    /* ---------- 6. 记录恢复等待耗时 ---------- */
+
+    LCD_UpdateDmaWaitStats();
+
+    /* ---------- 7. 首次恢复等待失败 ---------- */
+
+    if (lcd_dma_state != LCD_DMA_FAULT)
+    {
+        lcd_dma_state = LCD_DMA_FAULT;
+
+        lcd_dma_stats.recovery_fail_count++;
+
+        lcd_dma_fault_log_ms = Platform_GetUptimeMs();
+
+        Platform_LogInfo(
+            LCD_LOG_TAG,
+            "DMA recovery timeout, buffer locked"
+        );
+
+        return PROJECT_ERR_TIMEOUT;
+    }
+
+    /* ---------- 8. 持续故障限频日志 ---------- */
+
+    uint64_t now_ms = Platform_GetUptimeMs();
+
+    if (now_ms - lcd_dma_fault_log_ms >=
+        LCD_DMA_FAULT_LOG_PERIOD_MS)
+    {
+        lcd_dma_fault_log_ms = now_ms;
+
+        Platform_LogInfo(
+            LCD_LOG_TAG,
+            "DMA fault persists, waiting for completion"
+        );
+    }
+
+    return PROJECT_ERR_TIMEOUT;
+}
+
+// 获取 LCD DMA 运行统计
+ProjectError_t Device_LCD_GetDmaStats(
+    DeviceLcdDmaStats_t *out_stats)
+{
+    if (out_stats == NULL)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    *out_stats = lcd_dma_stats;
+
+    return PROJECT_OK;
+}
+
 //LCD 矩形颜色填充
 ProjectError_t Device_LCD_FillRect(
     int x,
@@ -938,7 +1274,7 @@ ProjectError_t Device_LCD_FillRect(
     /* ---------- 1. 检查设备状态 ---------- */
 
     if (!lcd_ready ||
-        lcd_tx_fault ||
+        lcd_dma_state != LCD_DMA_IDLE ||
         lcd_dma_buffer == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;

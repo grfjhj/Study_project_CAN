@@ -407,7 +407,7 @@ static void Monitor_LogTaskStats(void)
     int32_t data_stack = -1;
     int32_t config_stack = -1;
 
-    int32_t mock_ui_stack = -1;
+    int32_t lvgl_stack = -1;
     int32_t mock_upload_stack = -1;
     int32_t monitor_stack = -1;
 
@@ -499,9 +499,9 @@ static void Monitor_LogTaskStats(void)
         {
             config_stack = stack_free;
         }
-        else if (strcmp(task_name, "MockUiTask") == 0)
+        else if (strcmp(task_name, "LvglTask") == 0)
         {
-            mock_ui_stack = stack_free;
+            lvgl_stack = stack_free;
         }
         else if (strcmp(task_name, "MockUploadTask") == 0 ||
                  strcmp(task_name, "MockUploadTest") == 0)
@@ -534,10 +534,10 @@ static void Monitor_LogTaskStats(void)
 
     Monitor_LogFormat(
         "SYS_STACK",
-        "MockUi=%" PRId32 " "
+        "Lvgl=%" PRId32 " "
         "MockUpload=%" PRId32 " "
         "Monitor=%" PRId32 " B",
-        mock_ui_stack,
+        lvgl_stack,
         mock_upload_stack,
         monitor_stack
     );
