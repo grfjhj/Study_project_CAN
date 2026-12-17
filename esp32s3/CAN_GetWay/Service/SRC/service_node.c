@@ -504,7 +504,8 @@ void Service_Node_OnSample(uint64_t rx_time_ms)
 ProjectError_t Service_Node_OnConfigConfirmed(
     uint16_t sample_period_ms,
     uint16_t report_period_ms,
-    bool sampling_enabled
+    bool sampling_enabled,
+    bool complete
 )
 {
     // 检查模块是否初始化
@@ -545,6 +546,19 @@ ProjectError_t Service_Node_OnConfigConfirmed(
         return PROJECT_ERR_UNAVAILABLE;
     }
 
+    // 部分确认也要及时更新过期阈值，不能提前结束 RECOVERING。
+    node_context.sample_period_ms = sample_period_ms;
+    node_context.report_period_ms = report_period_ms;
+    node_context.stale_threshold_ms =
+        Node_CalculateStaleThreshold(sample_period_ms, report_period_ms);
+
+    if (!complete)
+    {
+        Node_EvaluateState(now_ms);
+        Node_PublishSnapshot();
+        return PROJECT_OK;
+    }
+
     // 判断是否由主动停采恢复为开启采集
     bool sampling_restarted =
         node_context.config_confirmed &&
@@ -558,21 +572,10 @@ ProjectError_t Service_Node_OnConfigConfirmed(
         recovery_confirm_time_ms = now_ms;
     }
 
-    // 更新当前生效配置
-    node_context.sample_period_ms = sample_period_ms;
-
-    node_context.report_period_ms = report_period_ms;
-
+    // 四项均已确认
     node_context.sampling_enabled = sampling_enabled;
 
     node_context.config_confirmed = true;
-
-    // 重新计算数据过期阈值
-    node_context.stale_threshold_ms =
-        Node_CalculateStaleThreshold(
-            sample_period_ms,
-            report_period_ms
-        );
 
     // 重新开启采集后，等待新的有效采样
     if (sampling_restarted)

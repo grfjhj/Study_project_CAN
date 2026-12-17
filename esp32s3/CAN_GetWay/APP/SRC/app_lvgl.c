@@ -1,6 +1,7 @@
 #include "app_lvgl.h"
 
 #include "device_lcd.h"
+#include "device_touch.h"
 #include "service_data.h"
 #include "service_monitor.h"
 #include "platform_log.h"
@@ -30,6 +31,23 @@
 #define LVGL_LOG_TAG               "LVGL"
 #define LVGL_LOG_BUFFER_SIZE       256U
 #define LVGL_BUFFER_LINES          20U
+
+/* ==================== LVGL 触摸参数 ==================== */
+
+// 触摸输入设备读取周期
+#define LVGL_TOUCH_READ_PERIOD_MS       20U
+
+// 触摸读取异常日志间隔
+#define LVGL_TOUCH_ERROR_LOG_MS         1000U
+
+// 触摸测试页面坐标显示更新周期
+#define LVGL_TOUCH_LABEL_PERIOD_MS      50U
+
+// 校准十字标记长度
+#define LVGL_TOUCH_CROSS_SIZE           17
+
+// 校准十字标记线宽
+#define LVGL_TOUCH_CROSS_WIDTH          3
 
 /* ==================== 界面颜色 ==================== */
 
@@ -99,11 +117,56 @@ static LvglUiStats_t lvgl_ui_stats = {0};
 static bool lvgl_update_pending = false;
 static uint8_t lvgl_color_index = 0U;
 
+/* ==================== LVGL 触摸相关变量 ==================== */
+
+// LVGL 触摸输入设备
+static lv_indev_t *lvgl_touch_indev = NULL;
+
+// 主页面
+static lv_obj_t *lvgl_main_screen = NULL;
+
+// 触摸测试页面
+static lv_obj_t *lvgl_touch_screen = NULL;
+
+// 触摸坐标显示标签
+static lv_obj_t *lvgl_touch_label = NULL;
+
+// 固定校准参数是否有效
+static bool lvgl_touch_calibrated = false;
+
+// 最近一次有效的触摸坐标
+static lv_point_t lvgl_last_touch_point = {0};
+
+// 当前是否处于有效按压状态
+static bool lvgl_touch_pressed = false;
+
+
 /* ==================== 私有函数声明 ==================== */
 
 static uint32_t Lvgl_TickGet(void);
 
 static ProjectError_t Lvgl_DisplayInit(void);
+
+static ProjectError_t Lvgl_TouchInit(void);
+
+static void Lvgl_TouchReadCallback(
+    lv_indev_t *indev,
+    lv_indev_data_t *data
+);
+
+static ProjectError_t Lvgl_CreateTouchCross(
+    lv_obj_t *parent,
+    int32_t x,
+    int32_t y
+);
+
+static ProjectError_t Lvgl_CreateTouchScreen(void);
+
+static void Lvgl_TouchButtonEvent(
+    lv_event_t *event
+);
+
+static void Lvgl_UpdateTouchLabel(void);
 
 static void Lvgl_FlushCallback(
     lv_display_t *display,
@@ -340,6 +403,238 @@ static ProjectError_t Lvgl_DisplayInit(void)
     return PROJECT_OK;
 }
 
+//初始化 XPT2046 并注册 LVGL 输入设备
+static ProjectError_t Lvgl_TouchInit(void)
+{
+     ProjectError_t ret;
+
+    /* ---------- 1. 初始化触摸设备 ---------- */
+
+    ret = Device_Touch_Init();
+
+    if (ret != PROJECT_OK)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Touch device initialization failed"
+        );
+
+        return ret;
+    }
+    /* ---------- 2. 检查固定校准参数 ---------- */
+
+    lvgl_touch_calibrated =
+        Device_Touch_IsCalibrated();
+
+    if (lvgl_touch_calibrated)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Fixed touch calibration configured"
+        );
+    }
+    else
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Touch calibration unavailable, raw sampling mode"
+        );
+    }
+      /* ---------- 3. 获取 LVGL 默认显示设备 ---------- */
+
+    lv_display_t *display = lv_display_get_default();
+
+    if (display == NULL)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Default LVGL display unavailable"
+        );
+
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    /* ---------- 4. 创建 LVGL 输入设备 ---------- */
+
+    lvgl_touch_indev = lv_indev_create();
+
+    if (lvgl_touch_indev == NULL)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "LVGL input device creation failed"
+        );
+
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    /* ---------- 5. 设置输入设备类型 ---------- */
+
+    lv_indev_set_type(
+        lvgl_touch_indev,
+        LV_INDEV_TYPE_POINTER
+    );
+
+    /* ---------- 6. 绑定当前显示设备 ---------- */
+
+    lv_indev_set_display(
+        lvgl_touch_indev,
+        display
+    );
+
+    /* ---------- 7. 注册触摸读取回调 ---------- */
+
+    lv_indev_set_read_cb(
+        lvgl_touch_indev,
+        Lvgl_TouchReadCallback
+    );
+
+    /* ---------- 8. 设置触摸读取周期 ---------- */
+
+    lv_timer_t *read_timer =
+        lv_indev_get_read_timer(lvgl_touch_indev);
+
+    if (read_timer == NULL)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "LVGL input read timer unavailable"
+        );
+
+        lv_indev_delete(lvgl_touch_indev);
+
+        lvgl_touch_indev = NULL;
+
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    lv_timer_set_period(
+        read_timer,
+        LVGL_TOUCH_READ_PERIOD_MS
+    );
+
+    /* ---------- 9. 初始化触摸状态 ---------- */
+
+    lvgl_last_touch_point.x = 0;
+    lvgl_last_touch_point.y = 0;
+
+    lvgl_touch_pressed = false;
+
+    Platform_LogInfo(
+        LVGL_LOG_TAG,
+        "LVGL pointer input initialized, period=20ms"
+    );
+
+    return PROJECT_OK;
+}
+
+//LVGL 触摸输入设备读取回调
+static void Lvgl_TouchReadCallback(
+    lv_indev_t *indev,
+    lv_indev_data_t *data)
+{
+    static uint64_t last_error_ms = 0U;
+    static bool error_logged = false;
+
+    ProjectError_t ret;
+
+    DeviceTouchPoint_t point = {0};
+
+    /* ---------- 1. 默认返回上一次坐标及松开状态 ---------- */
+
+    data->point = lvgl_last_touch_point;
+
+    data->state = LV_INDEV_STATE_RELEASED;
+
+    data->continue_reading = false;
+    /* ---------- 2. 未校准时仅采集原始坐标 ---------- */
+
+    if (!lvgl_touch_calibrated)
+    {
+        DeviceTouchRaw_t raw = {0};
+
+        ret = Device_Touch_ReadRaw(&raw);
+
+        lvgl_touch_pressed = false;
+
+        if (ret == PROJECT_OK)
+        {
+            error_logged = false;
+
+            return;
+        }
+    }
+    else
+    {
+        /* ---------- 3. 读取固定校准后的屏幕坐标 ---------- */
+
+        ret = Device_Touch_ReadPoint(&point);
+    }
+
+    /* ---------- 4. 处理触摸读取异常 ---------- */
+
+    if (ret != PROJECT_OK)
+    {
+        uint64_t now_ms = Platform_GetUptimeMs();
+
+        if (!error_logged ||
+            now_ms - last_error_ms >= LVGL_TOUCH_ERROR_LOG_MS)
+        {
+            char log_buffer[96];
+
+            snprintf(
+                log_buffer,
+                sizeof(log_buffer),
+                "Touch read failed, ret=%d",
+                (int)ret
+            );
+
+            Platform_LogInfo(
+                LVGL_LOG_TAG,
+                log_buffer
+            );
+
+            last_error_ms = now_ms;
+            error_logged = true;
+        }
+
+        /* 读取异常时取消正在进行的点击 */
+        if (lvgl_touch_pressed)
+        {
+            lv_indev_wait_release(indev);
+        }
+
+        lvgl_touch_pressed = false;
+
+        return;
+    }
+
+    error_logged = false;
+
+    /* ---------- 5. 处理正常松开 ---------- */
+
+    if (!point.pressed)
+    {
+        lvgl_touch_pressed = false;
+
+        return;
+    }
+
+    /* ---------- 6. 保存最近一次有效坐标 ---------- */
+
+    lvgl_last_touch_point.x = (int32_t)point.x;
+
+    lvgl_last_touch_point.y = (int32_t)point.y;
+
+    lvgl_touch_pressed = true;
+
+    /* ---------- 7. 输出 LVGL 按压状态 ---------- */
+
+    data->point = lvgl_last_touch_point;
+
+    data->state = LV_INDEV_STATE_PRESSED;
+}
+
 //LVGL 局部刷新回调
 static void Lvgl_FlushCallback(
     lv_display_t *display,
@@ -472,11 +767,460 @@ flush_finish:
     }
 }
 
+//在指定坐标创建固定校准十字标记
+static ProjectError_t Lvgl_CreateTouchCross(
+    lv_obj_t *parent,
+    int32_t x,
+    int32_t y)
+{
+     if (parent == NULL)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    /* ---------- 1. 创建横线及竖线 ---------- */
+
+    lv_obj_t *horizontal = lv_obj_create(parent);
+
+    lv_obj_t *vertical = lv_obj_create(parent);
+
+    if (horizontal == NULL || vertical == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    /* ---------- 2. 配置横线 ---------- */
+
+    lv_obj_set_size(
+        horizontal,
+        LVGL_TOUCH_CROSS_SIZE,
+        LVGL_TOUCH_CROSS_WIDTH
+    );
+
+    lv_obj_set_pos(
+        horizontal,
+        x - LVGL_TOUCH_CROSS_SIZE / 2,
+        y - LVGL_TOUCH_CROSS_WIDTH / 2
+    );
+
+    /* ---------- 3. 配置竖线 ---------- */
+
+    lv_obj_set_size(
+        vertical,
+        LVGL_TOUCH_CROSS_WIDTH,
+        LVGL_TOUCH_CROSS_SIZE
+    );
+
+    lv_obj_set_pos(
+        vertical,
+        x - LVGL_TOUCH_CROSS_WIDTH / 2,
+        y - LVGL_TOUCH_CROSS_SIZE / 2
+    );
+
+    /* ---------- 4. 统一设置标记样式 ---------- */
+
+    lv_obj_t *lines[] = {
+        horizontal,
+        vertical
+    };
+
+    for (size_t i = 0U; i < 2U; i++)
+    {
+        lv_obj_set_style_bg_color(
+            lines[i],
+            lv_color_hex(LVGL_COLOR_ACCENT),
+            0
+        );
+
+        lv_obj_set_style_bg_opa(
+            lines[i],
+            LV_OPA_COVER,
+            0
+        );
+
+        lv_obj_set_style_border_width(
+            lines[i],
+            0,
+            0
+        );
+
+        lv_obj_set_style_radius(
+            lines[i],
+            0,
+            0
+        );
+
+        lv_obj_set_style_pad_all(
+            lines[i],
+            0,
+            0
+        );
+
+        lv_obj_remove_flag(
+            lines[i],
+            LV_OBJ_FLAG_SCROLLABLE
+        );
+
+        lv_obj_remove_flag(
+            lines[i],
+            LV_OBJ_FLAG_CLICKABLE
+        );
+    }
+
+    return PROJECT_OK;
+}
+
+//主页面和触摸测试页面的按钮事件
+static void Lvgl_TouchButtonEvent(
+    lv_event_t *event)
+{
+     lv_event_code_t code =
+        lv_event_get_code(event);
+
+    lv_obj_t *target_screen =
+        (lv_obj_t *)lv_event_get_user_data(event);
+
+    if (target_screen == NULL)
+    {
+        return;
+    }
+
+    bool enter_test =
+        (target_screen == lvgl_touch_screen);
+
+    switch (code)
+    {
+        case LV_EVENT_PRESSED:
+
+            Platform_LogInfo(
+                LVGL_LOG_TAG,
+                enter_test
+                    ? "TOUCH TEST pressed"
+                    : "BACK pressed"
+            );
+
+            break;
+
+        case LV_EVENT_RELEASED:
+
+            Platform_LogInfo(
+                LVGL_LOG_TAG,
+                enter_test
+                    ? "TOUCH TEST released"
+                    : "BACK released"
+            );
+
+            break;
+
+        case LV_EVENT_PRESS_LOST:
+
+            Platform_LogInfo(
+                LVGL_LOG_TAG,
+                enter_test
+                    ? "TOUCH TEST press lost"
+                    : "BACK press lost"
+            );
+
+            break;
+
+        case LV_EVENT_CLICKED:
+
+            Platform_LogInfo(
+                LVGL_LOG_TAG,
+                enter_test
+                    ? "TOUCH TEST clicked"
+                    : "BACK clicked"
+            );
+
+            /* 切换到已经创建好的目标页面 */
+            lv_screen_load(target_screen);
+
+            /* 切页后清除上一页尚未完成的更新标记 */
+            lvgl_update_pending = false;
+
+            break;
+
+        default:
+            break;
+    }
+}
+
+//创建触摸测试及固定校准采样页面
+static ProjectError_t Lvgl_CreateTouchScreen(void)
+{
+     ProjectError_t ret;
+
+    /* ---------- 1. 创建独立页面 ---------- */
+
+    lvgl_touch_screen = lv_obj_create(NULL);
+
+    if (lvgl_touch_screen == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    lv_obj_set_style_bg_color(
+        lvgl_touch_screen,
+        lv_color_hex(LVGL_COLOR_BG),
+        0
+    );
+
+    lv_obj_set_style_bg_opa(
+        lvgl_touch_screen,
+        LV_OPA_COVER,
+        0
+    );
+
+    lv_obj_set_style_text_color(
+        lvgl_touch_screen,
+        lv_color_hex(LVGL_COLOR_TEXT),
+        0
+    );
+
+    lv_obj_set_style_pad_all(
+        lvgl_touch_screen,
+        0,
+        0
+    );
+
+    lv_obj_set_style_border_width(
+        lvgl_touch_screen,
+        0,
+        0
+    );
+
+    lv_obj_remove_flag(
+        lvgl_touch_screen,
+        LV_OBJ_FLAG_SCROLLABLE
+    );
+
+    /* ---------- 2. 创建页面标题 ---------- */
+
+    lv_obj_t *title =
+        lv_label_create(lvgl_touch_screen);
+
+    if (title == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    lv_label_set_text(
+        title,
+        lvgl_touch_calibrated
+            ? "TOUCH TEST"
+            : "RAW CALIBRATION"
+    );
+
+    lv_obj_set_style_text_color(
+        title,
+        lv_color_hex(LVGL_COLOR_ACCENT),
+        0
+    );
+
+    lv_obj_align(
+        title,
+        LV_ALIGN_TOP_MID,
+        0,
+        36
+    );
+
+    /* ---------- 3. 创建坐标显示标签 ---------- */
+
+    lvgl_touch_label =
+        lv_label_create(lvgl_touch_screen);
+
+    if (lvgl_touch_label == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    lv_label_set_text(
+        lvgl_touch_label,
+        lvgl_touch_calibrated
+            ? "X:---  Y:---"
+            : "Read raw data from log"
+    );
+
+    lv_obj_set_width(
+        lvgl_touch_label,
+        280
+    );
+
+    lv_obj_set_style_text_align(
+        lvgl_touch_label,
+        LV_TEXT_ALIGN_CENTER,
+        0
+    );
+
+    lv_obj_align(
+        lvgl_touch_label,
+        LV_ALIGN_TOP_MID,
+        0,
+        76
+    );
+
+    /* ---------- 4. 定义五个校准位置 ---------- */
+
+    static const lv_point_t points[] =
+    {
+        { .x = 20,  .y = 20  },
+        { .x = 299, .y = 20  },
+        { .x = 160, .y = 120 },
+        { .x = 20,  .y = 219 },
+        { .x = 299, .y = 219 }
+    };
+
+    /* ---------- 5. 创建五个十字标记 ---------- */
+
+    for (size_t i = 0U;
+         i < sizeof(points) / sizeof(points[0]);
+         i++)
+    {
+        ret = Lvgl_CreateTouchCross(
+            lvgl_touch_screen,
+            points[i].x,
+            points[i].y
+        );
+
+        if (ret != PROJECT_OK)
+        {
+            return ret;
+        }
+    }
+
+    /* ---------- 6. 未校准时只提供采样标记 ---------- */
+
+    if (!lvgl_touch_calibrated)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Raw calibration screen created"
+        );
+
+        return PROJECT_OK;
+    }
+
+    /* ---------- 7. 创建返回按钮 ---------- */
+
+    lv_obj_t *back_button =
+        lv_button_create(lvgl_touch_screen);
+
+    if (back_button == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    lv_obj_set_size(
+        back_button,
+        140,
+        36
+    );
+
+    lv_obj_set_pos(
+        back_button,
+        90,
+        160
+    );
+
+    lv_obj_set_style_bg_color(
+        back_button,
+        lv_color_hex(LVGL_COLOR_ACCENT),
+        LV_STATE_DEFAULT
+    );
+
+    lv_obj_set_style_bg_color(
+        back_button,
+        lv_color_hex(0x008C73U),
+        LV_STATE_PRESSED
+    );
+
+    lv_obj_set_style_bg_opa(
+        back_button,
+        LV_OPA_COVER,
+        0
+    );
+
+    lv_obj_set_style_radius(
+        back_button,
+        6,
+        0
+    );
+
+    lv_obj_set_style_shadow_width(
+        back_button,
+        0,
+        0
+    );
+
+    lv_obj_set_style_pad_all(
+        back_button,
+        0,
+        0
+    );
+
+    /* ---------- 8. 创建返回按钮文字 ---------- */
+
+    lv_obj_t *back_label =
+        lv_label_create(back_button);
+
+    if (back_label == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    lv_label_set_text(
+        back_label,
+        "BACK"
+    );
+
+    lv_obj_set_style_text_color(
+        back_label,
+        lv_color_hex(LVGL_COLOR_BG),
+        0
+    );
+
+    lv_obj_center(back_label);
+
+    /* ---------- 9. 注册返回按钮事件 ---------- */
+
+    if (lv_obj_add_event_cb(
+            back_button,
+            Lvgl_TouchButtonEvent,
+            LV_EVENT_ALL,
+            lvgl_main_screen) == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    Platform_LogInfo(
+        LVGL_LOG_TAG,
+        "Touch test screen created"
+    );
+
+    return PROJECT_OK;
+}
+
 /* ==================== 创建 LVGL 测试界面 ==================== */
 
 static ProjectError_t Lvgl_CreateWidgets(void)
 {
     lv_obj_t *screen = lv_screen_active();
+
+    /* 保存当前主页面 */
+    lvgl_main_screen = screen;
+
+    /* 提前创建触摸测试页面，供按钮事件使用 */
+    ProjectError_t ret = Lvgl_CreateTouchScreen();
+
+    if (ret != PROJECT_OK)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Touch screen creation failed"
+        );
+
+        return ret;
+    }
 
     if (screen == NULL)
     {
@@ -504,7 +1248,7 @@ static ProjectError_t Lvgl_CreateWidgets(void)
     lv_obj_set_pos(title, 16, 12);
     lv_obj_set_style_text_color(title, lv_color_hex(LVGL_COLOR_ACCENT), 0);
 
-    lv_label_set_text(day_label, "DAY 13");
+    lv_label_set_text(day_label, "DAY 14");
     lv_obj_align(day_label, LV_ALIGN_TOP_RIGHT, -16, 12);
 
     lv_obj_set_pos(value_panel, 16, 38);
@@ -593,13 +1337,30 @@ static ProjectError_t Lvgl_CreateWidgets(void)
     lv_obj_set_style_shadow_width(button, 0, 0);
     lv_obj_set_style_pad_all(button, 0, 0);
 
+    /* 按下时改变按钮背景颜色 */
+    lv_obj_set_style_bg_color(
+        button,
+        lv_color_hex(0x008C73U),
+        LV_STATE_PRESSED
+    );
+
+    /* 注册触摸测试页面切换事件 */
+    if (lv_obj_add_event_cb(
+            button,
+            Lvgl_TouchButtonEvent,
+            LV_EVENT_ALL,
+            lvgl_touch_screen) == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
     lv_obj_t *button_label = lv_label_create(button);
     if (button_label == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    lv_label_set_text(button_label, "BUTTON");
+    lv_label_set_text(button_label, "TOUCH TEST");
     lv_obj_set_style_text_color(button_label, lv_color_hex(LVGL_COLOR_BG), 0);
     lv_obj_center(button_label);
 
@@ -669,6 +1430,70 @@ static void Lvgl_UpdateWidgets(void)
 
     lvgl_ui_stats.update_count++;
     lvgl_update_pending = true;
+}
+
+//更新触摸测试页面的坐标显示
+static void Lvgl_UpdateTouchLabel(void)
+{
+    static uint64_t last_update_ms = 0U;
+
+    static bool last_pressed = false;
+
+    static lv_point_t last_point = {0};
+
+    /* ---------- 1. 检查页面和校准状态 ---------- */
+
+    if (!lvgl_touch_calibrated ||
+        lvgl_touch_label == NULL ||
+        lv_screen_active() != lvgl_touch_screen)
+    {
+        last_pressed = false;
+
+        return;
+    }
+
+    /* ---------- 2. 限制坐标显示更新频率 ---------- */
+
+    uint64_t now_ms = Platform_GetUptimeMs();
+
+    bool state_changed =
+        (last_pressed != lvgl_touch_pressed);
+
+    if (!state_changed &&
+        now_ms - last_update_ms <
+            LVGL_TOUCH_LABEL_PERIOD_MS)
+    {
+        return;
+    }
+
+    /* ---------- 3. 相同状态和坐标无需重复刷新 ---------- */
+
+    if (!state_changed &&
+        last_point.x == lvgl_last_touch_point.x &&
+        last_point.y == lvgl_last_touch_point.y)
+    {
+        return;
+    }
+
+     /* ---------- 4. 更新屏幕坐标 ---------- */
+
+    lv_label_set_text_fmt(
+        lvgl_touch_label,
+        "%s  X:%03d  Y:%03d",
+        lvgl_touch_pressed
+            ? "PRESS"
+            : "RELEASE",
+        (int)lvgl_last_touch_point.x,
+        (int)lvgl_last_touch_point.y
+    );
+
+    /* ---------- 5. 保存最近一次显示状态 ---------- */
+
+    last_point = lvgl_last_touch_point;
+
+    last_pressed = lvgl_touch_pressed;
+
+    last_update_ms = now_ms;
 }
 
 /* ==================== LVGL 运行统计 ==================== */
@@ -777,8 +1602,6 @@ static void LvglTask(void *arg)
 
     ProjectError_t ret;
 
-    /* ---------- 1. 输出任务启动信息 ---------- */
-
     Platform_LogCurrentTaskInfo();
 
     Platform_LogInfo(
@@ -786,27 +1609,33 @@ static void LvglTask(void *arg)
         "LVGL task started"
     );
 
-    /* ---------- 2. 初始化 LVGL ---------- */
+    /* ---------- 1. 初始化 LVGL ---------- */
 
     lv_init();
-
-    /* ---------- 3. 注册毫秒时基 ---------- */
 
     lv_tick_set_cb(Lvgl_TickGet);
 
     char version_buffer[80];
+
     int written = snprintf(
-        version_buffer, sizeof(version_buffer),
+        version_buffer,
+        sizeof(version_buffer),
         "LVGL %d.%d.%d initialized, tick=1ms",
-        LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH
+        LVGL_VERSION_MAJOR,
+        LVGL_VERSION_MINOR,
+        LVGL_VERSION_PATCH
     );
 
-    if (written > 0 && (size_t)written < sizeof(version_buffer))
+    if (written > 0 &&
+        (size_t)written < sizeof(version_buffer))
     {
-        Platform_LogInfo(LVGL_LOG_TAG, version_buffer);
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            version_buffer
+        );
     }
 
-    /* ---------- 4. 初始化显示设备 ---------- */
+    /* ---------- 2. 初始化 LCD 与 LVGL 显示设备 ---------- */
 
     ret = Lvgl_DisplayInit();
 
@@ -818,10 +1647,29 @@ static void LvglTask(void *arg)
         );
 
         vTaskDelete(NULL);
+
         return;
     }
 
-    /* ---------- 5. 创建界面控件 ---------- */
+    /* ---------- 3. 初始化触摸输入设备 ---------- */
+
+    ret = Lvgl_TouchInit();
+
+    if (ret != PROJECT_OK)
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "LVGL touch initialization failed"
+        );
+
+        (void)Device_LCD_BacklightSet(false);
+
+        vTaskDelete(NULL);
+
+        return;
+    }
+
+    /* ---------- 4. 创建主页面及触摸测试页面 ---------- */
 
     ret = Lvgl_CreateWidgets();
 
@@ -835,7 +1683,27 @@ static void LvglTask(void *arg)
         (void)Device_LCD_BacklightSet(false);
 
         vTaskDelete(NULL);
+
         return;
+    }
+
+    /* ---------- 5. 根据校准状态选择启动页面 ---------- */
+
+    if (!lvgl_touch_calibrated)
+    {
+        lv_screen_load(lvgl_touch_screen);
+
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Raw calibration screen active"
+        );
+    }
+    else
+    {
+        Platform_LogInfo(
+            LVGL_LOG_TAG,
+            "Main screen active"
+        );
     }
 
     Platform_LogInfo(
@@ -843,42 +1711,59 @@ static void LvglTask(void *arg)
         "LVGL display ready"
     );
 
-    /* ---------- 6. 初始化周期计时 ---------- */
+    /* ---------- 6. 初始化周期调度参数 ---------- */
 
     uint64_t now_ms = Platform_GetUptimeMs();
-    uint64_t next_update_ms = now_ms + LVGL_UPDATE_PERIOD_MS;
+
+    uint64_t next_update_ms =
+        now_ms + LVGL_UPDATE_PERIOD_MS;
+
     lvgl_ui_stats.last_stats_ms = now_ms;
 
     const TickType_t handler_period =
         pdMS_TO_TICKS(LVGL_HANDLER_PERIOD_MS);
 
-    /* ---------- 7. 界面运行循环 ---------- */
+    /* ---------- 7. LVGL 主循环 ---------- */
 
     for (;;)
     {
         now_ms = Platform_GetUptimeMs();
 
+        /* 主页面保持原有 100 ms 数据更新周期 */
         if (now_ms >= next_update_ms)
         {
-            // 按固定时间基准推进，跳过错过的周期
             uint64_t elapsed_periods =
-                (now_ms - next_update_ms) / LVGL_UPDATE_PERIOD_MS + 1U;
+                (now_ms - next_update_ms) /
+                LVGL_UPDATE_PERIOD_MS + 1U;
 
-            next_update_ms += elapsed_periods * LVGL_UPDATE_PERIOD_MS;
-            Lvgl_UpdateWidgets();
+            next_update_ms +=
+                elapsed_periods * LVGL_UPDATE_PERIOD_MS;
+
+            if (lv_screen_active() == lvgl_main_screen)
+            {
+                Lvgl_UpdateWidgets();
+            }
         }
 
+        /* LVGL 统一处理输入设备、事件及显示刷新 */
         lv_timer_handler();
 
-        // 退出刷新回调后再请求重绘
+        /* 更新触摸测试页面坐标 */
+        Lvgl_UpdateTouchLabel();
+
+        /* 保留原有 DMA 异常重绘处理 */
         if (lvgl_redraw_pending)
         {
             lvgl_redraw_pending = false;
+
             lv_obj_invalidate(lv_screen_active());
         }
 
+        /* 保留原有运行统计 */
         now_ms = Platform_GetUptimeMs();
-        if (now_ms - lvgl_ui_stats.last_stats_ms >= LVGL_LOG_PERIOD_MS)
+
+        if (now_ms - lvgl_ui_stats.last_stats_ms >=
+            LVGL_LOG_PERIOD_MS)
         {
             Lvgl_LogStats();
         }

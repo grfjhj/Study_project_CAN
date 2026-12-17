@@ -21,6 +21,7 @@ endif()
 idf_component_register(
     SRCS
         "SRC/device_lcd.c"
+        "SRC/device_touch.c"
 
     INCLUDE_DIRS
         "INC"

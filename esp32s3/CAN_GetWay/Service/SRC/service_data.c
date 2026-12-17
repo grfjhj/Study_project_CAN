@@ -747,17 +747,11 @@ static void Data_ApplyConfirmedConfig(void)
     // 用于运行时间容差及主动降采样判断
     data_config = confirmed;
 
-    // 3. 检查完整配置是否已经确认
-    if (!confirmed.sample_period_confirmed ||
-        !confirmed.report_period_confirmed ||
-        !confirmed.data_source_confirmed ||
-        !confirmed.sampling_enabled_confirmed)
-    {
-        // 当前版本尚未形成完整配置
-        last_config_version = confirmed.version;
-
-        return;
-    }
+    // 3. 未确认的周期单独采用协议默认值，不等待其他参数。
+    bool complete = confirmed.sample_period_confirmed &&
+                    confirmed.report_period_confirmed &&
+                    confirmed.data_source_confirmed &&
+                    confirmed.sampling_enabled_confirmed;
     // 4. 获取节点状态快照
     ret = Service_Node_GetSnapshot(
         &node_snapshot
@@ -774,11 +768,14 @@ static void Data_ApplyConfirmedConfig(void)
         return;
     }
 
-    // 6. 将完整配置应用到节点管理模块
+    // 6. 更新过期阈值，四项齐全后再确认完整配置
     ret = Service_Node_OnConfigConfirmed(
-        confirmed.sample_period_ms,
-        confirmed.report_period_ms,
-        confirmed.sampling_enabled
+        confirmed.sample_period_confirmed
+            ? confirmed.sample_period_ms : NODE_DEFAULT_SAMPLE_PERIOD_MS,
+        confirmed.report_period_confirmed
+            ? confirmed.report_period_ms : NODE_DEFAULT_REPORT_PERIOD_MS,
+        confirmed.sampling_enabled,
+        complete
     );
 
     // 7. 配置应用成功
@@ -786,6 +783,11 @@ static void Data_ApplyConfirmedConfig(void)
     {
         // 保存已经应用的配置版本号
         last_config_version = confirmed.version;
+
+        if (!complete)
+        {
+            return;
+        }
 
         char log_buffer[DATA_LOG_BUFFER_SIZE];
 

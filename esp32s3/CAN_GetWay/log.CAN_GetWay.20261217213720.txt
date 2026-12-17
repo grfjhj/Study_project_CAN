@@ -1,0 +1,488 @@
+[0;32mI (9043) TASK: [8281 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (9043) MONITOR: [8282 ms] Read=9 Timeout=0 Seq=64175 Value=2048 Uptime=641764ms RxTime=8279ms Age=3ms[0m
+[0;32mI (9047) CAN_RX_STAT: [8285 ms] RX=178 Invalid=0 Error=0[0m
+[0;32mI (9051) CAN_TX_STAT: [8290 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (9059) CAN_TX_STAT: [8298 ms] ConfigTxReject=0[0m
+[0;32mI (9064) CAN_RECOVERY: [8302 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (9071) CAN_BUFFER: [8309 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (9075) CAN_CTRL: [8314 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (9080) CAN_CTRL: [8319 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (9087) DATA_STAT: [8326 ms] RX=178 Valid=165 Invalid=0 Duplicate=0[0m
+[0;32mI (9093) DATA_STAT: [8332 ms] HB=8 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (9100) DATA_SEQ: [8339 ms] GapEvent=164 Gap=656 DownsampleGap=616 SeqWrap=0[0m
+[0;32mI (9107) DATA_NODE: [8346 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (9115) OFFLINE: [8354 ms] Write=166 ACK=165 Count=1 Peak=6 Dropped=0 NextID=167 R=165 W=166 Check=OK[0m
+[0;32mI (9124) SYS_HEAP: [8363 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (9131) SYS_HEAP: [8370 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (9139) SYS_STACK: [8377 ms] Tasks=11 CanRx=1952 CanTx=1960 Data=1712 Config=1596 B[0m
+[0;32mI (9145) SYS_STACK: [8384 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (9151) SYS_CPU: [8390 ms] Core0=19.8% Core1=11.5% Avg=15.6%[0m
+[0;32mI (9204) DEVICE_TOUCH: [8443 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (9420) DEVICE_TOUCH: [8659 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (9566) LVGL_UI: [8804 ms] UpdateHz=10.0 CompletedHz=10.0 Update=79 Completed=79 Read=79 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (9566) LVGL_FLUSH: [8805 ms] FlushHz=30.9 Request=256 Ready=256 Success=256 Error=0[0m
+[0;32mI (9573) LVGL_DMA: [8811 ms] Submit=256 SubmitFail=0 Done=256 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8946us MaxWait=11224us[0m
+[0;32mI (9665) DEVICE_TOUCH: [8904 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (9840) TASK: [9079 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (9881) DEVICE_TOUCH: [9120 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4094 pressure=1[0m
+[0;32mI (9920) TASK: [9158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (9980) UPLOAD: [9218 ms] Batch=90 Sent=183 Removed=183 Timeout=0 Error=0[0m
+[0;32mI (10043) TASK: [9281 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (10043) MONITOR: [9282 ms] Read=10 Timeout=0 Seq=64275 Value=2048 Uptime=642764ms RxTime=9279ms Age=3ms[0m
+[0;32mI (10047) CAN_RX_STAT: [9285 ms] RX=199 Invalid=0 Error=0[0m
+[0;32mI (10052) CAN_TX_STAT: [9290 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (10060) CAN_TX_STAT: [9298 ms] ConfigTxReject=0[0m
+[0;32mI (10064) CAN_RECOVERY: [9303 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (10071) CAN_BUFFER: [9310 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (10076) CAN_CTRL: [9315 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (10080) DEVICE_TOUCH: [9319 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (10081) CAN_CTRL: [9320 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (10095) DATA_STAT: [9334 ms] RX=200 Valid=186 Invalid=0 Duplicate=0[0m
+[0;32mI (10101) DATA_STAT: [9340 ms] HB=9 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (10109) DATA_SEQ: [9348 ms] GapEvent=185 Gap=740 DownsampleGap=700 SeqWrap=0[0m
+[0;32mI (10116) DATA_NODE: [9355 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (10124) OFFLINE: [9362 ms] Write=186 ACK=185 Count=1 Peak=6 Dropped=0 NextID=187 R=185 W=186 Check=OK[0m
+[0;32mI (10133) SYS_HEAP: [9372 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (10140) SYS_HEAP: [9378 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (10147) SYS_STACK: [9386 ms] Tasks=11 CanRx=1952 CanTx=1960 Data=1712 Config=1596 B[0m
+[0;32mI (10154) SYS_STACK: [9393 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (10160) SYS_CPU: [9399 ms] Core0=20.8% Core1=11.7% Avg=16.2%[0m
+[0;32mI (10299) DEVICE_TOUCH: [9538 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4078 pressure=17[0m
+[0;32mI (10499) DEVICE_TOUCH: [9738 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4077 pressure=18[0m
+[0;32mI (10570) LVGL_UI: [9808 ms] UpdateHz=10.0 CompletedHz=10.0 Update=89 Completed=89 Read=89 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (10570) LVGL_FLUSH: [9809 ms] FlushHz=30.9 Request=287 Ready=287 Success=287 Error=0[0m
+[0;32mI (10577) LVGL_DMA: [9815 ms] Submit=287 SubmitFail=0 Done=287 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8919us MaxWait=11224us[0m
+[0;32mI (10708) DEVICE_TOUCH: [9947 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (10840) TASK: [10079 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (10919) DEVICE_TOUCH: [10158 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4092 pressure=3[0m
+[0;32mI (10920) TASK: [10158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (10980) UPLOAD: [10218 ms] Batch=100 Sent=203 Removed=203 Timeout=0 Error=0[0m
+[0;32mI (11043) TASK: [10281 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (11043) MONITOR: [10282 ms] Read=11 Timeout=0 Seq=64375 Value=2048 Uptime=643764ms RxTime=10278ms Age=4ms[0m
+[0;32mI (11047) CAN_RX_STAT: [10286 ms] RX=220 Invalid=0 Error=0[0m
+[0;32mI (11052) CAN_TX_STAT: [10291 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (11060) CAN_TX_STAT: [10299 ms] ConfigTxReject=0[0m
+[0;32mI (11065) CAN_RECOVERY: [10303 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (11072) CAN_BUFFER: [10310 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (11077) CAN_CTRL: [10316 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (11082) CAN_CTRL: [10321 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (11089) DATA_STAT: [10327 ms] RX=220 Valid=205 Invalid=0 Duplicate=0[0m
+[0;32mI (11095) DATA_STAT: [10334 ms] HB=10 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (11103) DATA_SEQ: [10341 ms] GapEvent=204 Gap=816 DownsampleGap=776 SeqWrap=0[0m
+[0;32mI (11110) DATA_NODE: [10348 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (11117) OFFLINE: [10356 ms] Write=206 ACK=205 Count=1 Peak=6 Dropped=0 NextID=207 R=205 W=206 Check=OK[0m
+[0;32mI (11122) DEVICE_TOUCH: [10361 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4092 pressure=3[0m
+[0;32mI (11127) SYS_HEAP: [10365 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (11141) SYS_HEAP: [10380 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (11149) SYS_STACK: [10388 ms] Tasks=11 CanRx=1952 CanTx=1960 Data=1712 Config=1596 B[0m
+[0;32mI (11156) SYS_STACK: [10394 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (11162) SYS_CPU: [10401 ms] Core0=20.1% Core1=11.8% Avg=15.9%[0m
+[0;32mI (11359) DEVICE_TOUCH: [10598 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (11560) DEVICE_TOUCH: [10799 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4092 pressure=3[0m
+[0;32mI (11572) LVGL_UI: [10810 ms] UpdateHz=10.0 CompletedHz=10.0 Update=99 Completed=99 Read=99 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (11572) LVGL_FLUSH: [10811 ms] FlushHz=30.9 Request=318 Ready=318 Success=318 Error=0[0m
+[0;32mI (11579) LVGL_DMA: [10818 ms] Submit=318 SubmitFail=0 Done=318 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8944us MaxWait=11224us[0m
+[0;32mI (11779) DEVICE_TOUCH: [11018 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4092 pressure=3[0m
+[0;32mI (11890) TASK: [11129 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (11920) TASK: [11159 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (11979) DEVICE_TOUCH: [11218 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (11980) UPLOAD: [11218 ms] Batch=110 Sent=223 Removed=223 Timeout=0 Error=0[0m
+[0;32mI (12043) TASK: [11282 ms] Task=MonitorTask Core=1 Priority=3[0m
+[0;32mI (12044) MONITOR: [11283 ms] Read=12 Timeout=0 Seq=64475 Value=2048 Uptime=644764ms RxTime=11278ms Age=5ms[0m
+[0;32mI (12048) CAN_RX_STAT: [11287 ms] RX=241 Invalid=0 Error=0[0m
+[0;32mI (12053) CAN_TX_STAT: [11292 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (12061) CAN_TX_STAT: [11300 ms] ConfigTxReject=0[0m
+[0;32mI (12065) CAN_RECOVERY: [11304 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (12073) CAN_BUFFER: [11311 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (12078) CAN_CTRL: [11316 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (12083) CAN_CTRL: [11321 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (12090) DATA_STAT: [11328 ms] RX=241 Valid=225 Invalid=0 Duplicate=0[0m
+[0;32mI (12096) DATA_STAT: [11335 ms] HB=11 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (12104) DATA_SEQ: [11342 ms] GapEvent=224 Gap=896 DownsampleGap=856 SeqWrap=0[0m
+[0;32mI (12110) DATA_NODE: [11349 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (12118) OFFLINE: [11357 ms] Write=226 ACK=225 Count=1 Peak=6 Dropped=0 NextID=227 R=225 W=226 Check=OK[0m
+[0;32mI (12128) SYS_HEAP: [11366 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (12135) SYS_HEAP: [11373 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (12142) SYS_STACK: [11381 ms] Tasks=11 CanRx=1952 CanTx=1960 Data=1712 Config=1596 B[0m
+[0;32mI (12149) SYS_STACK: [11388 ms] Lvgl=4072 MockUpload=1424 Monitor=1708 B[0m
+[0;32mI (12156) SYS_CPU: [11394 ms] Core0=20.4% Core1=12.2% Avg=16.3%[0m
+[0;32mI (12180) DEVICE_TOUCH: [11419 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (12399) DEVICE_TOUCH: [11638 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+ŸáªªJbY1}1UM!é [2594 ms] FlushHz=30.9 Request=70 Ready=70 Success=70 Error=0
+[0;32mI (3362) LVGL_DMA: [2600 ms] Submit=70 SubmitFail=0 Done=70 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8142us MaxWait=11135us[0m
+[0;32mI (3419) DEVICE_TOUCH: [2658 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4089 pressure=6[0m
+[0;32mI (3658) DEVICE_TOUCH: [2897 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4092 pressure=3[0m
+[0;32mI (3835) TASK: [3074 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (3875) DEVICE_TOUCH: [3114 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4084 pressure=11[0m
+[0;32mI (3920) TASK: [3158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (4043) TASK: [3281 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (4043) MONITOR: [3282 ms] Waiting for valid sample[0m
+[0;32mI (4043) CAN_RX_STAT: [3282 ms] RX=0 Invalid=0 Error=0[0m
+[0;32mI (4047) CAN_TX_STAT: [3285 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (4055) CAN_TX_STAT: [3293 ms] ConfigTxReject=0[0m
+[0;32mI (4059) CAN_RECOVERY: [3298 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (4060) UPLOAD: [3298 ms] Batch=0 Sent=0 Removed=0 Timeout=0 Error=0[0m
+[0;32mI (4066) CAN_BUFFER: [3305 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (4077) DEVICE_TOUCH: [3316 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (4077) CAN_CTRL: [3316 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (4089) CAN_CTRL: [3328 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (4096) DATA_STAT: [3335 ms] RX=0 Valid=0 Invalid=0 Duplicate=0[0m
+[0;32mI (4102) DATA_STAT: [3340 ms] HB=0 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (4109) DATA_SEQ: [3348 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (4115) DATA_NODE: [3354 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (4123) OFFLINE: [3362 ms] Write=0 ACK=0 Count=0 Peak=0 Dropped=0 NextID=1 R=0 W=0 Check=OK[0m
+[0;32mI (4131) SYS_HEAP: [3370 ms] Internal Free=249835 Min=249835 Largest=172032 B[0m
+[0;32mI (4138) SYS_HEAP: [3377 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (4146) SYS_STACK: [3384 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=2000 Config=1724 B[0m
+[0;32mI (4152) SYS_STACK: [3391 ms] Lvgl=4296 MockUpload=1392 Monitor=1708 B[0m
+[0;32mI (4158) SYS_CPU: [3397 ms] Core0=20.3% Core1=9.5% Avg=14.9%[0m
+[0;32mI (4297) DEVICE_TOUCH: [3536 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (4356) LVGL_UI: [3595 ms] UpdateHz=10.0 CompletedHz=10.0 Update=29 Completed=29 Read=0 NoData=29 Timeout=0 Error=0[0m
+[0;32mI (4357) LVGL_FLUSH: [3595 ms] FlushHz=31.0 Request=101 Ready=101 Success=101 Error=0[0m
+[0;32mI (4363) LVGL_DMA: [3602 ms] Submit=101 SubmitFail=0 Done=101 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8171us MaxWait=11135us[0m
+[0;32mI (4497) DEVICE_TOUCH: [3736 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (4698) DEVICE_TOUCH: [3937 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (4836) TASK: [4075 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (4915) DEVICE_TOUCH: [4154 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (4920) TASK: [4158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (5043) TASK: [4281 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (5043) MONITOR: [4282 ms] Waiting for valid sample[0m
+[0;32mI (5043) CAN_RX_STAT: [4282 ms] RX=0 Invalid=0 Error=0[0m
+[0;32mI (5047) CAN_TX_STAT: [4285 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (5055) CAN_TX_STAT: [4293 ms] ConfigTxReject=0[0m
+[0;32mI (5059) CAN_RECOVERY: [4298 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (5060) UPLOAD: [4298 ms] Batch=0 Sent=0 Removed=0 Timeout=0 Error=0[0m
+[0;32mI (5066) CAN_BUFFER: [4305 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (5077) CAN_CTRL: [4316 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (5082) CAN_CTRL: [4321 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (5089) DATA_STAT: [4327 ms] RX=0 Valid=0 Invalid=0 Duplicate=0[0m
+[0;32mI (5094) DATA_STAT: [4333 ms] HB=0 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (5102) DATA_SEQ: [4340 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (5108) DATA_NODE: [4347 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (5116) OFFLINE: [4354 ms] Write=0 ACK=0 Count=0 Peak=0 Dropped=0 NextID=1 R=0 W=0 Check=OK[0m
+[0;32mI (5118) DEVICE_TOUCH: [4357 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (5124) SYS_HEAP: [4363 ms] Internal Free=249835 Min=249835 Largest=172032 B[0m
+[0;32mI (5138) SYS_HEAP: [4377 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (5146) SYS_STACK: [4385 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=2000 Config=1724 B[0m
+[0;32mI (5152) SYS_STACK: [4391 ms] Lvgl=4296 MockUpload=1392 Monitor=1708 B[0m
+[0;32mI (5159) SYS_CPU: [4397 ms] Core0=19.8% Core1=9.6% Avg=14.7%[0m
+[0;32mI (2578) DEVICE_TOUCH: [1816 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (2797) DEVICE_TOUCH: [2035 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4086 pressure=9[0m
+[0;32mI (2838) TASK: [2076 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (2921) TASK: [2159 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (2998) DEVICE_TOUCH: [2236 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4094 pressure=1[0m
+[0;32mI (3044) TASK: [2282 ms] Task=MonitorTask Core=1 Priority=3[0m
+[0;32mI (3045) MONITOR: [2283 ms] Read=1 Timeout=0 Seq=54 Value=2048 Uptime=554ms RxTime=2275ms Age=7ms[0m
+[0;32mI (3047) CAN_RX_STAT: [2285 ms] RX=55 Invalid=0 Error=0[0m
+[0;32mI (3052) CAN_TX_STAT: [2290 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (3060) CAN_TX_STAT: [2298 ms] ConfigTxReject=0[0m
+[0;32mI (3065) CAN_RECOVERY: [2302 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (3072) CAN_BUFFER: [2309 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (3076) CAN_CTRL: [2314 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (3081) UPLOAD: [2318 ms] Batch=6 Sent=57 Removed=57 Timeout=0 Error=0[0m
+[0;32mI (3081) CAN_CTRL: [2319 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (3094) DATA_STAT: [2332 ms] RX=60 Valid=60 Invalid=0 Duplicate=0[0m
+[0;32mI (3100) DATA_STAT: [2338 ms] HB=0 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (3108) DATA_SEQ: [2346 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (3114) DATA_NODE: [2352 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (3122) OFFLINE: [2360 ms] Write=63 ACK=57 Count=6 Peak=12 Dropped=0 NextID=64 R=57 W=63 Check=OK[0m
+[0;32mI (3130) SYS_HEAP: [2368 ms] Internal Free=249835 Min=249835 Largest=172032 B[0m
+[0;32mI (3137) SYS_HEAP: [2375 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (3145) SYS_STACK: [2383 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=2000 Config=1724 B[0m
+[0;32mI (3151) SYS_STACK: [2389 ms] Lvgl=4296 MockUpload=1424 Monitor=1708 B[0m
+[0;32mI (3158) SYS_CPU: [2396 ms] Core0=20.4% Core1=11.8% Avg=16.1%[0m
+[0;32mI (3199) DEVICE_TOUCH: [2437 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4092 pressure=3[0m
+[0;32mI (3355) LVGL_UI: [2592 ms] UpdateHz=10.0 CompletedHz=10.0 Update=19 Completed=19 Read=9 NoData=10 Timeout=0 Error=0[0m
+[0;32mI (3355) LVGL_FLUSH: [2593 ms] FlushHz=31.0 Request=70 Ready=70 Success=70 Error=0[0m
+[0;32mI (3362) LVGL_DMA: [2599 ms] Submit=70 SubmitFail=0 Done=70 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=9058us MaxWait=11127us[0m
+[0;32mI (3398) DEVICE_TOUCH: [2636 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4089 pressure=6[0m
+[0;32mI (3488) NODE: [2726 ms] UNKNOWN -> ONLINE Reason=FirstHeartbeat Time=2725ms[0m
+[0;32mI (3497) CONFIG: [2734 ms] NVS restore started Mask=0x02[0m
+[0;32mI (3497) CONFIG: [2735 ms] NVS restore submit Param=0x02 Value=50[0m
+[0;32mI (3497) CONFIG: [2735 ms] Submit Node=1 Seq=1 Param=0x02 Value=50 Retry=0[0m
+[0;32mI (3497) TASK: [2735 ms] Task=CanTxTask Core=1 Priority=11[0m
+[0;32mI (3508) CONFIG: [2746 ms] TX accepted Seq=1 Retry=0[0m
+[0;32mI (3513) CONFIG: [2751 ms] NVS restore applied Param=0x02 Value=50[0m
+[0;32mI (3519) CONFIG: [2757 ms] SUCCESS Node=1 Seq=1 Param=0x02 Result=0x00 Effective=50 Retry=0[0m
+[0;32mI (3527) CONFIG: [2765 ms] NVS restore write complete, begin readback[0m
+[0;32mI (3533) CONFIG: [2771 ms] NVS restore submit Param=0x81 Value=0[0m
+[0;32mI (3539) CONFIG: [2777 ms] Submit Node=1 Seq=2 Param=0x81 Value=0 Retry=0[0m
+[0;32mI (3545) CONFIG: [2783 ms] TX accepted Seq=2 Retry=0[0m
+[0;32mI (3550) CONFIG: [2788 ms] NVS readback Param=0x01 Actual=10 Saved=0 Expected=0[0m
+[0;32mI (3557) CONFIG: [2795 ms] SUCCESS Node=1 Seq=2 Param=0x81 Result=0x00 Effective=10 Retry=0[0m
+[0;32mI (3565) CONFIG: [2803 ms] NVS restore submit Param=0x82 Value=0[0m
+[0;32mI (3571) CONFIG: [2809 ms] Submit Node=1 Seq=3 Param=0x82 Value=0 Retry=0[0m
+[0;32mI (3577) CONFIG: [2815 ms] TX accepted Seq=3 Retry=0[0m
+[0;32mI (3582) CONFIG: [2820 ms] NVS readback Param=0x02 Actual=50 Saved=1 Expected=50[0m
+[0;32mI (3589) CONFIG: [2827 ms] SUCCESS Node=1 Seq=3 Param=0x82 Result=0x00 Effective=50 Retry=0[0m
+[0;32mI (3597) CONFIG: [2835 ms] NVS restore submit Param=0x83 Value=0[0m
+[0;32mI (3603) CONFIG: [2841 ms] Submit Node=1 Seq=4 Param=0x83 Value=0 Retry=0[0m
+[0;32mI (3610) CONFIG: [2847 ms] TX accepted Seq=4 Retry=0[0m
+[0;32mI (3614) CONFIG: [2852 ms] NVS readback Param=0x03 Actual=1 Saved=0 Expected=0[0m
+[0;32mI (3621) CONFIG: [2859 ms] SUCCESS Node=1 Seq=4 Param=0x83 Result=0x00 Effective=1 Retry=0[0m
+[0;32mI (3629) CONFIG: [2867 ms] NVS restore submit Param=0x84 Value=0[0m
+[0;32mI (3635) CONFIG: [2873 ms] Submit Node=1 Seq=5 Param=0x84 Value=0 Retry=0[0m
+[0;32mI (3641) CONFIG: [2879 ms] TX accepted Seq=5 Retry=0[0m
+[0;32mI (3646) CONFIG: [2884 ms] NVS readback Param=0x04 Actual=1 Saved=0 Expected=0[0m
+[0;32mI (3653) CONFIG: [2891 ms] NVS restore SUCCESS Reason=ReadbackMatched[0m
+[0;32mI (3654) DATA: [2891 ms] Config applied Version=4 Sample=10ms Report=50ms Source=1 Sampling=1[0m
+[0;32mI (3668) CONFIG: [2905 ms] SUCCESS Node=1 Seq=5 Param=0x84 Result=0x00 Effective=1 Retry=0[0m
+[0;32mI (3677) DEVICE_TOUCH: [2915 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (3859) TASK: [3097 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (3880) DEVICE_TOUCH: [3118 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (3921) TASK: [3159 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (4044) TASK: [3282 ms] Task=MonitorTask Core=1 Priority=3[0m
+[0;32mI (4045) MONITOR: [3283 ms] Read=2 Timeout=0 Seq=151 Value=2048 Uptime=1524ms RxTime=3246ms Age=37ms[0m
+[0;32mI (4048) CAN_RX_STAT: [3286 ms] RX=118 Invalid=0 Error=0[0m
+[0;32mI (4053) CAN_TX_STAT: [3291 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (4061) CAN_TX_STAT: [3299 ms] ConfigTxReject=0[0m
+[0;32mI (4065) CAN_RECOVERY: [3303 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (4072) CAN_BUFFER: [3310 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (4077) CAN_CTRL: [3315 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (4081) UPLOAD: [3318 ms] Batch=15 Sent=113 Removed=113 Timeout=0 Error=0[0m
+[0;32mI (4080) DEVICE_TOUCH: [3318 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (4082) CAN_CTRL: [3320 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (4103) DATA_STAT: [3340 ms] RX=119 Valid=113 Invalid=0 Duplicate=0[0m
+[0;32mI (4109) DATA_STAT: [3346 ms] HB=1 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (4116) DATA_SEQ: [3354 ms] GapEvent=11 Gap=44 DownsampleGap=44 SeqWrap=0[0m
+[0;32mI (4123) DATA_NODE: [3360 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (4130) OFFLINE: [3368 ms] Write=114 ACK=113 Count=1 Peak=12 Dropped=0 NextID=115 R=113 W=114 Check=OK[0m
+[0;32mI (4139) SYS_HEAP: [3377 ms] Internal Free=249835 Min=249835 Largest=172032 B[0m
+[0;32mI (4146) SYS_HEAP: [3384 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (4154) SYS_STACK: [3392 ms] Tasks=11 CanRx=1952 CanTx=1960 Data=1872 Config=1596 B[0m
+[0;32mI (4160) SYS_STACK: [3398 ms] Lvgl=4296 MockUpload=1424 Monitor=1708 B[0m
+[0;32mI (4167) SYS_CPU: [3404 ms] Core0=36.9% Core1=12.5% Avg=24.7%[0m
+[0;32mI (4297) DEVICE_TOUCH: [3535 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4088 pressure=7[0m
+[0;32mI (1720) DEVICE_TOUCH: [959 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4085 pressure=10[0m
+[0;32mI (1873) TASK: [1112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (1920) TASK: [1159 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (1954) DEVICE_TOUCH: [1193 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (1980) UPLOAD: [1218 ms] Batch=10 Sent=39 Removed=39 Timeout=0 Error=0[0m
+[0;32mI (2173) DEVICE_TOUCH: [1412 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (2232) TASK: [1471 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (2232) MONITOR: [1471 ms] Read=2 Timeout=0 Seq=221 Value=2048 Uptime=2224ms RxTime=1462ms Age=9ms[0m
+[0;32mI (2235) CAN_RX_STAT: [1474 ms] RX=52 Invalid=0 Error=0[0m
+[0;32mI (2240) CAN_TX_STAT: [1479 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (2248) CAN_TX_STAT: [1487 ms] ConfigTxReject=0[0m
+[0;32mI (2252) CAN_RECOVERY: [1491 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (2259) CAN_BUFFER: [1498 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (2264) CAN_CTRL: [1503 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (2269) CAN_CTRL: [1508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (2276) DATA_STAT: [1514 ms] RX=52 Valid=45 Invalid=0 Duplicate=0[0m
+[0;32mI (2281) DATA_STAT: [1520 ms] HB=2 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (2289) DATA_SEQ: [1528 ms] GapEvent=24 Gap=96 DownsampleGap=96 SeqWrap=0[0m
+[0;32mI (2296) DATA_NODE: [1534 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (2303) OFFLINE: [1542 ms] Write=46 ACK=45 Count=1 Peak=17 Dropped=0 NextID=47 R=45 W=46 Check=OK[0m
+[0;32mI (2312) SYS_HEAP: [1550 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (2319) SYS_HEAP: [1557 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (2326) SYS_STACK: [1565 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (2333) SYS_STACK: [1572 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (2339) SYS_CPU: [1578 ms] Core0=36.0% Core1=9.7% Avg=22.8%[0m
+[0;32mI (2375) DEVICE_TOUCH: [1614 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4094 pressure=1[0m
+[0;32mI (2549) LVGL_UI: [1787 ms] UpdateHz=8.7 CompletedHz=8.7 Update=9 Completed=9 Read=9 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (2549) LVGL_FLUSH: [1788 ms] FlushHz=37.7 Request=39 Ready=39 Success=39 Error=0[0m
+[0;32mI (2555) LVGL_DMA: [1794 ms] Submit=39 SubmitFail=0 Done=39 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8176us MaxWait=11261us[0m
+[0;32mI (2592) DEVICE_TOUCH: [1831 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (2796) DEVICE_TOUCH: [2035 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (2873) TASK: [2112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (2920) TASK: [2158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (2980) UPLOAD: [2218 ms] Batch=20 Sent=59 Removed=59 Timeout=0 Error=0[0m
+[0;32mI (2995) DEVICE_TOUCH: [2234 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (3214) DEVICE_TOUCH: [2453 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4087 pressure=8[0m
+[0;32mI (3232) TASK: [2471 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (3232) MONITOR: [2471 ms] Read=3 Timeout=0 Seq=321 Value=2048 Uptime=3224ms RxTime=2462ms Age=9ms[0m
+[0;32mI (3235) CAN_RX_STAT: [2474 ms] RX=73 Invalid=0 Error=0[0m
+[0;32mI (3240) CAN_TX_STAT: [2479 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (3248) CAN_TX_STAT: [2487 ms] ConfigTxReject=0[0m
+[0;32mI (3252) CAN_RECOVERY: [2491 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (3259) CAN_BUFFER: [2498 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (3264) CAN_CTRL: [2503 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (3269) CAN_CTRL: [2508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (3276) DATA_STAT: [2514 ms] RX=73 Valid=65 Invalid=0 Duplicate=0[0m
+[0;32mI (3282) DATA_STAT: [2520 ms] HB=3 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (3289) DATA_SEQ: [2528 ms] GapEvent=44 Gap=176 DownsampleGap=176 SeqWrap=0[0m
+[0;32mI (3296) DATA_NODE: [2534 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (3303) OFFLINE: [2542 ms] Write=66 ACK=65 Count=1 Peak=17 Dropped=0 NextID=67 R=65 W=66 Check=OK[0m
+[0;32mI (3312) SYS_HEAP: [2551 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (3319) SYS_HEAP: [2558 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (3327) SYS_STACK: [2565 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (3333) SYS_STACK: [2572 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (3340) SYS_CPU: [2578 ms] Core0=20.2% Core1=11.0% Avg=15.6%[0m
+[0;32mI (3416) DEVICE_TOUCH: [2655 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4087 pressure=8[0m
+[0;32mI (3550) LVGL_UI: [2788 ms] UpdateHz=10.0 CompletedHz=10.0 Update=19 Completed=19 Read=19 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (3550) LVGL_FLUSH: [2789 ms] FlushHz=31.0 Request=70 Ready=70 Success=70 Error=0[0m
+[0;32mI (3556) LVGL_DMA: [2795 ms] Submit=70 SubmitFail=0 Done=70 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8168us MaxWait=11261us[0m
+[0;32mI (3653) DEVICE_TOUCH: [2892 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4091 pressure=4[0m
+[0;32mI (3872) DEVICE_TOUCH: [3111 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4071 pressure=24[0m
+[0;32mI (3873) TASK: [3112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (3920) TASK: [3159 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (3980) UPLOAD: [3218 ms] Batch=30 Sent=79 Removed=79 Timeout=0 Error=0[0m
+[0;32mI (4076) DEVICE_TOUCH: [3315 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4087 pressure=8[0m
+[0;32mI (4232) TASK: [3471 ms] Task=MonitorTask Core=1 Priority=3[0m
+[0;32mI (4233) MONITOR: [3472 ms] Read=4 Timeout=0 Seq=421 Value=2048 Uptime=4224ms RxTime=3462ms Age=10ms[0m
+[0;32mI (4236) CAN_RX_STAT: [3474 ms] RX=94 Invalid=0 Error=0[0m
+[0;32mI (4241) CAN_TX_STAT: [3480 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (4249) CAN_TX_STAT: [3487 ms] ConfigTxReject=0[0m
+[0;32mI (4253) CAN_RECOVERY: [3492 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (4260) CAN_BUFFER: [3499 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (4265) CAN_CTRL: [3504 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (4270) CAN_CTRL: [3508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (4276) DEVICE_TOUCH: [3515 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4087 pressure=8[0m
+[0;32mI (4276) DATA_STAT: [3515 ms] RX=94 Valid=85 Invalid=0 Duplicate=0[0m
+[0;32mI (4290) DATA_STAT: [3528 ms] HB=4 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (4297) DATA_SEQ: [3536 ms] GapEvent=64 Gap=256 DownsampleGap=256 SeqWrap=0[0m
+[0;32mI (4304) DATA_NODE: [3542 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (4311) OFFLINE: [3550 ms] Write=86 ACK=85 Count=1 Peak=17 Dropped=0 NextID=87 R=85 W=86 Check=OK[0m
+[0;32mI (4320) SYS_HEAP: [3559 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (4327) SYS_HEAP: [3565 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (4335) SYS_STACK: [3573 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (4341) SYS_STACK: [3580 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (4347) SYS_CPU: [3586 ms] Core0=20.5% Core1=11.6% Avg=16.0%[0m
+[0;32mI (4493) DEVICE_TOUCH: [3732 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (4553) LVGL_UI: [3792 ms] UpdateHz=10.0 CompletedHz=10.0 Update=29 Completed=29 Read=29 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (4553) LVGL_FLUSH: [3792 ms] FlushHz=30.9 Request=101 Ready=101 Success=101 Error=0[0m
+[0;32mI (4560) LVGL_DMA: [3799 ms] Submit=101 SubmitFail=0 Done=101 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8161us MaxWait=11261us[0m
+[0;32mI (4696) DEVICE_TOUCH: [3935 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4082 pressure=13[0m
+[0;32mI (4873) TASK: [4112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (4915) DEVICE_TOUCH: [4154 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4094 pressure=1[0m
+[0;32mI (4920) TASK: [4158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (4980) UPLOAD: [4218 ms] Batch=40 Sent=99 Removed=99 Timeout=0 Error=0[0m
+[0;32mI (5115) DEVICE_TOUCH: [4354 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (5232) TASK: [4471 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (5232) MONITOR: [4471 ms] Read=5 Timeout=0 Seq=521 Value=2048 Uptime=5224ms RxTime=4462ms Age=9ms[0m
+[0;32mI (5235) CAN_RX_STAT: [4474 ms] RX=115 Invalid=0 Error=0[0m
+[0;32mI (5240) CAN_TX_STAT: [4479 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (5248) CAN_TX_STAT: [4487 ms] ConfigTxReject=0[0m
+[0;32mI (5252) CAN_RECOVERY: [4491 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (5259) CAN_BUFFER: [4498 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (5264) CAN_CTRL: [4503 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (5269) CAN_CTRL: [4508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (5276) DATA_STAT: [4515 ms] RX=115 Valid=105 Invalid=0 Duplicate=0[0m
+[0;32mI (5282) DATA_STAT: [4520 ms] HB=5 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (5289) DATA_SEQ: [4528 ms] GapEvent=84 Gap=336 DownsampleGap=336 SeqWrap=0[0m
+[0;32mI (5296) DATA_NODE: [4535 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (5303) OFFLINE: [4542 ms] Write=106 ACK=105 Count=1 Peak=17 Dropped=0 NextID=107 R=105 W=106 Check=OK[0m
+[0;32mI (5313) SYS_HEAP: [4551 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (5315) DEVICE_TOUCH: [4554 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (5319) SYS_HEAP: [4558 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (5335) SYS_STACK: [4573 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (5341) SYS_STACK: [4580 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (5347) SYS_CPU: [4586 ms] Core0=20.7% Core1=11.1% Avg=15.9%[0m
+[0;32mI (5517) DEVICE_TOUCH: [4756 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4086 pressure=9[0m
+[0;32mI (5557) LVGL_UI: [4796 ms] UpdateHz=10.0 CompletedHz=10.0 Update=39 Completed=39 Read=39 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (5558) LVGL_FLUSH: [4796 ms] FlushHz=30.9 Request=132 Ready=132 Success=132 Error=0[0m
+[0;32mI (5564) LVGL_DMA: [4803 ms] Submit=132 SubmitFail=0 Done=132 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8171us MaxWait=11261us[0m
+[0;32mI (5754) DEVICE_TOUCH: [4993 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4083 pressure=12[0m
+[0;32mI (5873) TASK: [5112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (5920) TASK: [5159 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (5954) DEVICE_TOUCH: [5193 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (5980) UPLOAD: [5218 ms] Batch=50 Sent=119 Removed=119 Timeout=0 Error=0[0m
+[0;32mI (6173) DEVICE_TOUCH: [5412 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4094 pressure=1[0m
+[0;32mI (6232) TASK: [5471 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (6232) MONITOR: [5471 ms] Read=6 Timeout=0 Seq=621 Value=2048 Uptime=6224ms RxTime=5462ms Age=9ms[0m
+[0;32mI (6235) CAN_RX_STAT: [5474 ms] RX=136 Invalid=0 Error=0[0m
+[0;32mI (6240) CAN_TX_STAT: [5479 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (6248) CAN_TX_STAT: [5487 ms] ConfigTxReject=0[0m
+[0;32mI (6252) CAN_RECOVERY: [5491 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (6259) CAN_BUFFER: [5498 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (6264) CAN_CTRL: [5503 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (6269) CAN_CTRL: [5508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (6276) DATA_STAT: [5515 ms] RX=136 Valid=125 Invalid=0 Duplicate=0[0m
+[0;32mI (6282) DATA_STAT: [5520 ms] HB=6 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (6289) DATA_SEQ: [5528 ms] GapEvent=104 Gap=416 DownsampleGap=416 SeqWrap=0[0m
+[0;32mI (6296) DATA_NODE: [5535 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (6304) OFFLINE: [5542 ms] Write=126 ACK=125 Count=1 Peak=17 Dropped=0 NextID=127 R=125 W=126 Check=OK[0m
+[0;32mI (6313) SYS_HEAP: [5551 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (6320) SYS_HEAP: [5558 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (6327) SYS_STACK: [5566 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (6334) SYS_STACK: [5573 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (6340) SYS_CPU: [5579 ms] Core0=20.3% Core1=11.2% Avg=15.7%[0m
+[0;32mI (6374) DEVICE_TOUCH: [5613 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (6558) LVGL_UI: [5796 ms] UpdateHz=10.0 CompletedHz=10.0 Update=49 Completed=49 Read=49 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (6558) LVGL_FLUSH: [5797 ms] FlushHz=31.0 Request=163 Ready=163 Success=163 Error=0[0m
+[0;32mI (6565) LVGL_DMA: [5803 ms] Submit=163 SubmitFail=0 Done=163 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8110us MaxWait=11261us[0m
+[0;32mI (6581) DEVICE_TOUCH: [5820 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4089 pressure=6[0m
+[0;32mI (6792) DEVICE_TOUCH: [6031 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (6873) TASK: [6112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (6920) TASK: [6159 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (6980) UPLOAD: [6218 ms] Batch=60 Sent=139 Removed=139 Timeout=0 Error=0[0m
+[0;32mI (6996) DEVICE_TOUCH: [6235 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4073 pressure=22[0m
+[0;32mI (7215) DEVICE_TOUCH: [6454 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4079 pressure=16[0m
+[0;32mI (7232) TASK: [6471 ms] Task=MonitorTask Core=1 Priority=3[0m
+[0;32mI (7233) MONITOR: [6472 ms] Read=7 Timeout=0 Seq=721 Value=2048 Uptime=7224ms RxTime=6462ms Age=10ms[0m
+[0;32mI (7236) CAN_RX_STAT: [6474 ms] RX=157 Invalid=0 Error=0[0m
+[0;32mI (7241) CAN_TX_STAT: [6480 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (7249) CAN_TX_STAT: [6487 ms] ConfigTxReject=0[0m
+[0;32mI (7253) CAN_RECOVERY: [6492 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (7260) CAN_BUFFER: [6499 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (7265) CAN_CTRL: [6504 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (7270) CAN_CTRL: [6508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (7277) DATA_STAT: [6515 ms] RX=157 Valid=145 Invalid=0 Duplicate=0[0m
+[0;32mI (7283) DATA_STAT: [6521 ms] HB=7 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (7290) DATA_SEQ: [6529 ms] GapEvent=124 Gap=496 DownsampleGap=496 SeqWrap=0[0m
+[0;32mI (7297) DATA_NODE: [6535 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (7304) OFFLINE: [6543 ms] Write=146 ACK=145 Count=1 Peak=17 Dropped=0 NextID=147 R=145 W=146 Check=OK[0m
+[0;32mI (7313) SYS_HEAP: [6552 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (7320) SYS_HEAP: [6559 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (7328) SYS_STACK: [6567 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (7335) SYS_STACK: [6573 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (7341) SYS_CPU: [6580 ms] Core0=19.8% Core1=11.8% Avg=15.8%[0m
+[0;32mI (7452) DEVICE_TOUCH: [6691 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4087 pressure=8[0m
+[0;32mI (7558) LVGL_UI: [6796 ms] UpdateHz=10.0 CompletedHz=10.0 Update=59 Completed=59 Read=59 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (7558) LVGL_FLUSH: [6797 ms] FlushHz=31.0 Request=194 Ready=194 Success=194 Error=0[0m
+[0;32mI (7565) LVGL_DMA: [6803 ms] Submit=194 SubmitFail=0 Done=194 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8157us MaxWait=11261us[0m
+[0;32mI (7655) DEVICE_TOUCH: [6894 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4077 pressure=18[0m
+[0;32mI (7873) TASK: [7112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (7874) DEVICE_TOUCH: [7113 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4071 pressure=24[0m
+[0;32mI (7920) TASK: [7158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (7980) UPLOAD: [7218 ms] Batch=70 Sent=159 Removed=159 Timeout=0 Error=0[0m
+[0;32mI (8094) DEVICE_TOUCH: [7333 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4090 pressure=5[0m
+[0;32mI (8232) TASK: [7470 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (8232) MONITOR: [7471 ms] Read=8 Timeout=0 Seq=821 Value=2048 Uptime=8224ms RxTime=7462ms Age=9ms[0m
+[0;32mI (8235) CAN_RX_STAT: [7474 ms] RX=178 Invalid=0 Error=0[0m
+[0;32mI (8240) CAN_TX_STAT: [7479 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (8248) CAN_TX_STAT: [7487 ms] ConfigTxReject=0[0m
+[0;32mI (8252) CAN_RECOVERY: [7491 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (8259) CAN_BUFFER: [7498 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (8264) CAN_CTRL: [7503 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (8269) CAN_CTRL: [7508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (8276) DATA_STAT: [7514 ms] RX=178 Valid=165 Invalid=0 Duplicate=0[0m
+[0;32mI (8282) DATA_STAT: [7520 ms] HB=8 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (8289) DATA_SEQ: [7528 ms] GapEvent=144 Gap=576 DownsampleGap=576 SeqWrap=0[0m
+[0;32mI (8293) DEVICE_TOUCH: [7532 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (8296) DATA_NODE: [7535 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (8311) OFFLINE: [7550 ms] Write=166 ACK=165 Count=1 Peak=17 Dropped=0 NextID=167 R=165 W=166 Check=OK[0m
+[0;32mI (8320) SYS_HEAP: [7559 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (8327) SYS_HEAP: [7566 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (8335) SYS_STACK: [7573 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (8341) SYS_STACK: [7580 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (8347) SYS_CPU: [7586 ms] Core0=21.1% Core1=11.2% Avg=16.1%[0m
+[0;32mI (8514) DEVICE_TOUCH: [7753 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4095 pressure=0[0m
+[0;32mI (8559) LVGL_UI: [7797 ms] UpdateHz=10.0 CompletedHz=10.0 Update=69 Completed=69 Read=69 NoData=0 Timeout=0 Error=0[0m
+[0;32mI (8559) LVGL_FLUSH: [7798 ms] FlushHz=31.0 Request=225 Ready=225 Success=225 Error=0[0m
+[0;32mI (8566) LVGL_DMA: [7804 ms] Submit=225 SubmitFail=0 Done=225 Timeout=0 Recovery=0 RecoveryFail=0 LastWait=8107us MaxWait=11261us[0m
+[0;32mI (8717) DEVICE_TOUCH: [7956 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4087 pressure=8[0m
+[0;32mI (8873) TASK: [8112 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (8920) TASK: [8158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (8955) DEVICE_TOUCH: [8194 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (8980) UPLOAD: [8218 ms] Batch=80 Sent=179 Removed=179 Timeout=0 Error=0[0m
+[0;32mI (9174) DEVICE_TOUCH: [8413 ms] pressed=0 raw_x=0 raw_y=0 z1=0 z2=4075 pressure=20[0m
+[0;32mI (9232) TASK: [8471 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (9232) MONITOR: [8471 ms] Read=9 Timeout=0 Seq=921 Value=2048 Uptime=9224ms RxTime=8462ms Age=9ms[0m
+[0;32mI (9235) CAN_RX_STAT: [8474 ms] RX=199 Invalid=0 Error=0[0m
+[0;32mI (9240) CAN_TX_STAT: [8479 ms] Submit=5 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (9248) CAN_TX_STAT: [8487 ms] ConfigTxReject=0[0m
+[0;32mI (9252) CAN_RECOVERY: [8491 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (9259) CAN_BUFFER: [8498 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (9264) CAN_CTRL: [8503 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (9269) CAN_CTRL: [8508 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (9276) DATA_STAT: [8515 ms] RX=199 Valid=185 Invalid=0 Duplicate=0[0m
+[0;32mI (9282) DATA_STAT: [8520 ms] HB=9 Config=5 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (9289) DATA_SEQ: [8528 ms] GapEvent=164 Gap=656 DownsampleGap=656 SeqWrap=0[0m
+[0;32mI (9296) DATA_NODE: [8535 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (9304) OFFLINE: [8542 ms] Write=186 ACK=185 Count=1 Peak=17 Dropped=0 NextID=187 R=185 W=186 Check=OK[0m
+[0;32mI (9313) SYS_HEAP: [8551 ms] Internal Free=249835 Min=245363 Largest=172032 B[0m
+[0;32mI (9320) SYS_HEAP: [8558 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (9327) SYS_STACK: [8566 ms] Tasks=11 CanRx=1952 CanTx=1992 Data=1712 Config=1596 B[0m
+[0;32mI (9334) SYS_STACK: [8573 ms] Lvgl=4072 MockUpload=1520 Monitor=1708 B[0m
+[0;32mI (9340) SYS_CPU: [8579 ms] Core0=20.0% Core1=11.2% Avg=15.6%[0m

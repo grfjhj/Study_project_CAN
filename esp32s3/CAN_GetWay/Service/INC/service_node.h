@@ -82,11 +82,12 @@ void Service_Node_OnHeartbeat(const CanHeartbeat_t *heartbeat,uint64_t rx_time_m
 // 处理有效且非重复的新采样
 void Service_Node_OnSample(uint64_t rx_time_ms);
 
-// 更新已经确认生效的完整节点配置
+// 逐项应用已确认周期，只有完整配置才能确认采集状态并结束恢复。
 ProjectError_t Service_Node_OnConfigConfirmed(
     uint16_t sample_period_ms,
     uint16_t report_period_ms,
-    bool sampling_enabled
+    bool sampling_enabled,
+    bool complete
 );
 
 // 周期执行节点状态检查

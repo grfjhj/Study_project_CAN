@@ -1,6 +1,7 @@
 #include "service_config.h"
 
 #include "platform_log.h"
+#include "platform_nvs.h"
 #include "service_can_buffer.h"
 #include "service_node.h"
 #include "can_protocol.h"
@@ -14,6 +15,7 @@
 #include <stdarg.h>
 #include <inttypes.h>
 #include <stdio.h>
+#include <string.h>
 
 /* ==================== 配置任务参数 ==================== */
 #define CONFIG_TASK_STACK_SIZE     4096U
@@ -30,6 +32,35 @@
 #define CONFIG_TX_WAIT_TIMEOUT_MS       1000U
 // 日志缓冲区大小
 #define CONFIG_LOG_BUFFER_SIZE          192U
+
+/* ==================== NVS 业务配置参数 ==================== */
+
+#define CONFIG_NVS_NAMESPACE            "gateway"
+#define CONFIG_NVS_BUSINESS_KEY         "business"
+#if DAY14_NVS_FAULT_TEST
+#define CONFIG_NVS_KEY                  "d14_fault"
+#else
+#define CONFIG_NVS_KEY                  CONFIG_NVS_BUSINESS_KEY
+#endif
+
+#define CONFIG_NVS_MAGIC                0x43464731UL
+#define CONFIG_NVS_VERSION              1U
+
+#define CONFIG_NVS_SAMPLE_VALID         0x01U
+#define CONFIG_NVS_REPORT_VALID         0x02U
+#define CONFIG_NVS_SOURCE_VALID         0x04U
+#define CONFIG_NVS_ENABLED_VALID        0x08U
+
+#define CONFIG_NVS_ALL_VALID            0x0FU
+
+#define CONFIG_NVS_WORD_COUNT           8U
+
+/* ==================== Day14 测试参数 ==================== */
+
+#ifndef DAY14_NVS_SAVE_TEST
+#define DAY14_NVS_SAVE_TEST             0
+#endif
+
 // 调试日志开关
 #define CONFIG_PERIODIC_TEST            (DAY09_CONFIG_TEST || DAY10_CONFIG_FAULT_TEST)
 #define CONFIG_DEBUG_LOG_ENABLE         (CONFIG_PERIODIC_TEST || DAY10_CONFIG_TEST)
@@ -178,6 +209,52 @@ typedef struct
 
 #endif /* DAY10_CONFIG_TEST */
 
+/* ==================== NVS 业务配置记录 ==================== */
+
+typedef struct
+{
+    uint32_t magic;                 // 记录标识
+
+    uint16_t version;               // 数据格式版本
+
+    uint16_t valid_mask;            // 已确认参数有效位
+
+    uint16_t sample_period_ms;      // 采样周期
+
+    uint16_t report_period_ms;      // 上报周期
+
+    uint16_t data_source;           // 数据源
+
+    uint16_t sampling_enabled;      // 采集使能
+
+} ConfigNvsRecord_t;
+
+_Static_assert(
+    sizeof(ConfigNvsRecord_t) ==
+        CONFIG_NVS_WORD_COUNT * sizeof(uint16_t),
+    "Unexpected ConfigNvsRecord_t size"
+);
+
+
+/* ==================== NVS 上电恢复阶段 ==================== */
+
+typedef enum
+{
+    CONFIG_RESTORE_IDLE = 0,
+
+    CONFIG_RESTORE_WAIT_NODE,
+
+    CONFIG_RESTORE_WRITE,
+
+    CONFIG_RESTORE_VERIFY,
+
+    CONFIG_RESTORE_SUCCESS,
+
+    CONFIG_RESTORE_FAILED
+
+} ConfigRestoreStage_t;
+
+
 /* ==================== 模块私有变量 ==================== */
 // 配置任务句柄
 static TaskHandle_t config_task_handle = NULL;
@@ -197,6 +274,44 @@ static ConfigSnapshot_t config_snapshot = {0};
 static ConfigConfirmed_t confirmed_config = {0};
 // 仅由 ConfigTask 推进，0 表示无待执行的恢复查询。
 static uint8_t recovery_query = 0U;
+
+/* ==================== NVS 运行变量 ==================== */
+
+// NVS 是否允许正常进行业务读写
+static bool config_nvs_ready = false;
+
+#if DAY14_NVS_SAVE_TEST
+// 仅在 NVS 明确返回记录不存在时，允许一次自动保存测试。
+static bool nvs_save_test_pending = false;
+#endif
+
+// 最近一次成功读取或成功提交的持久化记录
+static ConfigNvsRecord_t config_nvs_record = {0};
+
+// 上电恢复进度，仅由 ConfigTask 修改
+static ConfigRestoreStage_t restore_stage =
+    CONFIG_RESTORE_IDLE;
+
+// 当前恢复的设置参数编号，范围 0x01~0x04
+static uint8_t restore_parameter =
+    CAN_CONFIG_PARAM_SAMPLE_PERIOD;
+
+// 当前在途请求是否由上电恢复流程发起
+static bool restore_request_active = false;
+
+// 当前是否需要阻止普通业务请求插入恢复过程
+// 由 config_mutex 保护
+static bool restore_reserved = false;
+
+#if DAY14_NVS_FAULT_TEST
+// 仅 ConfigTask 使用。0 表示未运行或已结束。
+static unsigned int fault_step;
+static unsigned int fault_injected;
+static const char *fault_reason;
+static ConfigNvsRecord_t fault_original;
+#endif
+
+
 // 下一个请求序号
 static uint16_t next_request_sequence =
     CONFIG_INITIAL_SEQUENCE;
@@ -337,6 +452,578 @@ static bool Config_IsValidRequest(const ConfigRequest_t *request)
     }
 }
 
+//获取参数对应的 NVS 有效位
+static uint16_t Config_NvsParamMask(
+    uint8_t parameter_id)
+{
+     switch (parameter_id)
+    {
+        case CAN_CONFIG_PARAM_SAMPLE_PERIOD:
+            return CONFIG_NVS_SAMPLE_VALID;
+
+        case CAN_CONFIG_PARAM_REPORT_PERIOD:
+            return CONFIG_NVS_REPORT_VALID;
+
+        case CAN_CONFIG_PARAM_SOURCE:
+            return CONFIG_NVS_SOURCE_VALID;
+
+        case CAN_CONFIG_PARAM_ENABLED:
+            return CONFIG_NVS_ENABLED_VALID;
+
+        default:
+            return 0U;
+    }
+}
+
+//获取持久化记录中的参数值
+static uint16_t Config_NvsGetValue(
+    const ConfigNvsRecord_t *record,
+    uint8_t parameter_id)
+{
+    switch (parameter_id)
+    {
+        case CAN_CONFIG_PARAM_SAMPLE_PERIOD:
+            return record->sample_period_ms;
+
+        case CAN_CONFIG_PARAM_REPORT_PERIOD:
+            return record->report_period_ms;
+
+        case CAN_CONFIG_PARAM_SOURCE:
+            return record->data_source;
+
+        case CAN_CONFIG_PARAM_ENABLED:
+            return record->sampling_enabled;
+
+        default:
+            return 0U;
+    }
+}
+
+//检查 NVS 业务记录是否合法
+static bool Config_NvsIsValid(
+    const ConfigNvsRecord_t *record)
+{
+    if (record == NULL)
+    {
+        return false;
+    }
+
+    /* ---------- 1. 检查记录标识及版本 ---------- */
+
+    if (record->magic != CONFIG_NVS_MAGIC ||
+        record->version != CONFIG_NVS_VERSION)
+    {
+        return false;
+    }
+
+    /* ---------- 2. 检查有效标志 ---------- */
+
+    if (record->valid_mask == 0U ||
+        (record->valid_mask &
+         (uint16_t)(~CONFIG_NVS_ALL_VALID)) != 0U)
+    {
+        return false;
+    }
+
+    /* ---------- 3. 检查所有已保存参数 ---------- */
+
+    for (uint8_t id = CAN_CONFIG_PARAM_SAMPLE_PERIOD;
+         id <= CAN_CONFIG_PARAM_ENABLED;
+         id++)
+    {
+        uint16_t mask = Config_NvsParamMask(id);
+
+        if ((record->valid_mask & mask) == 0U)
+        {
+            continue;
+        }
+
+        ConfigRequest_t request = {
+            .node_id = CAN_ID_F103_NODE,
+
+            .parameter_id = id,
+
+            .value = Config_NvsGetValue(
+                record,
+                id
+            )
+        };
+
+        if (!Config_IsValidRequest(&request))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+//初始化 NVS 并读取上次保存的业务配置
+static void Config_NvsLoad(const char *key)
+{
+    ConfigNvsRecord_t record = {0};
+
+    ProjectError_t ret;
+
+#if DAY14_NVS_SAVE_TEST
+    nvs_save_test_pending = false;
+#endif
+
+    /* ---------- 1. 初始化运行状态 ---------- */
+
+    config_nvs_ready = false;
+
+    config_nvs_record = (ConfigNvsRecord_t){
+        .magic = CONFIG_NVS_MAGIC,
+
+        .version = CONFIG_NVS_VERSION,
+
+        .valid_mask = 0U
+    };
+
+    restore_stage = CONFIG_RESTORE_IDLE;
+
+    restore_parameter =
+        CAN_CONFIG_PARAM_SAMPLE_PERIOD;
+
+    restore_request_active = false;
+
+    /* ---------- 2. 初始化 NVS ---------- */
+
+    ret = Platform_NVS_Init();
+
+    if (ret != PROJECT_OK)
+    {
+        Config_Log(
+            "NVS initialization failed Error=%d",
+            (int)ret
+        );
+
+        return;
+    }
+
+    /* ---------- 3. 读取持久化记录 ---------- */
+
+    ret = Platform_NVS_ReadBlob(
+        CONFIG_NVS_NAMESPACE,
+        key,
+        &record,
+        sizeof(record)
+    );
+
+    /* ---------- 4. 首次启动或无记录 ---------- */
+
+    if (ret == PROJECT_ERR_NO_DATA)
+    {
+        config_nvs_ready = true;
+#if DAY14_NVS_SAVE_TEST
+        nvs_save_test_pending = true;
+#endif
+
+        Config_Log(
+            "NVS no saved configuration, skip restore"
+        );
+
+        return;
+    }
+
+    /* ---------- 5. 记录长度或类型异常 ---------- */
+
+    if (ret == PROJECT_ERR_INVALID_ARG)
+    {
+        config_nvs_ready = true;
+
+        Config_Log(
+            "NVS invalid record format, skip restore"
+        );
+
+        return;
+    }
+
+    /* ---------- 6. 其他存储读取错误 ---------- */
+
+    if (ret != PROJECT_OK)
+    {
+        Config_Log(
+            "NVS read failed Error=%d, writes disabled",
+            (int)ret
+        );
+
+        return;
+    }
+
+    config_nvs_ready = true;
+
+    /* ---------- 7. 检查业务参数合法性 ---------- */
+
+    if (!Config_NvsIsValid(&record))
+    {
+        Config_Log(
+            "NVS invalid business configuration, skip restore"
+        );
+
+        return;
+    }
+
+    /* ---------- 8. 保存有效目标记录 ---------- */
+
+    config_nvs_record = record;
+
+    restore_stage = CONFIG_RESTORE_WAIT_NODE;
+
+    Config_Log(
+        "NVS loaded Mask=0x%02X Sample=%u Report=%u "
+        "Source=%u Enabled=%u",
+        (unsigned int)record.valid_mask,
+        (unsigned int)record.sample_period_ms,
+        (unsigned int)record.report_period_ms,
+        (unsigned int)record.data_source,
+        (unsigned int)record.sampling_enabled
+    );
+
+    Config_Log(
+        "NVS restore waiting for F103 heartbeat"
+    );
+}
+
+//保存已经由 F103 成功确认的业务设置
+static void Config_NvsSaveConfirmed(
+    const ConfigResult_t *result)
+{
+    if (result == NULL ||
+        !config_nvs_ready ||
+        !result->valid ||
+        !result->response_valid ||
+        result->state != CONFIG_STATE_SUCCESS ||
+        result->error_code != PROJECT_OK ||
+        result->result_code != CAN_CONFIG_RESULT_OK ||
+        result->node_id != CAN_ID_F103_NODE)
+    {
+        return;
+    }
+
+    /* ---------- 1. 普通查询不写入 NVS ---------- */
+
+    uint16_t mask =
+        Config_NvsParamMask(result->parameter_id);
+
+    if (mask == 0U)
+    {
+        return;
+    }
+
+    /* ---------- 2. 使用实际生效值检查业务范围 ---------- */
+
+    ConfigRequest_t confirmed_request = {
+        .node_id = result->node_id,
+
+        .parameter_id = result->parameter_id,
+
+        .value = result->effective_value
+    };
+
+    if (!Config_IsValidRequest(&confirmed_request) ||
+        result->requested_value != result->effective_value)
+    {
+        Config_Log(
+            "NVS save rejected Param=0x%02X Value=%u",
+            (unsigned int)result->parameter_id,
+            (unsigned int)result->effective_value
+        );
+
+        return;
+    }
+
+    /* ---------- 3. 相同配置无需重复写 Flash ---------- */
+
+    if ((config_nvs_record.valid_mask & mask) != 0U &&
+        Config_NvsGetValue(
+            &config_nvs_record,
+            result->parameter_id
+        ) == result->effective_value)
+    {
+        Config_Log(
+            "NVS unchanged Param=0x%02X Value=%u",
+            (unsigned int)result->parameter_id,
+            (unsigned int)result->effective_value
+        );
+
+        return;
+    }
+
+    /* ---------- 4. 基于上次成功记录构造候选记录 ---------- */
+
+    ConfigNvsRecord_t candidate =
+        config_nvs_record;
+
+    switch (result->parameter_id)
+    {
+        case CAN_CONFIG_PARAM_SAMPLE_PERIOD:
+
+            candidate.sample_period_ms =
+                result->effective_value;
+
+            break;
+
+        case CAN_CONFIG_PARAM_REPORT_PERIOD:
+
+            candidate.report_period_ms =
+                result->effective_value;
+
+            break;
+
+        case CAN_CONFIG_PARAM_SOURCE:
+
+            candidate.data_source =
+                result->effective_value;
+
+            break;
+
+        case CAN_CONFIG_PARAM_ENABLED:
+
+            candidate.sampling_enabled =
+                result->effective_value;
+
+            break;
+
+        default:
+            return;
+    }
+
+    candidate.valid_mask |= mask;
+
+    /* ---------- 5. 写入前再次检查完整记录 ---------- */
+
+    if (!Config_NvsIsValid(&candidate))
+    {
+        Config_Log(
+            "NVS candidate validation failed"
+        );
+
+        return;
+    }
+
+    /* ---------- 6. 提交 NVS ---------- */
+
+    ProjectError_t ret =
+        Platform_NVS_WriteBlob(
+            CONFIG_NVS_NAMESPACE,
+            CONFIG_NVS_KEY,
+            &candidate,
+            sizeof(candidate)
+        );
+
+    if (ret != PROJECT_OK)
+    {
+        Config_Log(
+            "NVS save failed Param=0x%02X Error=%d",
+            (unsigned int)result->parameter_id,
+            (int)ret
+        );
+
+        return;
+    }
+
+    /* ---------- 7. 提交成功后更新内存记录 ---------- */
+
+    config_nvs_record = candidate;
+
+    Config_Log(
+        "NVS saved Seq=%u Param=0x%02X Value=%u "
+        "Mask=0x%02X",
+        (unsigned int)result->request_sequence,
+        (unsigned int)result->parameter_id,
+        (unsigned int)result->effective_value,
+        (unsigned int)candidate.valid_mask
+    );
+}
+
+//控制上电恢复期间的普通请求入口
+static void Config_SetRestoreReserved(bool reserved)
+{
+    if (xSemaphoreTake(
+            config_mutex,
+            portMAX_DELAY
+        ) == pdTRUE)
+    {
+        restore_reserved = reserved;
+
+        xSemaphoreGive(config_mutex);
+    }
+}
+
+//结束本轮 NVS 上电恢复
+static void Config_RestoreFinish(
+    bool success,
+    const char *reason)
+{
+    restore_request_active = false;
+
+    restore_stage = success
+        ? CONFIG_RESTORE_SUCCESS
+        : CONFIG_RESTORE_FAILED;
+
+#if DAY14_NVS_FAULT_TEST
+    fault_reason = reason;
+#else
+    Config_SetRestoreReserved(false);
+#endif
+
+    Config_Log(
+        "NVS restore %s Reason=%s",
+        success ? "SUCCESS" : "FAILED",
+        reason
+    );
+}
+
+//处理上电恢复内部请求的最终结果
+static void Config_RestoreOnResult(
+    const ConfigResult_t *result)
+{
+    restore_request_active = false;
+
+    /* ---------- 1. 检查请求最终结果 ---------- */
+
+    if (!result->valid ||
+        !result->response_valid ||
+        result->state != CONFIG_STATE_SUCCESS ||
+        result->error_code != PROJECT_OK ||
+        result->result_code != CAN_CONFIG_RESULT_OK)
+    {
+        Config_Log(
+            "NVS restore request failed "
+            "Seq=%u Param=0x%02X State=%s",
+            (unsigned int)result->request_sequence,
+            (unsigned int)result->parameter_id,
+            Service_Config_StateToString(result->state)
+        );
+
+        Config_RestoreFinish(
+            false,
+            "RequestFailed"
+        );
+
+        return;
+    }
+
+    /* ---------- 2. 恢复设置阶段 ---------- */
+
+    if (restore_stage == CONFIG_RESTORE_WRITE)
+    {
+        uint16_t expected = Config_NvsGetValue(
+            &config_nvs_record,
+            restore_parameter
+        );
+
+        if (result->parameter_id != restore_parameter ||
+            result->effective_value != expected)
+        {
+            Config_RestoreFinish(
+                false,
+                "WriteValueMismatch"
+            );
+
+            return;
+        }
+
+        Config_Log(
+            "NVS restore applied Param=0x%02X Value=%u",
+            (unsigned int)restore_parameter,
+            (unsigned int)result->effective_value
+        );
+
+        restore_parameter++;
+
+        return;
+    }
+
+    /* ---------- 3. 回读验证阶段 ---------- */
+
+    if (restore_stage == CONFIG_RESTORE_VERIFY)
+    {
+        uint8_t query_id =
+            (uint8_t)(
+                restore_parameter |
+                CAN_CONFIG_QUERY_FLAG
+            );
+
+        if (result->parameter_id != query_id)
+        {
+            Config_RestoreFinish(
+                false,
+                "QueryIdMismatch"
+            );
+
+            return;
+        }
+
+        uint16_t mask =
+            Config_NvsParamMask(restore_parameter);
+
+        uint16_t expected =
+            Config_NvsGetValue(
+                &config_nvs_record,
+                restore_parameter
+            );
+
+        bool saved =
+            (config_nvs_record.valid_mask & mask) != 0U;
+
+        uint16_t actual = result->effective_value;
+#if DAY14_NVS_FAULT_TEST
+        // 只改变比对副本，保留真实应答、节点快照和 NVS。
+        if (fault_step == 3U && saved && actual == expected)
+        {
+            actual = expected == 1U ? 2U : expected - 1U;
+            fault_injected++;
+            Config_Log("DAY14 F03 inject mismatch Real=%u Compare=%u",
+                       (unsigned int)result->effective_value, (unsigned int)actual);
+        }
+#endif
+
+        Config_Log(
+            "NVS readback Param=0x%02X Actual=%u "
+            "Saved=%u Expected=%u",
+            (unsigned int)restore_parameter,
+            (unsigned int)actual,
+            (unsigned int)saved,
+            (unsigned int)expected
+        );
+
+        /* 仅比较已经保存过的目标参数 */
+        if (saved && actual != expected)
+        {
+            Config_RestoreFinish(
+                false,
+                "ReadbackMismatch"
+            );
+
+            return;
+        }
+
+        restore_parameter++;
+
+        if (restore_parameter >
+            CAN_CONFIG_PARAM_ENABLED)
+        {
+            Config_RestoreFinish(
+                true,
+                "ReadbackMatched"
+            );
+        }
+
+        return;
+    }
+
+    Config_RestoreFinish(
+        false,
+        "UnexpectedStage"
+    );
+}
+
+
+
+
 /* ==================== 快照管理 ==================== */
 //发布当前配置状态
 static void Config_PublishSnapshot(void)
@@ -380,8 +1067,8 @@ ProjectError_t Service_Config_GetSnapshot(ConfigSnapshot_t *out_snapshot)
 
     *out_snapshot = config_snapshot;
 
-    // 包括已提交但尚未被 ConfigTask 取出的请求
-    out_snapshot->busy = request_reserved;
+    // 普通请求在排队、初始化或上电恢复期间均不能提交。
+    out_snapshot->busy = request_reserved || restore_reserved;
 
     xSemaphoreGive(config_mutex);
 
@@ -431,41 +1118,53 @@ ProjectError_t Service_Config_GetConfirmed(ConfigConfirmed_t *out_confirmed)
     return PROJECT_OK;
 }
 
-
-//配置请求提交
-ProjectError_t Service_Config_Submit(const ConfigRequest_t *request)
+//配置请求统一提交入口
+static ProjectError_t Config_SubmitRequest(
+    const ConfigRequest_t *request,
+    bool internal_request)
 {
-    // 1. 检查请求参数
+    /* ---------- 1. 检查请求参数 ---------- */
+
     if (!Config_IsValidRequest(request))
     {
         return PROJECT_ERR_INVALID_ARG;
     }
 
-    // 2. 检查配置服务是否初始化
+    /* ---------- 2. 检查配置服务初始化状态 ---------- */
+
     if (!Config_IsReady())
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    // 3. 获取请求入口保护锁
+    /* ---------- 3. 获取请求入口保护锁 ---------- */
+
     if (xSemaphoreTake(config_mutex, 0U) != pdTRUE)
     {
         return PROJECT_ERR_BUSY;
     }
 
-    // 4. 检查是否存在在途请求
-    if (request_reserved)
+    /* ---------- 4. 检查请求入口占用状态 ---------- */
+
+    if (request_reserved ||
+        (!internal_request && restore_reserved))
     {
         xSemaphoreGive(config_mutex);
 
         return PROJECT_ERR_BUSY;
     }
-    // 5. 提前占用请求入口
+
+    /* ---------- 5. 提前占用请求入口 ---------- */
+
     request_reserved = true;
 
-    // 6. 提交请求副本
-    if (xQueueSend(request_queue, request, 0U)
-        != pdPASS)
+    /* ---------- 6. 提交请求副本 ---------- */
+
+    if (xQueueSend(
+            request_queue,
+            request,
+            0U
+        ) != pdPASS)
     {
         request_reserved = false;
 
@@ -476,10 +1175,21 @@ ProjectError_t Service_Config_Submit(const ConfigRequest_t *request)
 
     xSemaphoreGive(config_mutex);
 
-    // 7. 唤醒配置任务
+    /* ---------- 7. 唤醒配置任务 ---------- */
+
     xTaskNotifyGive(config_task_handle);
 
     return PROJECT_OK;
+}
+
+//普通业务配置请求提交
+ProjectError_t Service_Config_Submit(
+    const ConfigRequest_t *request)
+{
+    return Config_SubmitRequest(
+        request,
+        false
+    );
 }
 
 //配置应答转交
@@ -720,6 +1430,19 @@ static void Config_FinishRequest(
 
     config_context.last_result = result;
 
+    /* ---------- NVS 恢复结果与业务保存分流 ---------- */
+
+    if (restore_request_active)
+    {
+        /* 内部恢复请求只推进恢复流程 */
+        Config_RestoreOnResult(&result);
+    }
+    else if (!CONFIG_DEBUG_LOG_ENABLE && !Config_HasInvalidateEvent())
+    {
+        /* 只有普通业务设置成功后才允许持久化 */
+        Config_NvsSaveConfirmed(&result);
+    }
+
     // 失败即结束本轮，不能用新序号绕过重试上限。
     if (recovery_query != 0U && result.parameter_id == recovery_query)
     {
@@ -732,6 +1455,17 @@ static void Config_FinishRequest(
         {
             recovery_query++;
         }
+    }
+
+    /* 原有恢复查询失败时，不能继续上电配置恢复 */
+    if (restore_stage == CONFIG_RESTORE_WAIT_NODE &&
+        (result.parameter_id & CAN_CONFIG_QUERY_FLAG) != 0U &&
+        final_state != CONFIG_STATE_SUCCESS)
+    {
+        Config_RestoreFinish(
+            false,
+            "NodeRecoveryQueryFailed"
+        );
     }
 
     // 同时发布结果并释放请求入口
@@ -1096,6 +1830,36 @@ static void Config_HandleResponse(const ConfigResponseRecord_t *record)
         return;
     }
 
+#if DAY14_NVS_FAULT_TEST
+    // 仅对当前恢复设置的真实、有效应答注入故障。
+    ConfigResponseRecord_t simulated;
+    if (restore_request_active && restore_stage == CONFIG_RESTORE_WRITE &&
+        response->parameter_id == CAN_CONFIG_PARAM_REPORT_PERIOD &&
+        response->result_code == CAN_CONFIG_RESULT_OK &&
+        Config_IsValidEffectiveValue(response))
+    {
+        if (fault_step == 1U)
+        {
+            simulated = *record;
+            simulated.response.result_code = CAN_CONFIG_RESULT_UNAVAILABLE;
+            record = &simulated;
+            response = &record->response;
+            fault_injected++;
+            Config_Log("DAY14 F01 inject rejection Seq=%u",
+                       (unsigned int)response->request_sequence);
+        }
+        else if (fault_step == 2U)
+        {
+            // 重复应答不能代替下一轮的有效应答。
+            fault_injected |= 1U << config_context.retry_count;
+            Config_Log("DAY14 F02 drop Seq=%u Retry=%u",
+                       (unsigned int)response->request_sequence,
+                       (unsigned int)config_context.retry_count);
+            return;
+        }
+    }
+#endif
+
     // 7. 检查节点返回的协议结果码
     switch (response->result_code)
     {
@@ -1429,6 +2193,384 @@ static void ConfigTest_Process(ConfigTestContext_t *test, uint64_t now_ms)
 
 #endif /* DAY10_CONFIG_TEST */
 
+#if DAY14_NVS_FAULT_TEST
+// 正式键只读。所有写入均使用独立的测试键。
+static bool Config_FaultRecordMatches(const char *key,
+                                      const ConfigNvsRecord_t *expected)
+{
+    ConfigNvsRecord_t got = {0};
+    return Platform_NVS_ReadBlob(CONFIG_NVS_NAMESPACE, key, &got, sizeof(got))
+               == PROJECT_OK &&
+           memcmp(&got, expected, sizeof(got)) == 0;
+}
+
+static void Config_FaultStop(bool passed)
+{
+    fault_step = 0U;
+    restore_stage = CONFIG_RESTORE_IDLE;
+    restore_request_active = false;
+    config_nvs_ready = false;
+    Config_SetRestoreReserved(false);
+    Config_Log("DAY14 E01-E05 F01-F03 %s", passed ? "PASS" : "FAIL");
+}
+
+static bool Config_FaultPrepare(void)
+{
+    // 使用本次 B 组已保存的 50 ms 记录。其他记录不自动下发。
+    if (Platform_NVS_Init() != PROJECT_OK ||
+        Platform_NVS_ReadBlob(CONFIG_NVS_NAMESPACE, CONFIG_NVS_BUSINESS_KEY,
+                              &fault_original, sizeof(fault_original)) != PROJECT_OK ||
+        !Config_NvsIsValid(&fault_original) ||
+        fault_original.valid_mask != CONFIG_NVS_REPORT_VALID ||
+        fault_original.report_period_ms != 50U)
+    {
+        Config_Log("DAY14 missing B baseline Mask=0x02 Report=50, abort");
+        return false;
+    }
+
+    for (unsigned int i = 1U; i <= 5U; i++)
+    {
+        ConfigNvsRecord_t bad = fault_original;
+        const char *key = CONFIG_NVS_KEY;
+        switch (i)
+        {
+            case 1U: key = "d14_missing"; break;
+            case 2U: bad.magic ^= 1U; break;
+            case 3U: bad.version++; break;
+            case 4U: bad.valid_mask |= 0x10U; break;
+            case 5U: bad.report_period_ms = 10001U; break;
+        }
+
+        if (i == 1U)
+        {
+            ConfigNvsRecord_t unused;
+            if (Platform_NVS_ReadBlob(CONFIG_NVS_NAMESPACE, key, &unused,
+                                      sizeof(unused)) != PROJECT_ERR_NO_DATA)
+            {
+                Config_Log("DAY14 E01 missing-key precondition failed");
+                return false;
+            }
+        }
+        else if (Platform_NVS_WriteBlob(CONFIG_NVS_NAMESPACE, key,
+                                        &bad, sizeof(bad)) != PROJECT_OK ||
+                 !Config_FaultRecordMatches(key, &bad))
+        {
+            Config_Log("DAY14 E%02u fixture failed", i);
+            return false;
+        }
+
+        Config_NvsLoad(key);
+        if (!config_nvs_ready || restore_stage != CONFIG_RESTORE_IDLE ||
+            config_nvs_record.valid_mask != 0U ||
+            !Config_FaultRecordMatches(CONFIG_NVS_BUSINESS_KEY, &fault_original))
+        {
+            Config_Log("DAY14 E%02u FAIL", i);
+            return false;
+        }
+        Config_Log("DAY14 E%02u PASS Restore=skipped Business=unchanged", i);
+    }
+
+    if (Platform_NVS_WriteBlob(CONFIG_NVS_NAMESPACE, CONFIG_NVS_KEY,
+                               &fault_original, sizeof(fault_original)) != PROJECT_OK)
+    {
+        Config_Log("DAY14 F fixture write failed");
+        return false;
+    }
+    return true;
+}
+
+static void Config_FaultStart(unsigned int step)
+{
+    fault_step = step;
+    fault_reason = NULL;
+    fault_injected = 0U;
+    Config_NvsLoad(CONFIG_NVS_KEY);
+    if (restore_stage != CONFIG_RESTORE_WAIT_NODE ||
+        memcmp(&config_nvs_record, &fault_original, sizeof(fault_original)) != 0)
+    {
+        Config_Log("DAY14 F%02u fixture load failed", step);
+        Config_FaultStop(false);
+        return;
+    }
+    Config_Log("DAY14 F%02u START", step);
+}
+
+// 在请求结果发布后判定，避免从应答处理函数中递归发起新请求。
+static void Config_FaultProcess(void)
+{
+    if (fault_step == 0U || fault_reason == NULL || config_context.busy)
+    {
+        return;
+    }
+
+    const ConfigResult_t *r = &config_context.last_result;
+    bool passed = restore_stage == CONFIG_RESTORE_FAILED && r->valid &&
+                  Config_FaultRecordMatches(CONFIG_NVS_BUSINESS_KEY, &fault_original) &&
+                  Config_FaultRecordMatches(CONFIG_NVS_KEY, &fault_original);
+    if (fault_step == 1U)
+    {
+        passed = passed && !strcmp(fault_reason, "RequestFailed") &&
+                 fault_injected == 1U && r->state == CONFIG_STATE_FAILED &&
+                 r->parameter_id == CAN_CONFIG_PARAM_REPORT_PERIOD &&
+                 r->response_valid && r->result_code == CAN_CONFIG_RESULT_UNAVAILABLE &&
+                 r->retry_count == 0U;
+    }
+    else if (fault_step == 2U)
+    {
+        passed = passed && !strcmp(fault_reason, "RequestFailed") &&
+                 fault_injected == 0x0FU && r->state == CONFIG_STATE_TIMEOUT &&
+                 r->parameter_id == CAN_CONFIG_PARAM_REPORT_PERIOD &&
+                 !r->response_valid && r->error_code == PROJECT_ERR_TIMEOUT &&
+                 r->retry_count == 3U;
+    }
+    else
+    {
+        passed = passed && !strcmp(fault_reason, "ReadbackMismatch") &&
+                 fault_injected == 1U && r->state == CONFIG_STATE_SUCCESS &&
+                 r->parameter_id == CAN_CONFIG_QUERY_REPORT_PERIOD &&
+                 r->response_valid && r->effective_value == 50U;
+    }
+
+    Config_Log("DAY14 F%02u %s Reason=%s Retry=%u", fault_step,
+               passed ? "PASS" : "FAIL", fault_reason, (unsigned int)r->retry_count);
+    if (!passed || fault_step == 3U)
+    {
+        Config_FaultStop(passed);
+        return;
+    }
+    Config_FaultStart(fault_step + 1U);
+}
+#endif
+
+//推进 NVS 上电恢复流程
+static void Config_RestoreProcess(void)
+{
+    NodeSnapshot_t node = {0};
+
+    ConfigRequest_t request = {0};
+
+    ProjectError_t ret;
+
+    /* ---------- 1. 检查是否存在待恢复记录 ---------- */
+
+    if (restore_stage == CONFIG_RESTORE_IDLE ||
+        restore_stage == CONFIG_RESTORE_SUCCESS ||
+        restore_stage == CONFIG_RESTORE_FAILED)
+    {
+        return;
+    }
+
+    /* ---------- 2. 等待当前请求完成 ---------- */
+
+    if (config_context.busy ||
+        restore_request_active ||
+        recovery_query != 0U ||
+        Config_HasInvalidateEvent())
+    {
+        return;
+    }
+
+    /* ---------- 3. 获取节点状态 ---------- */
+
+    ret = Service_Node_GetSnapshot(&node);
+
+    if (ret != PROJECT_OK)
+    {
+        return;
+    }
+
+    /* ---------- 4. 等待有效心跳及原有节点恢复完成 ---------- */
+
+    if (!node.heartbeat_valid ||
+        (node.state != NODE_STATE_ONLINE &&
+         node.state != NODE_STATE_STALE))
+    {
+        return;
+    }
+
+    /* ---------- 5. 启动上电恢复 ---------- */
+
+    if (restore_stage == CONFIG_RESTORE_WAIT_NODE)
+    {
+        restore_stage = CONFIG_RESTORE_WRITE;
+
+        restore_parameter =
+            CAN_CONFIG_PARAM_SAMPLE_PERIOD;
+
+        Config_Log(
+            "NVS restore started Mask=0x%02X",
+            (unsigned int)config_nvs_record.valid_mask
+        );
+    }
+
+    /* ---------- 6. 查找下一项已保存参数 ---------- */
+
+    if (restore_stage == CONFIG_RESTORE_WRITE)
+    {
+        while (restore_parameter <=
+               CAN_CONFIG_PARAM_ENABLED)
+        {
+            uint16_t mask =
+                Config_NvsParamMask(
+                    restore_parameter
+                );
+
+            if ((config_nvs_record.valid_mask & mask) != 0U)
+            {
+                break;
+            }
+
+            restore_parameter++;
+        }
+
+        /* 所有已保存参数下发完成 */
+        if (restore_parameter >
+            CAN_CONFIG_PARAM_ENABLED)
+        {
+            restore_stage =
+                CONFIG_RESTORE_VERIFY;
+
+            restore_parameter =
+                CAN_CONFIG_PARAM_SAMPLE_PERIOD;
+
+            Config_Log(
+                "NVS restore write complete, begin readback"
+            );
+        }
+    }
+
+    /* ---------- 7. 构造本次配置请求 ---------- */
+
+    request.node_id = CAN_ID_F103_NODE;
+
+    if (restore_stage == CONFIG_RESTORE_WRITE)
+    {
+        request.parameter_id =
+            restore_parameter;
+
+        request.value =
+            Config_NvsGetValue(
+                &config_nvs_record,
+                restore_parameter
+            );
+    }
+    else if (restore_stage == CONFIG_RESTORE_VERIFY)
+    {
+        request.parameter_id =
+            (uint8_t)(
+                restore_parameter |
+                CAN_CONFIG_QUERY_FLAG
+            );
+
+        request.value = 0U;
+    }
+    else
+    {
+        return;
+    }
+
+    /* ---------- 8. 复用现有配置请求入口 ---------- */
+
+    ret = Config_SubmitRequest(
+        &request,
+        true
+    );
+
+    if (ret == PROJECT_ERR_BUSY)
+    {
+        /* 当前入口被占用，下一轮再检查 */
+        return;
+    }
+
+    if (ret != PROJECT_OK)
+    {
+        Config_RestoreFinish(
+            false,
+            "SubmitFailed"
+        );
+
+        return;
+    }
+
+    /* ---------- 9. 标记当前请求属于内部恢复 ---------- */
+
+    restore_request_active = true;
+
+    Config_Log(
+        "NVS restore submit Param=0x%02X Value=%u",
+        (unsigned int)request.parameter_id,
+        (unsigned int)request.value
+    );
+}
+
+#if DAY14_NVS_SAVE_TEST
+
+/**
+ * @brief Day14 NVS 保存测试
+ *
+ * @note 记录不存在时提交一次。无效记录保留供排查。
+ */
+static void Config_NvsSaveTestProcess(void)
+{
+    NodeSnapshot_t node = {0};
+
+    if (!nvs_save_test_pending ||
+        !config_nvs_ready ||
+        config_nvs_record.valid_mask != 0U ||
+        restore_stage != CONFIG_RESTORE_IDLE ||
+        recovery_query != 0U ||
+        config_context.busy ||
+        Config_HasInvalidateEvent())
+    {
+        return;
+    }
+
+    if (Service_Node_GetSnapshot(&node) != PROJECT_OK)
+    {
+        return;
+    }
+
+    if (!node.heartbeat_valid ||
+        (node.state != NODE_STATE_ONLINE &&
+         node.state != NODE_STATE_STALE))
+    {
+        return;
+    }
+
+    const ConfigRequest_t request = {
+        .node_id = CAN_ID_F103_NODE,
+
+        .parameter_id =
+            CAN_CONFIG_PARAM_REPORT_PERIOD,
+
+        .value = 50U
+    };
+
+    ProjectError_t ret =
+        Service_Config_Submit(&request);
+
+    if (ret == PROJECT_OK)
+    {
+        nvs_save_test_pending = false;
+
+        Config_Log(
+            "DAY14 NVS test submitted Report=50ms"
+        );
+    }
+    else if (ret != PROJECT_ERR_BUSY)
+    {
+        nvs_save_test_pending = false;
+
+        Config_Log(
+            "DAY14 NVS test submit failed Error=%d",
+            (int)ret
+        );
+    }
+}
+
+#endif
+
+
 //配置服务任务
 static void ConfigTask(void *arg)
 {
@@ -1449,6 +2591,24 @@ static void ConfigTask(void *arg)
     }
 
     Platform_LogCurrentTaskInfo();
+
+#if DAY14_NVS_FAULT_TEST
+    if (Config_FaultPrepare())
+    {
+        Config_FaultStart(1U);
+    }
+    else
+    {
+        Config_FaultStop(false);
+    }
+#else
+    /* 历史自动化测试不执行正式 NVS 恢复 */
+    if (!CONFIG_DEBUG_LOG_ENABLE)
+    {
+        Config_NvsLoad(CONFIG_NVS_KEY);
+    }
+    Config_SetRestoreReserved(restore_stage == CONFIG_RESTORE_WAIT_NODE);
+#endif
 
 #if DAY10_CONFIG_TEST
     ConfigTestContext_t day10_test = {
@@ -1488,6 +2648,16 @@ static void ConfigTask(void *arg)
             }
 #endif
             Config_InvalidateConfirmed();
+
+            /* 节点离线时终止已开始的 NVS 恢复 */
+            if (restore_stage == CONFIG_RESTORE_WRITE ||
+                restore_stage == CONFIG_RESTORE_VERIFY)
+            {
+                Config_RestoreFinish(
+                    false,
+                    "NodeOffline"
+                );
+            }
 
             // 离线时原有在途配置失去确认基础
             if (config_context.busy)
@@ -1549,7 +2719,10 @@ static void ConfigTask(void *arg)
                 .parameter_id = recovery_query,
                 .value = 0U
             };
-            (void)Service_Config_Submit(&query);
+            (void)Config_SubmitRequest(
+                &query,
+                true
+            );
         }
 
 #if CONFIG_PERIODIC_TEST
@@ -1582,6 +2755,20 @@ static void ConfigTask(void *arg)
 #if DAY10_CONFIG_TEST
         ConfigTest_Process(&day10_test, now_ms);
 #endif
+
+        /* ---------- 推进 NVS 上电恢复 ---------- */
+#if DAY14_NVS_FAULT_TEST
+        Config_FaultProcess();
+#endif
+        if (!CONFIG_DEBUG_LOG_ENABLE)
+        {
+            Config_RestoreProcess();
+        }
+
+#if DAY14_NVS_SAVE_TEST
+        Config_NvsSaveTestProcess();
+#endif
+
 
         // 5. 当前没有正在处理的请求
         if (!config_context.busy)
@@ -1687,6 +2874,22 @@ ProjectError_t Service_Config_Start(void)
     tx_wait_start_ms = 0U;
 
     request_reserved = false;
+
+    /* NVS 初始化及恢复状态 */
+
+    config_nvs_ready = false;
+
+    config_nvs_record = (ConfigNvsRecord_t){0};
+
+    restore_stage = CONFIG_RESTORE_IDLE;
+
+    restore_parameter =
+        CAN_CONFIG_PARAM_SAMPLE_PERIOD;
+
+    restore_request_active = false;
+
+    /* NVS 初始读取完成前暂时禁止普通请求 */
+    restore_reserved = true;
 
     recovery_query = 0U;
     invalidate_pending = false;
