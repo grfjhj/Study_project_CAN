@@ -1,0 +1,1861 @@
+[0;32mI (2791) TASK: [2072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (2877) TASK: [2158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (2907) TASK: [2188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (2907) MONITOR: [2189 ms] Read=3 Timeout=0 Seq=47933 Value=2048 Uptime=1134704ms RxTime=2182ms Age=7ms[0m
+[0;32mI (2909) UPLOAD: [2190 ms] Batch=21 Sent=211 Removed=211 Timeout=0 Error=0[0m
+[0;32mI (2911) CAN_RX_STAT: [2192 ms] RX=216 Invalid=0 Error=0[0m
+[0;32mI (2922) CAN_TX_STAT: [2203 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (2930) CAN_TX_STAT: [2211 ms] ConfigTxReject=0[0m
+[0;32mI (2934) CAN_RECOVERY: [2216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (2941) CAN_BUFFER: [2223 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (2946) CAN_CTRL: [2227 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (2951) CAN_CTRL: [2232 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (2957) DATA_STAT: [2239 ms] RX=219 Valid=217 Invalid=0 Duplicate=0[0m
+[0;32mI (2963) DATA_STAT: [2245 ms] HB=2 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (2971) DATA_SEQ: [2253 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (2977) DATA_NODE: [2259 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (2985) OFFLINE: [2266 ms] Write=221 ACK=211 Count=10 Peak=14 Dropped=0 NextID=222 R=211 W=221 Check=OK[0m
+[0;32mI (2994) SYS_HEAP: [2276 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (2998) MOCK_UI: [2279 ms] Read=22 Timeout=0 Seq=47942 Value=2048 Uptime=1134794ms RxTime=2272ms[0m
+[0;32mI (3001) SYS_HEAP: [2283 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (3017) SYS_STACK: [2299 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (3024) SYS_STACK: [2305 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (3030) SYS_CPU: [2312 ms] Core0=5.0% Core1=11.4% Avg=8.2%[0m
+[0;32mI (3791) TASK: [3072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (3877) TASK: [3158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (3907) TASK: [3188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (3907) MONITOR: [3189 ms] Read=4 Timeout=0 Seq=48033 Value=2048 Uptime=1135704ms RxTime=3182ms Age=7ms[0m
+[0;32mI (3909) UPLOAD: [3190 ms] Batch=31 Sent=311 Removed=311 Timeout=0 Error=0[0m
+[0;32mI (3911) CAN_RX_STAT: [3192 ms] RX=317 Invalid=0 Error=0[0m
+[0;32mI (3922) CAN_TX_STAT: [3203 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (3930) CAN_TX_STAT: [3211 ms] ConfigTxReject=0[0m
+[0;32mI (3934) CAN_RECOVERY: [3216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (3941) CAN_BUFFER: [3223 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (3946) CAN_CTRL: [3227 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (3951) CAN_CTRL: [3232 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (3957) DATA_STAT: [3239 ms] RX=320 Valid=317 Invalid=0 Duplicate=0[0m
+[0;32mI (3963) DATA_STAT: [3245 ms] HB=3 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (3971) DATA_SEQ: [3253 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (3977) DATA_NODE: [3259 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (3985) OFFLINE: [3266 ms] Write=321 ACK=311 Count=10 Peak=14 Dropped=0 NextID=322 R=311 W=321 Check=OK[0m
+[0;32mI (3994) SYS_HEAP: [3276 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (3998) MOCK_UI: [3279 ms] Read=32 Timeout=0 Seq=48042 Value=2048 Uptime=1135794ms RxTime=3272ms[0m
+[0;32mI (4001) SYS_HEAP: [3282 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (4017) SYS_STACK: [3299 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (4024) SYS_STACK: [3305 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (4030) SYS_CPU: [3312 ms] Core0=5.1% Core1=11.4% Avg=8.2%[0m
+[0;32mI (4791) TASK: [4072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (4877) TASK: [4158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (4907) TASK: [4188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (4907) MONITOR: [4189 ms] Read=5 Timeout=0 Seq=48133 Value=2048 Uptime=1136704ms RxTime=4182ms Age=7ms[0m
+[0;32mI (4909) UPLOAD: [4190 ms] Batch=41 Sent=411 Removed=411 Timeout=0 Error=0[0m
+[0;32mI (4911) CAN_RX_STAT: [4192 ms] RX=418 Invalid=0 Error=0[0m
+[0;32mI (4922) CAN_TX_STAT: [4203 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (4930) CAN_TX_STAT: [4211 ms] ConfigTxReject=0[0m
+[0;32mI (4934) CAN_RECOVERY: [4216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (4941) CAN_BUFFER: [4223 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (4946) CAN_CTRL: [4227 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (4951) CAN_CTRL: [4232 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (4957) DATA_STAT: [4239 ms] RX=421 Valid=417 Invalid=0 Duplicate=0[0m
+[0;32mI (4963) DATA_STAT: [4245 ms] HB=4 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (4971) DATA_SEQ: [4253 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (4977) DATA_NODE: [4259 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (4985) OFFLINE: [4266 ms] Write=421 ACK=411 Count=10 Peak=14 Dropped=0 NextID=422 R=411 W=421 Check=OK[0m
+[0;32mI (4994) SYS_HEAP: [4276 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (4998) MOCK_UI: [4279 ms] Read=42 Timeout=0 Seq=48142 Value=2048 Uptime=1136794ms RxTime=4272ms[0m
+[0;32mI (5001) SYS_HEAP: [4282 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (5017) SYS_STACK: [4299 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (5024) SYS_STACK: [4305 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (5030) SYS_CPU: [4312 ms] Core0=5.2% Core1=11.4% Avg=8.3%[0m
+[0;32mI (5791) TASK: [5072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (5877) TASK: [5158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (5907) TASK: [5188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (5907) MONITOR: [5189 ms] Read=6 Timeout=0 Seq=48233 Value=2048 Uptime=1137704ms RxTime=5182ms Age=7ms[0m
+[0;32mI (5909) UPLOAD: [5190 ms] Batch=51 Sent=511 Removed=511 Timeout=0 Error=0[0m
+[0;32mI (5911) CAN_RX_STAT: [5192 ms] RX=519 Invalid=0 Error=0[0m
+[0;32mI (5922) CAN_TX_STAT: [5203 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (5930) CAN_TX_STAT: [5211 ms] ConfigTxReject=0[0m
+[0;32mI (5931) LCD_TEST: [5212 ms] Baseline started[0m
+[0;32mI (5934) CAN_RECOVERY: [5216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (5945) CAN_BUFFER: [5227 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (5950) CAN_CTRL: [5232 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (5955) CAN_CTRL: [5236 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (5961) DATA_STAT: [5243 ms] RX=523 Valid=518 Invalid=0 Duplicate=0[0m
+[0;32mI (5968) DATA_STAT: [5249 ms] HB=5 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (5975) DATA_SEQ: [5257 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (5981) DATA_NODE: [5263 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (5989) OFFLINE: [5271 ms] Write=521 ACK=511 Count=10 Peak=14 Dropped=0 NextID=522 R=511 W=521 Check=OK[0m
+[0;32mI (5998) MOCK_UI: [5279 ms] Read=52 Timeout=0 Seq=48242 Value=2048 Uptime=1137794ms RxTime=5272ms[0m
+[0;32mI (5998) SYS_HEAP: [5280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (6013) SYS_HEAP: [5295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (6021) SYS_STACK: [5303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (6028) SYS_STACK: [5309 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (6034) SYS_CPU: [5316 ms] Core0=5.7% Core1=11.1% Avg=8.4%[0m
+[0;32mI (6791) TASK: [6072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (6877) TASK: [6158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (6907) TASK: [6188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (6907) MONITOR: [6189 ms] Read=7 Timeout=0 Seq=48333 Value=2048 Uptime=1138704ms RxTime=6182ms Age=7ms[0m
+[0;32mI (6909) UPLOAD: [6190 ms] Batch=61 Sent=611 Removed=611 Timeout=0 Error=0[0m
+[0;32mI (6911) CAN_RX_STAT: [6192 ms] RX=620 Invalid=0 Error=0[0m
+[0;32mI (6922) CAN_TX_STAT: [6203 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (6930) CAN_TX_STAT: [6211 ms] ConfigTxReject=0[0m
+[0;32mI (6934) CAN_RECOVERY: [6216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (6941) CAN_BUFFER: [6223 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (6946) CAN_CTRL: [6227 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (6951) CAN_CTRL: [6232 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (6957) DATA_STAT: [6239 ms] RX=623 Valid=617 Invalid=0 Duplicate=0[0m
+[0;32mI (6963) DATA_STAT: [6245 ms] HB=6 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (6971) DATA_SEQ: [6253 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (6977) DATA_NODE: [6259 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (6985) OFFLINE: [6266 ms] Write=621 ACK=611 Count=10 Peak=14 Dropped=0 NextID=622 R=611 W=621 Check=OK[0m
+[0;32mI (6994) SYS_HEAP: [6276 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (6998) MOCK_UI: [6279 ms] Read=62 Timeout=0 Seq=48342 Value=2048 Uptime=1138794ms RxTime=6272ms[0m
+[0;32mI (7001) SYS_HEAP: [6283 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (7017) SYS_STACK: [6299 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (7024) SYS_STACK: [6305 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (7030) SYS_CPU: [6312 ms] Core0=4.9% Core1=11.4% Avg=8.1%[0m
+[0;32mI (7791) TASK: [7072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (7877) TASK: [7158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (7907) TASK: [7188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (7907) MONITOR: [7189 ms] Read=8 Timeout=0 Seq=48433 Value=2048 Uptime=1139704ms RxTime=7182ms Age=7ms[0m
+[0;32mI (7909) UPLOAD: [7190 ms] Batch=71 Sent=711 Removed=711 Timeout=0 Error=0[0m
+[0;32mI (7911) CAN_RX_STAT: [7192 ms] RX=721 Invalid=0 Error=0[0m
+[0;32mI (7922) CAN_TX_STAT: [7203 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (7930) CAN_TX_STAT: [7211 ms] ConfigTxReject=0[0m
+[0;32mI (7934) CAN_RECOVERY: [7216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (7941) CAN_BUFFER: [7223 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (7946) CAN_CTRL: [7227 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (7951) CAN_CTRL: [7232 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (7957) DATA_STAT: [7239 ms] RX=724 Valid=717 Invalid=0 Duplicate=0[0m
+[0;32mI (7963) DATA_STAT: [7245 ms] HB=7 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (7971) DATA_SEQ: [7253 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (7977) DATA_NODE: [7259 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (7985) OFFLINE: [7266 ms] Write=721 ACK=711 Count=10 Peak=14 Dropped=0 NextID=722 R=711 W=721 Check=OK[0m
+[0;32mI (7994) SYS_HEAP: [7276 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (7998) MOCK_UI: [7279 ms] Read=72 Timeout=0 Seq=48442 Value=2048 Uptime=1139794ms RxTime=7272ms[0m
+[0;32mI (8001) SYS_HEAP: [7283 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (8017) SYS_STACK: [7299 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (8024) SYS_STACK: [7305 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (8030) SYS_CPU: [7312 ms] Core0=4.8% Core1=11.4% Avg=8.1%[0m
+[0;32mI (8791) TASK: [8072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (8877) TASK: [8158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (8907) TASK: [8188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (8907) MONITOR: [8189 ms] Read=9 Timeout=0 Seq=48533 Value=2048 Uptime=1140704ms RxTime=8182ms Age=7ms[0m
+[0;32mI (8909) UPLOAD: [8190 ms] Batch=81 Sent=811 Removed=811 Timeout=0 Error=0[0m
+[0;32mI (8911) CAN_RX_STAT: [8192 ms] RX=822 Invalid=0 Error=0[0m
+[0;32mI (8922) CAN_TX_STAT: [8203 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (8930) CAN_TX_STAT: [8211 ms] ConfigTxReject=0[0m
+[0;32mI (8934) CAN_RECOVERY: [8216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (8941) CAN_BUFFER: [8223 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (8946) CAN_CTRL: [8228 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (8951) CAN_CTRL: [8232 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (8957) DATA_STAT: [8239 ms] RX=825 Valid=817 Invalid=0 Duplicate=0[0m
+[0;32mI (8964) DATA_STAT: [8245 ms] HB=8 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (8971) DATA_SEQ: [8253 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (8977) DATA_NODE: [8259 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (8985) OFFLINE: [8266 ms] Write=821 ACK=811 Count=10 Peak=14 Dropped=0 NextID=822 R=811 W=821 Check=OK[0m
+[0;32mI (8994) SYS_HEAP: [8276 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (8998) MOCK_UI: [8279 ms] Read=82 Timeout=0 Seq=48542 Value=2048 Uptime=1140794ms RxTime=8272ms[0m
+[0;32mI (9001) SYS_HEAP: [8283 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (9017) SYS_STACK: [8299 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (9024) SYS_STACK: [8305 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (9030) SYS_CPU: [8312 ms] Core0=4.9% Core1=11.4% Avg=8.1%[0m
+[0;32mI (9791) TASK: [9072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (9877) TASK: [9158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (9907) TASK: [9188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (9907) MONITOR: [9189 ms] Read=10 Timeout=0 Seq=48633 Value=2048 Uptime=1141704ms RxTime=9182ms Age=7ms[0m
+[0;32mI (9909) UPLOAD: [9190 ms] Batch=91 Sent=911 Removed=911 Timeout=0 Error=0[0m
+[0;32mI (9911) CAN_RX_STAT: [9192 ms] RX=923 Invalid=0 Error=0[0m
+[0;32mI (9922) CAN_TX_STAT: [9204 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (9930) CAN_TX_STAT: [9211 ms] ConfigTxReject=0[0m
+[0;32mI (9934) CAN_RECOVERY: [9216 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (9941) CAN_BUFFER: [9223 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (9946) CAN_CTRL: [9228 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (9951) CAN_CTRL: [9232 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (9958) DATA_STAT: [9239 ms] RX=926 Valid=917 Invalid=0 Duplicate=0[0m
+[0;32mI (9964) DATA_STAT: [9245 ms] HB=9 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (9971) DATA_SEQ: [9253 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (9977) DATA_NODE: [9259 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (9985) OFFLINE: [9267 ms] Write=921 ACK=911 Count=10 Peak=14 Dropped=0 NextID=922 R=911 W=921 Check=OK[0m
+[0;32mI (9994) SYS_HEAP: [9276 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (9998) MOCK_UI: [9279 ms] Read=92 Timeout=0 Seq=48642 Value=2048 Uptime=1141794ms RxTime=9272ms[0m
+[0;32mI (10001) SYS_HEAP: [9283 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (10017) SYS_STACK: [9299 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (10024) SYS_STACK: [9306 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (10030) SYS_CPU: [9312 ms] Core0=4.9% Core1=11.4% Avg=8.1%[0m
+[0;32mI (10791) TASK: [10072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (10877) TASK: [10158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (10907) TASK: [10188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (10907) MONITOR: [10189 ms] Read=11 Timeout=0 Seq=48733 Value=2048 Uptime=1142704ms RxTime=10182ms Age=7ms[0m
+[0;32mI (10909) UPLOAD: [10190 ms] Batch=101 Sent=1011 Removed=1011 Timeout=0 Error=0[0m
+[0;32mI (10911) CAN_RX_STAT: [10192 ms] RX=1024 Invalid=0 Error=0[0m
+[0;32mI (10923) CAN_TX_STAT: [10205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (10931) CAN_TX_STAT: [10213 ms] ConfigTxReject=0[0m
+[0;32mI (10936) CAN_RECOVERY: [10217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (10943) CAN_BUFFER: [10224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (10948) CAN_CTRL: [10229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (10953) CAN_CTRL: [10234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (10960) DATA_STAT: [10241 ms] RX=1028 Valid=1018 Invalid=0 Duplicate=0[0m
+[0;32mI (10966) DATA_STAT: [10248 ms] HB=10 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (10974) DATA_SEQ: [10255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (10980) DATA_NODE: [10262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (10988) OFFLINE: [10270 ms] Write=1021 ACK=1011 Count=10 Peak=14 Dropped=0 NextID=1022 R=1011 W=1021 Check=OK[0m
+[0;32mI (10998) MOCK_UI: [10279 ms] Read=102 Timeout=0 Seq=48742 Value=2048 Uptime=1142794ms RxTime=10272ms[0m
+[0;32mI (10998) SYS_HEAP: [10280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (11014) SYS_HEAP: [10295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (11022) SYS_STACK: [10303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (11028) SYS_STACK: [10310 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (11035) SYS_CPU: [10317 ms] Core0=5.0% Core1=11.7% Avg=8.3%[0m
+[0;32mI (11791) TASK: [11072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (11877) TASK: [11158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (11907) TASK: [11188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (11907) MONITOR: [11189 ms] Read=12 Timeout=0 Seq=48833 Value=2048 Uptime=1143704ms RxTime=11182ms Age=7ms[0m
+[0;32mI (11909) UPLOAD: [11190 ms] Batch=111 Sent=1111 Removed=1111 Timeout=0 Error=0[0m
+[0;32mI (11911) CAN_RX_STAT: [11192 ms] RX=1125 Invalid=0 Error=0[0m
+[0;32mI (11923) CAN_TX_STAT: [11205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (11931) CAN_TX_STAT: [11213 ms] ConfigTxReject=0[0m
+[0;32mI (11936) CAN_RECOVERY: [11217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (11943) CAN_BUFFER: [11224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (11948) CAN_CTRL: [11229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (11953) CAN_CTRL: [11234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (11960) DATA_STAT: [11241 ms] RX=1129 Valid=1118 Invalid=0 Duplicate=0[0m
+[0;32mI (11966) DATA_STAT: [11248 ms] HB=11 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (11974) DATA_SEQ: [11255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (11980) DATA_NODE: [11262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (11988) OFFLINE: [11270 ms] Write=1121 ACK=1111 Count=10 Peak=14 Dropped=0 NextID=1122 R=1111 W=1121 Check=OK[0m
+[0;32mI (11998) MOCK_UI: [11279 ms] Read=112 Timeout=0 Seq=48842 Value=2048 Uptime=1143794ms RxTime=11272ms[0m
+[0;32mI (11998) SYS_HEAP: [11280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (12014) SYS_HEAP: [11295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (12022) SYS_STACK: [11303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (12028) SYS_STACK: [11310 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (12035) SYS_CPU: [11317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (12791) TASK: [12072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (12877) TASK: [12158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (12907) TASK: [12188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (12907) MONITOR: [12189 ms] Read=13 Timeout=0 Seq=48933 Value=2048 Uptime=1144704ms RxTime=12182ms Age=7ms[0m
+[0;32mI (12909) UPLOAD: [12190 ms] Batch=121 Sent=1211 Removed=1211 Timeout=0 Error=0[0m
+[0;32mI (12911) CAN_RX_STAT: [12192 ms] RX=1226 Invalid=0 Error=0[0m
+[0;32mI (12923) CAN_TX_STAT: [12205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (12931) CAN_TX_STAT: [12213 ms] ConfigTxReject=0[0m
+[0;32mI (12935) CAN_RECOVERY: [12217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (12943) CAN_BUFFER: [12224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (12948) CAN_CTRL: [12229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (12953) CAN_CTRL: [12234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (12960) DATA_STAT: [12241 ms] RX=1230 Valid=1218 Invalid=0 Duplicate=0[0m
+[0;32mI (12966) DATA_STAT: [12248 ms] HB=12 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (12974) DATA_SEQ: [12255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (12980) DATA_NODE: [12262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (12988) OFFLINE: [12270 ms] Write=1221 ACK=1211 Count=10 Peak=14 Dropped=0 NextID=1222 R=1211 W=1221 Check=OK[0m
+[0;32mI (12998) MOCK_UI: [12279 ms] Read=122 Timeout=0 Seq=48942 Value=2048 Uptime=1144794ms RxTime=12272ms[0m
+[0;32mI (12998) SYS_HEAP: [12280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (13014) SYS_HEAP: [12295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (13022) SYS_STACK: [12303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (13028) SYS_STACK: [12310 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (13035) SYS_CPU: [12317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (13791) TASK: [13072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (13877) TASK: [13158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (13907) TASK: [13188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (13907) MONITOR: [13189 ms] Read=14 Timeout=0 Seq=49033 Value=2048 Uptime=1145704ms RxTime=13182ms Age=7ms[0m
+[0;32mI (13909) UPLOAD: [13190 ms] Batch=131 Sent=1311 Removed=1311 Timeout=0 Error=0[0m
+[0;32mI (13911) CAN_RX_STAT: [13192 ms] RX=1327 Invalid=0 Error=0[0m
+[0;32mI (13923) CAN_TX_STAT: [13205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (13931) CAN_TX_STAT: [13213 ms] ConfigTxReject=0[0m
+[0;32mI (13936) CAN_RECOVERY: [13217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (13943) CAN_BUFFER: [13224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (13948) CAN_CTRL: [13229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (13953) CAN_CTRL: [13234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (13960) DATA_STAT: [13241 ms] RX=1331 Valid=1318 Invalid=0 Duplicate=0[0m
+[0;32mI (13966) DATA_STAT: [13248 ms] HB=13 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (13974) DATA_SEQ: [13255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (13980) DATA_NODE: [13262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (13988) OFFLINE: [13270 ms] Write=1321 ACK=1311 Count=10 Peak=14 Dropped=0 NextID=1322 R=1311 W=1321 Check=OK[0m
+[0;32mI (13998) MOCK_UI: [13279 ms] Read=132 Timeout=0 Seq=49042 Value=2048 Uptime=1145794ms RxTime=13272ms[0m
+[0;32mI (13998) SYS_HEAP: [13280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (14014) SYS_HEAP: [13295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (14022) SYS_STACK: [13303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (14028) SYS_STACK: [13310 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (14035) SYS_CPU: [13317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (14791) TASK: [14072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (14877) TASK: [14158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (14907) TASK: [14188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (14907) MONITOR: [14189 ms] Read=15 Timeout=0 Seq=49133 Value=2048 Uptime=1146704ms RxTime=14182ms Age=7ms[0m
+[0;32mI (14909) UPLOAD: [14190 ms] Batch=141 Sent=1411 Removed=1411 Timeout=0 Error=0[0m
+[0;32mI (14911) CAN_RX_STAT: [14192 ms] RX=1428 Invalid=0 Error=0[0m
+[0;32mI (14923) CAN_TX_STAT: [14205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (14931) CAN_TX_STAT: [14213 ms] ConfigTxReject=0[0m
+[0;32mI (14936) CAN_RECOVERY: [14217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (14943) CAN_BUFFER: [14224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (14948) CAN_CTRL: [14229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (14953) CAN_CTRL: [14234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (14960) DATA_STAT: [14241 ms] RX=1432 Valid=1418 Invalid=0 Duplicate=0[0m
+[0;32mI (14966) DATA_STAT: [14248 ms] HB=14 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (14974) DATA_SEQ: [14255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (14980) DATA_NODE: [14262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (14988) OFFLINE: [14270 ms] Write=1421 ACK=1411 Count=10 Peak=14 Dropped=0 NextID=1422 R=1411 W=1421 Check=OK[0m
+[0;32mI (14998) MOCK_UI: [14279 ms] Read=142 Timeout=0 Seq=49142 Value=2048 Uptime=1146794ms RxTime=14272ms[0m
+[0;32mI (14998) SYS_HEAP: [14280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (15014) SYS_HEAP: [14295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (15022) SYS_STACK: [14303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (15028) SYS_STACK: [14310 ms] MockUi=1852 MockUpload=1424 Monitor=1640 B[0m
+[0;32mI (15035) SYS_CPU: [14317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (15791) TASK: [15072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (15877) TASK: [15158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (15907) TASK: [15188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (15907) MONITOR: [15189 ms] Read=16 Timeout=0 Seq=49233 Value=2048 Uptime=1147704ms RxTime=15182ms Age=7ms[0m
+[0;32mI (15909) UPLOAD: [15190 ms] Batch=151 Sent=1511 Removed=1511 Timeout=0 Error=0[0m
+[0;32mI (15911) CAN_RX_STAT: [15192 ms] RX=1529 Invalid=0 Error=0[0m
+[0;32mI (15923) CAN_TX_STAT: [15205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (15931) CAN_TX_STAT: [15213 ms] ConfigTxReject=0[0m
+[0;32mI (15935) CAN_RECOVERY: [15217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (15943) CAN_BUFFER: [15224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (15948) CAN_CTRL: [15229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (15953) CAN_CTRL: [15234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (15960) DATA_STAT: [15241 ms] RX=1533 Valid=1518 Invalid=0 Duplicate=0[0m
+[0;32mI (15966) DATA_STAT: [15248 ms] HB=15 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (15974) DATA_SEQ: [15255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (15980) DATA_NODE: [15262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (15988) OFFLINE: [15270 ms] Write=1521 ACK=1511 Count=10 Peak=14 Dropped=0 NextID=1522 R=1511 W=1521 Check=OK[0m
+[0;32mI (15998) MOCK_UI: [15279 ms] Read=152 Timeout=0 Seq=49242 Value=2048 Uptime=1147794ms RxTime=15272ms[0m
+[0;32mI (15998) SYS_HEAP: [15280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (16014) SYS_HEAP: [15295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (16022) SYS_STACK: [15303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (16028) SYS_STACK: [15310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (16035) SYS_CPU: [15317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (16790) TASK: [16072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (16877) TASK: [16158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (16907) TASK: [16188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (16907) MONITOR: [16189 ms] Read=17 Timeout=0 Seq=49333 Value=2048 Uptime=1148704ms RxTime=16182ms Age=7ms[0m
+[0;32mI (16909) UPLOAD: [16190 ms] Batch=161 Sent=1611 Removed=1611 Timeout=0 Error=0[0m
+[0;32mI (16911) CAN_RX_STAT: [16192 ms] RX=1630 Invalid=0 Error=0[0m
+[0;32mI (16923) CAN_TX_STAT: [16205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (16931) CAN_TX_STAT: [16213 ms] ConfigTxReject=0[0m
+[0;32mI (16936) CAN_RECOVERY: [16217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (16943) CAN_BUFFER: [16224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (16948) CAN_CTRL: [16229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (16953) CAN_CTRL: [16234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (16960) DATA_STAT: [16241 ms] RX=1634 Valid=1618 Invalid=0 Duplicate=0[0m
+[0;32mI (16966) DATA_STAT: [16248 ms] HB=16 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (16974) DATA_SEQ: [16255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (16980) DATA_NODE: [16262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (16988) OFFLINE: [16270 ms] Write=1621 ACK=1611 Count=10 Peak=14 Dropped=0 NextID=1622 R=1611 W=1621 Check=OK[0m
+[0;32mI (16998) MOCK_UI: [16279 ms] Read=162 Timeout=0 Seq=49342 Value=2048 Uptime=1148794ms RxTime=16272ms[0m
+[0;32mI (16998) SYS_HEAP: [16280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (17014) SYS_HEAP: [16295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (17022) SYS_STACK: [16303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (17028) SYS_STACK: [16310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (17035) SYS_CPU: [16317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (17790) TASK: [17072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (17877) TASK: [17158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (17907) TASK: [17188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (17907) MONITOR: [17189 ms] Read=18 Timeout=0 Seq=49433 Value=2048 Uptime=1149704ms RxTime=17182ms Age=7ms[0m
+[0;32mI (17909) UPLOAD: [17190 ms] Batch=171 Sent=1711 Removed=1711 Timeout=0 Error=0[0m
+[0;32mI (17911) CAN_RX_STAT: [17192 ms] RX=1731 Invalid=0 Error=0[0m
+[0;32mI (17923) CAN_TX_STAT: [17205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (17931) CAN_TX_STAT: [17213 ms] ConfigTxReject=0[0m
+[0;32mI (17935) CAN_RECOVERY: [17217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (17943) CAN_BUFFER: [17224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (17948) CAN_CTRL: [17229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (17953) CAN_CTRL: [17234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (17960) DATA_STAT: [17241 ms] RX=1735 Valid=1718 Invalid=0 Duplicate=0[0m
+[0;32mI (17966) DATA_STAT: [17248 ms] HB=17 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (17974) DATA_SEQ: [17255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (17980) DATA_NODE: [17262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (17988) OFFLINE: [17270 ms] Write=1721 ACK=1711 Count=10 Peak=14 Dropped=0 NextID=1722 R=1711 W=1721 Check=OK[0m
+[0;32mI (17998) MOCK_UI: [17279 ms] Read=172 Timeout=0 Seq=49442 Value=2048 Uptime=1149794ms RxTime=17272ms[0m
+[0;32mI (17998) SYS_HEAP: [17280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (18014) SYS_HEAP: [17295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (18022) SYS_STACK: [17303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (18028) SYS_STACK: [17310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (18035) SYS_CPU: [17317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (18790) TASK: [18072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (18877) TASK: [18158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (18907) TASK: [18188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (18907) MONITOR: [18189 ms] Read=19 Timeout=0 Seq=49533 Value=2048 Uptime=1150704ms RxTime=18182ms Age=7ms[0m
+[0;32mI (18909) UPLOAD: [18190 ms] Batch=181 Sent=1811 Removed=1811 Timeout=0 Error=0[0m
+[0;32mI (18911) CAN_RX_STAT: [18192 ms] RX=1832 Invalid=0 Error=0[0m
+[0;32mI (18923) CAN_TX_STAT: [18205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (18931) CAN_TX_STAT: [18213 ms] ConfigTxReject=0[0m
+[0;32mI (18936) CAN_RECOVERY: [18217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (18943) CAN_BUFFER: [18224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (18948) CAN_CTRL: [18229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (18953) CAN_CTRL: [18234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (18960) DATA_STAT: [18241 ms] RX=1836 Valid=1818 Invalid=0 Duplicate=0[0m
+[0;32mI (18966) DATA_STAT: [18248 ms] HB=18 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (18974) DATA_SEQ: [18255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (18980) DATA_NODE: [18262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (18988) OFFLINE: [18270 ms] Write=1821 ACK=1811 Count=10 Peak=14 Dropped=0 NextID=1822 R=1811 W=1821 Check=OK[0m
+[0;32mI (18998) MOCK_UI: [18279 ms] Read=182 Timeout=0 Seq=49542 Value=2048 Uptime=1150794ms RxTime=18272ms[0m
+[0;32mI (18998) SYS_HEAP: [18280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (19014) SYS_HEAP: [18295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (19022) SYS_STACK: [18303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (19028) SYS_STACK: [18310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (19035) SYS_CPU: [18317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (19790) TASK: [19072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (19877) TASK: [19158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (19907) TASK: [19188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (19907) MONITOR: [19189 ms] Read=20 Timeout=0 Seq=49633 Value=2048 Uptime=1151704ms RxTime=19182ms Age=7ms[0m
+[0;32mI (19909) UPLOAD: [19190 ms] Batch=191 Sent=1911 Removed=1911 Timeout=0 Error=0[0m
+[0;32mI (19911) CAN_RX_STAT: [19192 ms] RX=1933 Invalid=0 Error=0[0m
+[0;32mI (19923) CAN_TX_STAT: [19205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (19931) CAN_TX_STAT: [19213 ms] ConfigTxReject=0[0m
+[0;32mI (19936) CAN_RECOVERY: [19217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (19943) CAN_BUFFER: [19224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (19948) CAN_CTRL: [19229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (19953) CAN_CTRL: [19234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (19960) DATA_STAT: [19241 ms] RX=1937 Valid=1918 Invalid=0 Duplicate=0[0m
+[0;32mI (19966) DATA_STAT: [19248 ms] HB=19 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (19974) DATA_SEQ: [19255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (19980) DATA_NODE: [19262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (19988) OFFLINE: [19270 ms] Write=1921 ACK=1911 Count=10 Peak=14 Dropped=0 NextID=1922 R=1911 W=1921 Check=OK[0m
+[0;32mI (19998) MOCK_UI: [19279 ms] Read=192 Timeout=0 Seq=49642 Value=2048 Uptime=1151794ms RxTime=19272ms[0m
+[0;32mI (19998) SYS_HEAP: [19280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (20014) SYS_HEAP: [19295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (20022) SYS_STACK: [19303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (20028) SYS_STACK: [19310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (20035) SYS_CPU: [19317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (20790) TASK: [20072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (20877) TASK: [20158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (20907) TASK: [20188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (20907) MONITOR: [20189 ms] Read=21 Timeout=0 Seq=49733 Value=2048 Uptime=1152704ms RxTime=20182ms Age=7ms[0m
+[0;32mI (20909) UPLOAD: [20190 ms] Batch=201 Sent=2011 Removed=2011 Timeout=0 Error=0[0m
+[0;32mI (20911) CAN_RX_STAT: [20192 ms] RX=2034 Invalid=0 Error=0[0m
+[0;32mI (20923) CAN_TX_STAT: [20205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (20931) CAN_TX_STAT: [20213 ms] ConfigTxReject=0[0m
+[0;32mI (20936) CAN_RECOVERY: [20217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (20943) CAN_BUFFER: [20224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (20948) CAN_CTRL: [20229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (20953) CAN_CTRL: [20234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (20960) DATA_STAT: [20241 ms] RX=2038 Valid=2018 Invalid=0 Duplicate=0[0m
+[0;32mI (20966) DATA_STAT: [20248 ms] HB=20 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (20974) DATA_SEQ: [20255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (20980) DATA_NODE: [20262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (20988) OFFLINE: [20270 ms] Write=2021 ACK=2011 Count=10 Peak=14 Dropped=0 NextID=2022 R=2011 W=2021 Check=OK[0m
+[0;32mI (20998) MOCK_UI: [20279 ms] Read=202 Timeout=0 Seq=49742 Value=2048 Uptime=1152794ms RxTime=20272ms[0m
+[0;32mI (20998) SYS_HEAP: [20280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (21014) SYS_HEAP: [20295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (21022) SYS_STACK: [20303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (21028) SYS_STACK: [20310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (21035) SYS_CPU: [20317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (21790) TASK: [21072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (21877) TASK: [21158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (21907) TASK: [21188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (21907) MONITOR: [21189 ms] Read=22 Timeout=0 Seq=49833 Value=2048 Uptime=1153704ms RxTime=21182ms Age=7ms[0m
+[0;32mI (21909) UPLOAD: [21190 ms] Batch=211 Sent=2111 Removed=2111 Timeout=0 Error=0[0m
+[0;32mI (21911) CAN_RX_STAT: [21192 ms] RX=2135 Invalid=0 Error=0[0m
+[0;32mI (21923) CAN_TX_STAT: [21205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (21931) CAN_TX_STAT: [21213 ms] ConfigTxReject=0[0m
+[0;32mI (21935) CAN_RECOVERY: [21217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (21943) CAN_BUFFER: [21224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (21948) CAN_CTRL: [21229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (21953) CAN_CTRL: [21234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (21960) DATA_STAT: [21241 ms] RX=2139 Valid=2118 Invalid=0 Duplicate=0[0m
+[0;32mI (21966) DATA_STAT: [21248 ms] HB=21 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (21974) DATA_SEQ: [21255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (21980) DATA_NODE: [21262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (21988) OFFLINE: [21270 ms] Write=2121 ACK=2111 Count=10 Peak=14 Dropped=0 NextID=2122 R=2111 W=2121 Check=OK[0m
+[0;32mI (21998) MOCK_UI: [21279 ms] Read=212 Timeout=0 Seq=49842 Value=2048 Uptime=1153794ms RxTime=21272ms[0m
+[0;32mI (21998) SYS_HEAP: [21280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (22014) SYS_HEAP: [21295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (22022) SYS_STACK: [21303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (22028) SYS_STACK: [21310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (22035) SYS_CPU: [21317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (22790) TASK: [22072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (22877) TASK: [22158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (22907) TASK: [22188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (22907) MONITOR: [22189 ms] Read=23 Timeout=0 Seq=49933 Value=2048 Uptime=1154704ms RxTime=22182ms Age=7ms[0m
+[0;32mI (22909) UPLOAD: [22190 ms] Batch=221 Sent=2211 Removed=2211 Timeout=0 Error=0[0m
+[0;32mI (22911) CAN_RX_STAT: [22192 ms] RX=2236 Invalid=0 Error=0[0m
+[0;32mI (22923) CAN_TX_STAT: [22205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (22931) CAN_TX_STAT: [22213 ms] ConfigTxReject=0[0m
+[0;32mI (22936) CAN_RECOVERY: [22217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (22943) CAN_BUFFER: [22224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (22948) CAN_CTRL: [22229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (22953) CAN_CTRL: [22234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (22960) DATA_STAT: [22241 ms] RX=2240 Valid=2218 Invalid=0 Duplicate=0[0m
+[0;32mI (22966) DATA_STAT: [22248 ms] HB=22 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (22974) DATA_SEQ: [22255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (22980) DATA_NODE: [22262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (22988) OFFLINE: [22270 ms] Write=2221 ACK=2211 Count=10 Peak=14 Dropped=0 NextID=2222 R=2211 W=2221 Check=OK[0m
+[0;32mI (22998) MOCK_UI: [22279 ms] Read=222 Timeout=0 Seq=49942 Value=2048 Uptime=1154794ms RxTime=22272ms[0m
+[0;32mI (22998) SYS_HEAP: [22280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (23014) SYS_HEAP: [22295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (23022) SYS_STACK: [22303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (23028) SYS_STACK: [22310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (23035) SYS_CPU: [22317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (23790) TASK: [23072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (23877) TASK: [23158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (23907) TASK: [23188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (23907) MONITOR: [23189 ms] Read=24 Timeout=0 Seq=50033 Value=2048 Uptime=1155704ms RxTime=23182ms Age=7ms[0m
+[0;32mI (23909) UPLOAD: [23190 ms] Batch=231 Sent=2311 Removed=2311 Timeout=0 Error=0[0m
+[0;32mI (23911) CAN_RX_STAT: [23192 ms] RX=2337 Invalid=0 Error=0[0m
+[0;32mI (23923) CAN_TX_STAT: [23205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (23931) CAN_TX_STAT: [23213 ms] ConfigTxReject=0[0m
+[0;32mI (23935) CAN_RECOVERY: [23217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (23943) CAN_BUFFER: [23224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (23948) CAN_CTRL: [23229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (23953) CAN_CTRL: [23234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (23960) DATA_STAT: [23241 ms] RX=2341 Valid=2318 Invalid=0 Duplicate=0[0m
+[0;32mI (23966) DATA_STAT: [23248 ms] HB=23 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (23974) DATA_SEQ: [23255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (23980) DATA_NODE: [23262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (23988) OFFLINE: [23270 ms] Write=2321 ACK=2311 Count=10 Peak=14 Dropped=0 NextID=2322 R=2311 W=2321 Check=OK[0m
+[0;32mI (23998) MOCK_UI: [23279 ms] Read=232 Timeout=0 Seq=50042 Value=2048 Uptime=1155794ms RxTime=23272ms[0m
+[0;32mI (23998) SYS_HEAP: [23280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (24014) SYS_HEAP: [23295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (24022) SYS_STACK: [23303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (24028) SYS_STACK: [23310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (24035) SYS_CPU: [23317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (24790) TASK: [24072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (24877) TASK: [24158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (24907) TASK: [24188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (24907) MONITOR: [24189 ms] Read=25 Timeout=0 Seq=50133 Value=2048 Uptime=1156704ms RxTime=24182ms Age=7ms[0m
+[0;32mI (24909) UPLOAD: [24190 ms] Batch=241 Sent=2411 Removed=2411 Timeout=0 Error=0[0m
+[0;32mI (24911) CAN_RX_STAT: [24192 ms] RX=2438 Invalid=0 Error=0[0m
+[0;32mI (24923) CAN_TX_STAT: [24205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (24931) CAN_TX_STAT: [24213 ms] ConfigTxReject=0[0m
+[0;32mI (24936) CAN_RECOVERY: [24217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (24943) CAN_BUFFER: [24224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (24948) CAN_CTRL: [24229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (24953) CAN_CTRL: [24234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (24960) DATA_STAT: [24241 ms] RX=2442 Valid=2418 Invalid=0 Duplicate=0[0m
+[0;32mI (24966) DATA_STAT: [24248 ms] HB=24 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (24974) DATA_SEQ: [24255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (24980) DATA_NODE: [24262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (24988) OFFLINE: [24270 ms] Write=2421 ACK=2411 Count=10 Peak=14 Dropped=0 NextID=2422 R=2411 W=2421 Check=OK[0m
+[0;32mI (24998) MOCK_UI: [24279 ms] Read=242 Timeout=0 Seq=50142 Value=2048 Uptime=1156794ms RxTime=24272ms[0m
+[0;32mI (24998) SYS_HEAP: [24280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (25014) SYS_HEAP: [24295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (25022) SYS_STACK: [24303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (25028) SYS_STACK: [24310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (25035) SYS_CPU: [24317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (25790) TASK: [25072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (25877) TASK: [25158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (25907) TASK: [25188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (25907) MONITOR: [25189 ms] Read=26 Timeout=0 Seq=50233 Value=2048 Uptime=1157704ms RxTime=25182ms Age=7ms[0m
+[0;32mI (25909) UPLOAD: [25190 ms] Batch=251 Sent=2511 Removed=2511 Timeout=0 Error=0[0m
+[0;32mI (25911) CAN_RX_STAT: [25192 ms] RX=2539 Invalid=0 Error=0[0m
+[0;32mI (25923) CAN_TX_STAT: [25205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (25931) CAN_TX_STAT: [25213 ms] ConfigTxReject=0[0m
+[0;32mI (25935) CAN_RECOVERY: [25217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (25943) CAN_BUFFER: [25224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (25948) CAN_CTRL: [25229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (25953) CAN_CTRL: [25234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (25960) DATA_STAT: [25241 ms] RX=2543 Valid=2518 Invalid=0 Duplicate=0[0m
+[0;32mI (25966) DATA_STAT: [25248 ms] HB=25 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (25974) DATA_SEQ: [25255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (25980) DATA_NODE: [25262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (25988) OFFLINE: [25270 ms] Write=2521 ACK=2511 Count=10 Peak=14 Dropped=0 NextID=2522 R=2511 W=2521 Check=OK[0m
+[0;32mI (25998) MOCK_UI: [25279 ms] Read=252 Timeout=0 Seq=50242 Value=2048 Uptime=1157794ms RxTime=25272ms[0m
+[0;32mI (25998) SYS_HEAP: [25280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (26014) SYS_HEAP: [25295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (26022) SYS_STACK: [25303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (26028) SYS_STACK: [25310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (26035) SYS_CPU: [25317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (26790) TASK: [26072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (26877) TASK: [26158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (26907) TASK: [26188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (26907) MONITOR: [26189 ms] Read=27 Timeout=0 Seq=50333 Value=2048 Uptime=1158704ms RxTime=26182ms Age=7ms[0m
+[0;32mI (26909) UPLOAD: [26190 ms] Batch=261 Sent=2611 Removed=2611 Timeout=0 Error=0[0m
+[0;32mI (26911) CAN_RX_STAT: [26192 ms] RX=2640 Invalid=0 Error=0[0m
+[0;32mI (26923) CAN_TX_STAT: [26205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (26931) CAN_TX_STAT: [26213 ms] ConfigTxReject=0[0m
+[0;32mI (26936) CAN_RECOVERY: [26217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (26943) CAN_BUFFER: [26224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (26948) CAN_CTRL: [26229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (26953) CAN_CTRL: [26234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (26960) DATA_STAT: [26241 ms] RX=2644 Valid=2618 Invalid=0 Duplicate=0[0m
+[0;32mI (26966) DATA_STAT: [26248 ms] HB=26 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (26974) DATA_SEQ: [26255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (26980) DATA_NODE: [26262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (26988) OFFLINE: [26270 ms] Write=2621 ACK=2611 Count=10 Peak=14 Dropped=0 NextID=2622 R=2611 W=2621 Check=OK[0m
+[0;32mI (26998) MOCK_UI: [26279 ms] Read=262 Timeout=0 Seq=50342 Value=2048 Uptime=1158794ms RxTime=26272ms[0m
+[0;32mI (26998) SYS_HEAP: [26280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (27014) SYS_HEAP: [26295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (27022) SYS_STACK: [26303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (27028) SYS_STACK: [26310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (27035) SYS_CPU: [26317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (27790) TASK: [27072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (27877) TASK: [27158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (27907) TASK: [27188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (27907) MONITOR: [27189 ms] Read=28 Timeout=0 Seq=50433 Value=2048 Uptime=1159704ms RxTime=27182ms Age=7ms[0m
+[0;32mI (27909) UPLOAD: [27190 ms] Batch=271 Sent=2711 Removed=2711 Timeout=0 Error=0[0m
+[0;32mI (27911) CAN_RX_STAT: [27192 ms] RX=2741 Invalid=0 Error=0[0m
+[0;32mI (27923) CAN_TX_STAT: [27205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (27931) CAN_TX_STAT: [27213 ms] ConfigTxReject=0[0m
+[0;32mI (27935) CAN_RECOVERY: [27217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (27943) CAN_BUFFER: [27224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (27948) CAN_CTRL: [27229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (27953) CAN_CTRL: [27234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (27960) DATA_STAT: [27241 ms] RX=2745 Valid=2718 Invalid=0 Duplicate=0[0m
+[0;32mI (27966) DATA_STAT: [27248 ms] HB=27 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (27974) DATA_SEQ: [27255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (27980) DATA_NODE: [27262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (27988) OFFLINE: [27270 ms] Write=2721 ACK=2711 Count=10 Peak=14 Dropped=0 NextID=2722 R=2711 W=2721 Check=OK[0m
+[0;32mI (27998) MOCK_UI: [27279 ms] Read=272 Timeout=0 Seq=50442 Value=2048 Uptime=1159794ms RxTime=27272ms[0m
+[0;32mI (27998) SYS_HEAP: [27280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (28014) SYS_HEAP: [27295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (28022) SYS_STACK: [27303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (28028) SYS_STACK: [27310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (28035) SYS_CPU: [27317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (28790) TASK: [28072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (28877) TASK: [28158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (28907) TASK: [28188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (28907) MONITOR: [28189 ms] Read=29 Timeout=0 Seq=50533 Value=2048 Uptime=1160704ms RxTime=28182ms Age=7ms[0m
+[0;32mI (28909) UPLOAD: [28190 ms] Batch=281 Sent=2811 Removed=2811 Timeout=0 Error=0[0m
+[0;32mI (28911) CAN_RX_STAT: [28192 ms] RX=2842 Invalid=0 Error=0[0m
+[0;32mI (28923) CAN_TX_STAT: [28205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (28931) CAN_TX_STAT: [28213 ms] ConfigTxReject=0[0m
+[0;32mI (28936) CAN_RECOVERY: [28217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (28943) CAN_BUFFER: [28224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (28948) CAN_CTRL: [28229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (28953) CAN_CTRL: [28234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (28960) DATA_STAT: [28241 ms] RX=2846 Valid=2818 Invalid=0 Duplicate=0[0m
+[0;32mI (28966) DATA_STAT: [28248 ms] HB=28 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (28974) DATA_SEQ: [28255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (28980) DATA_NODE: [28262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (28988) OFFLINE: [28270 ms] Write=2821 ACK=2811 Count=10 Peak=14 Dropped=0 NextID=2822 R=2811 W=2821 Check=OK[0m
+[0;32mI (28998) MOCK_UI: [28279 ms] Read=282 Timeout=0 Seq=50542 Value=2048 Uptime=1160794ms RxTime=28272ms[0m
+[0;32mI (28998) SYS_HEAP: [28280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (29014) SYS_HEAP: [28295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (29022) SYS_STACK: [28303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (29028) SYS_STACK: [28310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (29035) SYS_CPU: [28317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (29790) TASK: [29072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (29877) TASK: [29158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (29907) TASK: [29188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (29907) MONITOR: [29189 ms] Read=30 Timeout=0 Seq=50633 Value=2048 Uptime=1161704ms RxTime=29182ms Age=7ms[0m
+[0;32mI (29909) UPLOAD: [29190 ms] Batch=291 Sent=2911 Removed=2911 Timeout=0 Error=0[0m
+[0;32mI (29911) CAN_RX_STAT: [29192 ms] RX=2943 Invalid=0 Error=0[0m
+[0;32mI (29923) CAN_TX_STAT: [29205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (29931) CAN_TX_STAT: [29213 ms] ConfigTxReject=0[0m
+[0;32mI (29935) CAN_RECOVERY: [29217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (29943) CAN_BUFFER: [29224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (29948) CAN_CTRL: [29229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (29953) CAN_CTRL: [29234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (29960) DATA_STAT: [29241 ms] RX=2947 Valid=2918 Invalid=0 Duplicate=0[0m
+[0;32mI (29966) DATA_STAT: [29248 ms] HB=29 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (29974) DATA_SEQ: [29255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (29980) DATA_NODE: [29262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (29988) OFFLINE: [29270 ms] Write=2921 ACK=2911 Count=10 Peak=14 Dropped=0 NextID=2922 R=2911 W=2921 Check=OK[0m
+[0;32mI (29998) MOCK_UI: [29279 ms] Read=292 Timeout=0 Seq=50642 Value=2048 Uptime=1161794ms RxTime=29272ms[0m
+[0;32mI (29998) SYS_HEAP: [29280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (30014) SYS_HEAP: [29295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (30022) SYS_STACK: [29303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (30028) SYS_STACK: [29310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (30035) SYS_CPU: [29317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (30790) TASK: [30072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (30877) TASK: [30158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (30907) TASK: [30188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (30907) MONITOR: [30189 ms] Read=31 Timeout=0 Seq=50733 Value=2048 Uptime=1162704ms RxTime=30182ms Age=7ms[0m
+[0;32mI (30909) UPLOAD: [30190 ms] Batch=301 Sent=3011 Removed=3011 Timeout=0 Error=0[0m
+[0;32mI (30911) CAN_RX_STAT: [30192 ms] RX=3044 Invalid=0 Error=0[0m
+[0;32mI (30923) CAN_TX_STAT: [30205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (30931) CAN_TX_STAT: [30213 ms] ConfigTxReject=0[0m
+[0;32mI (30936) CAN_RECOVERY: [30217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (30943) CAN_BUFFER: [30224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (30948) CAN_CTRL: [30229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (30953) CAN_CTRL: [30234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (30960) DATA_STAT: [30241 ms] RX=3048 Valid=3018 Invalid=0 Duplicate=0[0m
+[0;32mI (30966) DATA_STAT: [30248 ms] HB=30 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (30974) DATA_SEQ: [30255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (30980) DATA_NODE: [30262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (30988) OFFLINE: [30270 ms] Write=3021 ACK=3011 Count=10 Peak=14 Dropped=0 NextID=3022 R=3011 W=3021 Check=OK[0m
+[0;32mI (30998) MOCK_UI: [30279 ms] Read=302 Timeout=0 Seq=50742 Value=2048 Uptime=1162794ms RxTime=30272ms[0m
+[0;32mI (30998) SYS_HEAP: [30280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (31014) SYS_HEAP: [30295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (31022) SYS_STACK: [30303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (31028) SYS_STACK: [30310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (31035) SYS_CPU: [30317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (31790) TASK: [31072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (31877) TASK: [31158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (31907) TASK: [31188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (31907) MONITOR: [31189 ms] Read=32 Timeout=0 Seq=50833 Value=2048 Uptime=1163704ms RxTime=31182ms Age=7ms[0m
+[0;32mI (31909) UPLOAD: [31190 ms] Batch=311 Sent=3111 Removed=3111 Timeout=0 Error=0[0m
+[0;32mI (31911) CAN_RX_STAT: [31192 ms] RX=3145 Invalid=0 Error=0[0m
+[0;32mI (31923) CAN_TX_STAT: [31205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (31931) CAN_TX_STAT: [31213 ms] ConfigTxReject=0[0m
+[0;32mI (31935) CAN_RECOVERY: [31217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (31943) CAN_BUFFER: [31224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (31948) CAN_CTRL: [31229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (31953) CAN_CTRL: [31234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (31960) DATA_STAT: [31241 ms] RX=3149 Valid=3118 Invalid=0 Duplicate=0[0m
+[0;32mI (31966) DATA_STAT: [31248 ms] HB=31 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (31974) DATA_SEQ: [31255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (31980) DATA_NODE: [31262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (31988) OFFLINE: [31270 ms] Write=3121 ACK=3111 Count=10 Peak=14 Dropped=0 NextID=3122 R=3111 W=3121 Check=OK[0m
+[0;32mI (31998) MOCK_UI: [31279 ms] Read=312 Timeout=0 Seq=50842 Value=2048 Uptime=1163794ms RxTime=31272ms[0m
+[0;32mI (31998) SYS_HEAP: [31280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (32014) SYS_HEAP: [31295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (32022) SYS_STACK: [31303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (32028) SYS_STACK: [31310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (32035) SYS_CPU: [31317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (32790) TASK: [32072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (32877) TASK: [32158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (32907) TASK: [32188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (32907) MONITOR: [32189 ms] Read=33 Timeout=0 Seq=50933 Value=2048 Uptime=1164704ms RxTime=32182ms Age=7ms[0m
+[0;32mI (32909) UPLOAD: [32190 ms] Batch=321 Sent=3211 Removed=3211 Timeout=0 Error=0[0m
+[0;32mI (32911) CAN_RX_STAT: [32192 ms] RX=3246 Invalid=0 Error=0[0m
+[0;32mI (32923) CAN_TX_STAT: [32205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (32931) CAN_TX_STAT: [32213 ms] ConfigTxReject=0[0m
+[0;32mI (32936) CAN_RECOVERY: [32217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (32943) CAN_BUFFER: [32224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (32948) CAN_CTRL: [32229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (32953) CAN_CTRL: [32234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (32960) DATA_STAT: [32241 ms] RX=3250 Valid=3218 Invalid=0 Duplicate=0[0m
+[0;32mI (32966) DATA_STAT: [32248 ms] HB=32 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (32974) DATA_SEQ: [32255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (32980) DATA_NODE: [32262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (32988) OFFLINE: [32270 ms] Write=3221 ACK=3211 Count=10 Peak=14 Dropped=0 NextID=3222 R=3211 W=3221 Check=OK[0m
+[0;32mI (32998) MOCK_UI: [32279 ms] Read=322 Timeout=0 Seq=50942 Value=2048 Uptime=1164794ms RxTime=32272ms[0m
+[0;32mI (32998) SYS_HEAP: [32280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (33014) SYS_HEAP: [32295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (33022) SYS_STACK: [32303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (33028) SYS_STACK: [32310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (33035) SYS_CPU: [32317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (33790) TASK: [33072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (33877) TASK: [33158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (33907) TASK: [33188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (33907) MONITOR: [33189 ms] Read=34 Timeout=0 Seq=51033 Value=2048 Uptime=1165704ms RxTime=33182ms Age=7ms[0m
+[0;32mI (33909) UPLOAD: [33190 ms] Batch=331 Sent=3311 Removed=3311 Timeout=0 Error=0[0m
+[0;32mI (33911) CAN_RX_STAT: [33192 ms] RX=3347 Invalid=0 Error=0[0m
+[0;32mI (33923) CAN_TX_STAT: [33205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (33931) CAN_TX_STAT: [33213 ms] ConfigTxReject=0[0m
+[0;32mI (33935) CAN_RECOVERY: [33217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (33943) CAN_BUFFER: [33224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (33948) CAN_CTRL: [33229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (33953) CAN_CTRL: [33234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (33960) DATA_STAT: [33241 ms] RX=3351 Valid=3318 Invalid=0 Duplicate=0[0m
+[0;32mI (33966) DATA_STAT: [33248 ms] HB=33 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (33974) DATA_SEQ: [33255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (33980) DATA_NODE: [33262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (33988) OFFLINE: [33270 ms] Write=3321 ACK=3311 Count=10 Peak=14 Dropped=0 NextID=3322 R=3311 W=3321 Check=OK[0m
+[0;32mI (33998) MOCK_UI: [33279 ms] Read=332 Timeout=0 Seq=51042 Value=2048 Uptime=1165794ms RxTime=33272ms[0m
+[0;32mI (33998) SYS_HEAP: [33280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (34014) SYS_HEAP: [33295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (34022) SYS_STACK: [33303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (34028) SYS_STACK: [33310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (34035) SYS_CPU: [33317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (34790) TASK: [34072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (34877) TASK: [34158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (34907) TASK: [34188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (34907) MONITOR: [34189 ms] Read=35 Timeout=0 Seq=51133 Value=2048 Uptime=1166704ms RxTime=34182ms Age=7ms[0m
+[0;32mI (34909) UPLOAD: [34190 ms] Batch=341 Sent=3411 Removed=3411 Timeout=0 Error=0[0m
+[0;32mI (34911) CAN_RX_STAT: [34192 ms] RX=3448 Invalid=0 Error=0[0m
+[0;32mI (34923) CAN_TX_STAT: [34205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (34931) CAN_TX_STAT: [34213 ms] ConfigTxReject=0[0m
+[0;32mI (34936) CAN_RECOVERY: [34217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (34943) CAN_BUFFER: [34224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (34948) CAN_CTRL: [34229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (34953) CAN_CTRL: [34234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (34960) DATA_STAT: [34241 ms] RX=3452 Valid=3418 Invalid=0 Duplicate=0[0m
+[0;32mI (34966) DATA_STAT: [34248 ms] HB=34 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (34974) DATA_SEQ: [34255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (34980) DATA_NODE: [34262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (34988) OFFLINE: [34270 ms] Write=3421 ACK=3411 Count=10 Peak=14 Dropped=0 NextID=3422 R=3411 W=3421 Check=OK[0m
+[0;32mI (34998) MOCK_UI: [34279 ms] Read=342 Timeout=0 Seq=51142 Value=2048 Uptime=1166794ms RxTime=34272ms[0m
+[0;32mI (34998) SYS_HEAP: [34280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (35014) SYS_HEAP: [34295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (35022) SYS_STACK: [34303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (35028) SYS_STACK: [34310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (35035) SYS_CPU: [34317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (35790) TASK: [35072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (35877) TASK: [35158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (35907) TASK: [35188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (35907) MONITOR: [35189 ms] Read=36 Timeout=0 Seq=51233 Value=2048 Uptime=1167704ms RxTime=35182ms Age=7ms[0m
+[0;32mI (35909) UPLOAD: [35190 ms] Batch=351 Sent=3511 Removed=3511 Timeout=0 Error=0[0m
+[0;32mI (35911) CAN_RX_STAT: [35192 ms] RX=3549 Invalid=0 Error=0[0m
+[0;32mI (35923) CAN_TX_STAT: [35205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (35931) CAN_TX_STAT: [35213 ms] ConfigTxReject=0[0m
+[0;32mI (35935) CAN_RECOVERY: [35217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (35943) CAN_BUFFER: [35224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (35948) CAN_CTRL: [35229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (35953) CAN_CTRL: [35234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (35960) DATA_STAT: [35241 ms] RX=3553 Valid=3518 Invalid=0 Duplicate=0[0m
+[0;32mI (35966) DATA_STAT: [35248 ms] HB=35 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (35974) DATA_SEQ: [35255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (35980) DATA_NODE: [35262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (35988) OFFLINE: [35270 ms] Write=3521 ACK=3511 Count=10 Peak=14 Dropped=0 NextID=3522 R=3511 W=3521 Check=OK[0m
+[0;32mI (35998) MOCK_UI: [35279 ms] Read=352 Timeout=0 Seq=51242 Value=2048 Uptime=1167794ms RxTime=35272ms[0m
+[0;32mI (35998) SYS_HEAP: [35280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (36014) SYS_HEAP: [35295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (36022) SYS_STACK: [35303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (36028) SYS_STACK: [35310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (36035) SYS_CPU: [35317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (36790) TASK: [36072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (36877) TASK: [36158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (36907) TASK: [36188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (36907) MONITOR: [36189 ms] Read=37 Timeout=0 Seq=51333 Value=2048 Uptime=1168704ms RxTime=36182ms Age=7ms[0m
+[0;32mI (36909) UPLOAD: [36190 ms] Batch=361 Sent=3611 Removed=3611 Timeout=0 Error=0[0m
+[0;32mI (36911) CAN_RX_STAT: [36192 ms] RX=3650 Invalid=0 Error=0[0m
+[0;32mI (36923) CAN_TX_STAT: [36205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (36931) CAN_TX_STAT: [36213 ms] ConfigTxReject=0[0m
+[0;32mI (36936) CAN_RECOVERY: [36217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (36943) CAN_BUFFER: [36224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (36948) CAN_CTRL: [36229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (36953) CAN_CTRL: [36234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (36960) DATA_STAT: [36241 ms] RX=3654 Valid=3618 Invalid=0 Duplicate=0[0m
+[0;32mI (36966) DATA_STAT: [36248 ms] HB=36 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (36974) DATA_SEQ: [36255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (36980) DATA_NODE: [36262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (36988) OFFLINE: [36270 ms] Write=3621 ACK=3611 Count=10 Peak=14 Dropped=0 NextID=3622 R=3611 W=3621 Check=OK[0m
+[0;32mI (36998) MOCK_UI: [36279 ms] Read=362 Timeout=0 Seq=51342 Value=2048 Uptime=1168794ms RxTime=36272ms[0m
+[0;32mI (36998) SYS_HEAP: [36280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (37014) SYS_HEAP: [36295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (37022) SYS_STACK: [36303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (37028) SYS_STACK: [36310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (37035) SYS_CPU: [36317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (37790) TASK: [37072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (37877) TASK: [37158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (37907) TASK: [37188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (37907) MONITOR: [37189 ms] Read=38 Timeout=0 Seq=51433 Value=2048 Uptime=1169704ms RxTime=37182ms Age=7ms[0m
+[0;32mI (37909) UPLOAD: [37190 ms] Batch=371 Sent=3711 Removed=3711 Timeout=0 Error=0[0m
+[0;32mI (37911) CAN_RX_STAT: [37192 ms] RX=3751 Invalid=0 Error=0[0m
+[0;32mI (37923) CAN_TX_STAT: [37205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (37931) CAN_TX_STAT: [37213 ms] ConfigTxReject=0[0m
+[0;32mI (37935) CAN_RECOVERY: [37217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (37943) CAN_BUFFER: [37224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (37948) CAN_CTRL: [37229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (37953) CAN_CTRL: [37234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (37960) DATA_STAT: [37241 ms] RX=3755 Valid=3718 Invalid=0 Duplicate=0[0m
+[0;32mI (37966) DATA_STAT: [37248 ms] HB=37 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (37974) DATA_SEQ: [37255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (37980) DATA_NODE: [37262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (37988) OFFLINE: [37270 ms] Write=3721 ACK=3711 Count=10 Peak=14 Dropped=0 NextID=3722 R=3711 W=3721 Check=OK[0m
+[0;32mI (37998) MOCK_UI: [37279 ms] Read=372 Timeout=0 Seq=51442 Value=2048 Uptime=1169794ms RxTime=37272ms[0m
+[0;32mI (37998) SYS_HEAP: [37280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (38014) SYS_HEAP: [37295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (38022) SYS_STACK: [37303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (38028) SYS_STACK: [37310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (38035) SYS_CPU: [37317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (38790) TASK: [38072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (38877) TASK: [38158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (38907) TASK: [38188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (38907) MONITOR: [38189 ms] Read=39 Timeout=0 Seq=51533 Value=2048 Uptime=1170704ms RxTime=38182ms Age=7ms[0m
+[0;32mI (38909) UPLOAD: [38190 ms] Batch=381 Sent=3811 Removed=3811 Timeout=0 Error=0[0m
+[0;32mI (38911) CAN_RX_STAT: [38192 ms] RX=3852 Invalid=0 Error=0[0m
+[0;32mI (38923) CAN_TX_STAT: [38205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (38931) CAN_TX_STAT: [38213 ms] ConfigTxReject=0[0m
+[0;32mI (38936) CAN_RECOVERY: [38217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (38943) CAN_BUFFER: [38224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (38948) CAN_CTRL: [38229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (38953) CAN_CTRL: [38234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (38960) DATA_STAT: [38241 ms] RX=3856 Valid=3818 Invalid=0 Duplicate=0[0m
+[0;32mI (38966) DATA_STAT: [38248 ms] HB=38 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (38974) DATA_SEQ: [38255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (38980) DATA_NODE: [38262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (38988) OFFLINE: [38270 ms] Write=3821 ACK=3811 Count=10 Peak=14 Dropped=0 NextID=3822 R=3811 W=3821 Check=OK[0m
+[0;32mI (38998) MOCK_UI: [38279 ms] Read=382 Timeout=0 Seq=51542 Value=2048 Uptime=1170794ms RxTime=38272ms[0m
+[0;32mI (38998) SYS_HEAP: [38280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (39014) SYS_HEAP: [38295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (39022) SYS_STACK: [38303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (39028) SYS_STACK: [38310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (39035) SYS_CPU: [38317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (39790) TASK: [39072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (39877) TASK: [39158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (39907) TASK: [39188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (39907) MONITOR: [39189 ms] Read=40 Timeout=0 Seq=51633 Value=2048 Uptime=1171704ms RxTime=39182ms Age=7ms[0m
+[0;32mI (39909) UPLOAD: [39190 ms] Batch=391 Sent=3911 Removed=3911 Timeout=0 Error=0[0m
+[0;32mI (39911) CAN_RX_STAT: [39192 ms] RX=3953 Invalid=0 Error=0[0m
+[0;32mI (39923) CAN_TX_STAT: [39205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (39931) CAN_TX_STAT: [39213 ms] ConfigTxReject=0[0m
+[0;32mI (39935) CAN_RECOVERY: [39217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (39943) CAN_BUFFER: [39224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (39948) CAN_CTRL: [39229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (39953) CAN_CTRL: [39234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (39960) DATA_STAT: [39241 ms] RX=3957 Valid=3918 Invalid=0 Duplicate=0[0m
+[0;32mI (39966) DATA_STAT: [39248 ms] HB=39 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (39974) DATA_SEQ: [39255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (39980) DATA_NODE: [39262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (39988) OFFLINE: [39270 ms] Write=3921 ACK=3911 Count=10 Peak=14 Dropped=0 NextID=3922 R=3911 W=3921 Check=OK[0m
+[0;32mI (39998) MOCK_UI: [39279 ms] Read=392 Timeout=0 Seq=51642 Value=2048 Uptime=1171794ms RxTime=39272ms[0m
+[0;32mI (39998) SYS_HEAP: [39280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (40014) SYS_HEAP: [39295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (40022) SYS_STACK: [39303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (40028) SYS_STACK: [39310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (40035) SYS_CPU: [39317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (40790) TASK: [40072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (40877) TASK: [40158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (40907) TASK: [40188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (40907) MONITOR: [40189 ms] Read=41 Timeout=0 Seq=51733 Value=2048 Uptime=1172704ms RxTime=40182ms Age=7ms[0m
+[0;32mI (40909) UPLOAD: [40190 ms] Batch=401 Sent=4011 Removed=4011 Timeout=0 Error=0[0m
+[0;32mI (40911) CAN_RX_STAT: [40192 ms] RX=4054 Invalid=0 Error=0[0m
+[0;32mI (40923) CAN_TX_STAT: [40205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (40931) CAN_TX_STAT: [40213 ms] ConfigTxReject=0[0m
+[0;32mI (40936) CAN_RECOVERY: [40217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (40943) CAN_BUFFER: [40224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (40948) CAN_CTRL: [40229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (40953) CAN_CTRL: [40234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (40960) DATA_STAT: [40241 ms] RX=4058 Valid=4018 Invalid=0 Duplicate=0[0m
+[0;32mI (40966) DATA_STAT: [40248 ms] HB=40 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (40974) DATA_SEQ: [40255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (40980) DATA_NODE: [40262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (40988) OFFLINE: [40270 ms] Write=4021 ACK=4011 Count=10 Peak=14 Dropped=0 NextID=4022 R=4011 W=4021 Check=OK[0m
+[0;32mI (40998) MOCK_UI: [40279 ms] Read=402 Timeout=0 Seq=51742 Value=2048 Uptime=1172794ms RxTime=40272ms[0m
+[0;32mI (40998) SYS_HEAP: [40280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (41014) SYS_HEAP: [40295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (41022) SYS_STACK: [40303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (41028) SYS_STACK: [40310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (41035) SYS_CPU: [40317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (41790) TASK: [41072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (41877) TASK: [41158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (41907) TASK: [41188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (41907) MONITOR: [41189 ms] Read=42 Timeout=0 Seq=51833 Value=2048 Uptime=1173704ms RxTime=41182ms Age=7ms[0m
+[0;32mI (41909) UPLOAD: [41190 ms] Batch=411 Sent=4111 Removed=4111 Timeout=0 Error=0[0m
+[0;32mI (41911) CAN_RX_STAT: [41192 ms] RX=4155 Invalid=0 Error=0[0m
+[0;32mI (41923) CAN_TX_STAT: [41205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (41931) CAN_TX_STAT: [41213 ms] ConfigTxReject=0[0m
+[0;32mI (41935) CAN_RECOVERY: [41217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (41943) CAN_BUFFER: [41224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (41948) CAN_CTRL: [41229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (41953) CAN_CTRL: [41234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (41960) DATA_STAT: [41241 ms] RX=4159 Valid=4118 Invalid=0 Duplicate=0[0m
+[0;32mI (41966) DATA_STAT: [41248 ms] HB=41 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (41974) DATA_SEQ: [41255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (41980) DATA_NODE: [41262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (41988) OFFLINE: [41270 ms] Write=4121 ACK=4111 Count=10 Peak=14 Dropped=0 NextID=4122 R=15 W=25 Check=OK[0m
+[0;32mI (41997) SYS_HEAP: [41279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (41998) MOCK_UI: [41279 ms] Read=412 Timeout=0 Seq=51842 Value=2048 Uptime=1173794ms RxTime=41272ms[0m
+[0;32mI (42004) SYS_HEAP: [41286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (42021) SYS_STACK: [41303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (42028) SYS_STACK: [41310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (42035) SYS_CPU: [41316 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (42790) TASK: [42072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (42877) TASK: [42158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (42907) TASK: [42188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (42907) MONITOR: [42189 ms] Read=43 Timeout=0 Seq=51933 Value=2048 Uptime=1174704ms RxTime=42182ms Age=7ms[0m
+[0;32mI (42909) UPLOAD: [42190 ms] Batch=421 Sent=4211 Removed=4211 Timeout=0 Error=0[0m
+[0;32mI (42911) CAN_RX_STAT: [42192 ms] RX=4256 Invalid=0 Error=0[0m
+[0;32mI (42923) CAN_TX_STAT: [42205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (42931) CAN_TX_STAT: [42213 ms] ConfigTxReject=0[0m
+[0;32mI (42936) CAN_RECOVERY: [42217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (42943) CAN_BUFFER: [42224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (42948) CAN_CTRL: [42229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (42953) CAN_CTRL: [42234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (42960) DATA_STAT: [42241 ms] RX=4260 Valid=4218 Invalid=0 Duplicate=0[0m
+[0;32mI (42966) DATA_STAT: [42248 ms] HB=42 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (42974) DATA_SEQ: [42255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (42980) DATA_NODE: [42262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (42988) OFFLINE: [42270 ms] Write=4221 ACK=4211 Count=10 Peak=14 Dropped=0 NextID=4222 R=115 W=125 Check=OK[0m
+[0;32mI (42998) SYS_HEAP: [42279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (42998) MOCK_UI: [42279 ms] Read=422 Timeout=0 Seq=51942 Value=2048 Uptime=1174794ms RxTime=42272ms[0m
+[0;32mI (43005) SYS_HEAP: [42286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (43021) SYS_STACK: [42303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (43028) SYS_STACK: [42310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (43035) SYS_CPU: [42317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (43790) TASK: [43072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (43877) TASK: [43158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (43907) TASK: [43188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (43907) MONITOR: [43189 ms] Read=44 Timeout=0 Seq=52033 Value=2048 Uptime=1175704ms RxTime=43182ms Age=7ms[0m
+[0;32mI (43909) UPLOAD: [43190 ms] Batch=431 Sent=4311 Removed=4311 Timeout=0 Error=0[0m
+[0;32mI (43911) CAN_RX_STAT: [43192 ms] RX=4357 Invalid=0 Error=0[0m
+[0;32mI (43923) CAN_TX_STAT: [43205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (43931) CAN_TX_STAT: [43213 ms] ConfigTxReject=0[0m
+[0;32mI (43936) CAN_RECOVERY: [43217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (43943) CAN_BUFFER: [43224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (43948) CAN_CTRL: [43229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (43953) CAN_CTRL: [43234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (43960) DATA_STAT: [43241 ms] RX=4361 Valid=4318 Invalid=0 Duplicate=0[0m
+[0;32mI (43966) DATA_STAT: [43248 ms] HB=43 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (43974) DATA_SEQ: [43255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (43980) DATA_NODE: [43262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (43988) OFFLINE: [43270 ms] Write=4321 ACK=4311 Count=10 Peak=14 Dropped=0 NextID=4322 R=215 W=225 Check=OK[0m
+[0;32mI (43998) SYS_HEAP: [43279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (43998) MOCK_UI: [43279 ms] Read=432 Timeout=0 Seq=52042 Value=2048 Uptime=1175794ms RxTime=43272ms[0m
+[0;32mI (44005) SYS_HEAP: [43286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (44021) SYS_STACK: [43303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (44028) SYS_STACK: [43310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (44035) SYS_CPU: [43317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (44790) TASK: [44072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (44877) TASK: [44158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (44907) TASK: [44188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (44907) MONITOR: [44189 ms] Read=45 Timeout=0 Seq=52133 Value=2048 Uptime=1176704ms RxTime=44182ms Age=7ms[0m
+[0;32mI (44909) UPLOAD: [44190 ms] Batch=441 Sent=4411 Removed=4411 Timeout=0 Error=0[0m
+[0;32mI (44911) CAN_RX_STAT: [44192 ms] RX=4458 Invalid=0 Error=0[0m
+[0;32mI (44923) CAN_TX_STAT: [44205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (44931) CAN_TX_STAT: [44213 ms] ConfigTxReject=0[0m
+[0;32mI (44936) CAN_RECOVERY: [44217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (44943) CAN_BUFFER: [44224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (44948) CAN_CTRL: [44229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (44953) CAN_CTRL: [44234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (44960) DATA_STAT: [44241 ms] RX=4462 Valid=4418 Invalid=0 Duplicate=0[0m
+[0;32mI (44966) DATA_STAT: [44248 ms] HB=44 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (44974) DATA_SEQ: [44255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (44980) DATA_NODE: [44262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (44988) OFFLINE: [44270 ms] Write=4421 ACK=4411 Count=10 Peak=14 Dropped=0 NextID=4422 R=315 W=325 Check=OK[0m
+[0;32mI (44998) SYS_HEAP: [44279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (44998) MOCK_UI: [44279 ms] Read=442 Timeout=0 Seq=52142 Value=2048 Uptime=1176794ms RxTime=44272ms[0m
+[0;32mI (45005) SYS_HEAP: [44286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (45021) SYS_STACK: [44303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (45028) SYS_STACK: [44310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (45035) SYS_CPU: [44317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (45790) TASK: [45072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (45877) TASK: [45158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (45907) TASK: [45188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (45907) MONITOR: [45189 ms] Read=46 Timeout=0 Seq=52233 Value=2048 Uptime=1177704ms RxTime=45182ms Age=7ms[0m
+[0;32mI (45909) UPLOAD: [45190 ms] Batch=451 Sent=4511 Removed=4511 Timeout=0 Error=0[0m
+[0;32mI (45911) CAN_RX_STAT: [45192 ms] RX=4559 Invalid=0 Error=0[0m
+[0;32mI (45923) CAN_TX_STAT: [45205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (45931) CAN_TX_STAT: [45213 ms] ConfigTxReject=0[0m
+[0;32mI (45936) CAN_RECOVERY: [45217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (45943) CAN_BUFFER: [45224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (45948) CAN_CTRL: [45229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (45953) CAN_CTRL: [45234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (45960) DATA_STAT: [45241 ms] RX=4563 Valid=4518 Invalid=0 Duplicate=0[0m
+[0;32mI (45966) DATA_STAT: [45248 ms] HB=45 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (45974) DATA_SEQ: [45255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (45980) DATA_NODE: [45262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (45988) OFFLINE: [45270 ms] Write=4521 ACK=4511 Count=10 Peak=14 Dropped=0 NextID=4522 R=415 W=425 Check=OK[0m
+[0;32mI (45998) SYS_HEAP: [45279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (45998) MOCK_UI: [45279 ms] Read=452 Timeout=0 Seq=52242 Value=2048 Uptime=1177794ms RxTime=45272ms[0m
+[0;32mI (46005) SYS_HEAP: [45286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (46021) SYS_STACK: [45303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (46028) SYS_STACK: [45310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (46035) SYS_CPU: [45317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (46790) TASK: [46072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (46877) TASK: [46158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (46907) TASK: [46188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (46907) MONITOR: [46189 ms] Read=47 Timeout=0 Seq=52333 Value=2048 Uptime=1178704ms RxTime=46182ms Age=7ms[0m
+[0;32mI (46909) UPLOAD: [46190 ms] Batch=461 Sent=4611 Removed=4611 Timeout=0 Error=0[0m
+[0;32mI (46911) CAN_RX_STAT: [46192 ms] RX=4660 Invalid=0 Error=0[0m
+[0;32mI (46923) CAN_TX_STAT: [46205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (46931) CAN_TX_STAT: [46213 ms] ConfigTxReject=0[0m
+[0;32mI (46935) CAN_RECOVERY: [46217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (46943) CAN_BUFFER: [46224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (46948) CAN_CTRL: [46229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (46953) CAN_CTRL: [46234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (46960) DATA_STAT: [46241 ms] RX=4664 Valid=4618 Invalid=0 Duplicate=0[0m
+[0;32mI (46966) DATA_STAT: [46248 ms] HB=46 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (46974) DATA_SEQ: [46255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (46980) DATA_NODE: [46262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (46988) OFFLINE: [46270 ms] Write=4621 ACK=4611 Count=10 Peak=14 Dropped=0 NextID=4622 R=515 W=525 Check=OK[0m
+[0;32mI (46998) SYS_HEAP: [46279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (46998) MOCK_UI: [46279 ms] Read=462 Timeout=0 Seq=52342 Value=2048 Uptime=1178794ms RxTime=46272ms[0m
+[0;32mI (47005) SYS_HEAP: [46286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (47021) SYS_STACK: [46303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (47028) SYS_STACK: [46310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (47035) SYS_CPU: [46317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (47790) TASK: [47072 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (47877) TASK: [47158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (47907) TASK: [47188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (47907) MONITOR: [47189 ms] Read=48 Timeout=0 Seq=52433 Value=2048 Uptime=1179704ms RxTime=47182ms Age=7ms[0m
+[0;32mI (47909) UPLOAD: [47190 ms] Batch=471 Sent=4711 Removed=4711 Timeout=0 Error=0[0m
+[0;32mI (47911) CAN_RX_STAT: [47192 ms] RX=4761 Invalid=0 Error=0[0m
+[0;32mI (47923) CAN_TX_STAT: [47205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (47931) CAN_TX_STAT: [47213 ms] ConfigTxReject=0[0m
+[0;32mI (47936) CAN_RECOVERY: [47217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (47943) CAN_BUFFER: [47224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (47948) CAN_CTRL: [47229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (47953) CAN_CTRL: [47234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (47960) DATA_STAT: [47241 ms] RX=4765 Valid=4718 Invalid=0 Duplicate=0[0m
+[0;32mI (47966) DATA_STAT: [47248 ms] HB=47 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (47974) DATA_SEQ: [47255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (47980) DATA_NODE: [47262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (47988) OFFLINE: [47270 ms] Write=4721 ACK=4711 Count=10 Peak=14 Dropped=0 NextID=4722 R=615 W=625 Check=OK[0m
+[0;32mI (47998) SYS_HEAP: [47279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (47998) MOCK_UI: [47279 ms] Read=472 Timeout=0 Seq=52442 Value=2048 Uptime=1179794ms RxTime=47272ms[0m
+[0;32mI (48005) SYS_HEAP: [47286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (48021) SYS_STACK: [47303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (48028) SYS_STACK: [47310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (48035) SYS_CPU: [47317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (48800) TASK: [48082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (48877) TASK: [48158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (48907) TASK: [48188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (48907) MONITOR: [48189 ms] Read=49 Timeout=0 Seq=52533 Value=2048 Uptime=1180704ms RxTime=48181ms Age=8ms[0m
+[0;32mI (48909) UPLOAD: [48190 ms] Batch=481 Sent=4811 Removed=4811 Timeout=0 Error=0[0m
+[0;32mI (48911) CAN_RX_STAT: [48192 ms] RX=4862 Invalid=0 Error=0[0m
+[0;32mI (48923) CAN_TX_STAT: [48205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (48931) CAN_TX_STAT: [48213 ms] ConfigTxReject=0[0m
+[0;32mI (48936) CAN_RECOVERY: [48217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (48943) CAN_BUFFER: [48224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (48948) CAN_CTRL: [48229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (48953) CAN_CTRL: [48234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (48960) DATA_STAT: [48241 ms] RX=4866 Valid=4818 Invalid=0 Duplicate=0[0m
+[0;32mI (48966) DATA_STAT: [48248 ms] HB=48 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (48974) DATA_SEQ: [48255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (48980) DATA_NODE: [48262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (48988) OFFLINE: [48270 ms] Write=4821 ACK=4811 Count=10 Peak=14 Dropped=0 NextID=4822 R=715 W=725 Check=OK[0m
+[0;32mI (48998) SYS_HEAP: [48279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (48998) MOCK_UI: [48279 ms] Read=482 Timeout=0 Seq=52542 Value=2048 Uptime=1180794ms RxTime=48272ms[0m
+[0;32mI (49005) SYS_HEAP: [48286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (49021) SYS_STACK: [48303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (49028) SYS_STACK: [48310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (49035) SYS_CPU: [48317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (49800) TASK: [49082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (49877) TASK: [49158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (49907) TASK: [49188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (49907) MONITOR: [49189 ms] Read=50 Timeout=0 Seq=52633 Value=2048 Uptime=1181704ms RxTime=49181ms Age=8ms[0m
+[0;32mI (49909) UPLOAD: [49190 ms] Batch=491 Sent=4911 Removed=4911 Timeout=0 Error=0[0m
+[0;32mI (49911) CAN_RX_STAT: [49192 ms] RX=4963 Invalid=0 Error=0[0m
+[0;32mI (49923) CAN_TX_STAT: [49205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (49931) CAN_TX_STAT: [49213 ms] ConfigTxReject=0[0m
+[0;32mI (49936) CAN_RECOVERY: [49217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (49943) CAN_BUFFER: [49224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (49948) CAN_CTRL: [49229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (49953) CAN_CTRL: [49234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (49960) DATA_STAT: [49241 ms] RX=4967 Valid=4918 Invalid=0 Duplicate=0[0m
+[0;32mI (49966) DATA_STAT: [49248 ms] HB=49 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (49974) DATA_SEQ: [49255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (49980) DATA_NODE: [49262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (49988) OFFLINE: [49270 ms] Write=4921 ACK=4911 Count=10 Peak=14 Dropped=0 NextID=4922 R=815 W=825 Check=OK[0m
+[0;32mI (49998) SYS_HEAP: [49279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (49998) MOCK_UI: [49279 ms] Read=492 Timeout=0 Seq=52642 Value=2048 Uptime=1181794ms RxTime=49271ms[0m
+[0;32mI (50005) SYS_HEAP: [49286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (50021) SYS_STACK: [49303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (50028) SYS_STACK: [49310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (50035) SYS_CPU: [49317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (50800) TASK: [50082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (50877) TASK: [50158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (50907) TASK: [50188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (50907) MONITOR: [50189 ms] Read=51 Timeout=0 Seq=52733 Value=2048 Uptime=1182704ms RxTime=50181ms Age=8ms[0m
+[0;32mI (50909) UPLOAD: [50190 ms] Batch=501 Sent=5011 Removed=5011 Timeout=0 Error=0[0m
+[0;32mI (50911) CAN_RX_STAT: [50192 ms] RX=5064 Invalid=0 Error=0[0m
+[0;32mI (50923) CAN_TX_STAT: [50205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (50931) CAN_TX_STAT: [50213 ms] ConfigTxReject=0[0m
+[0;32mI (50936) CAN_RECOVERY: [50217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (50943) CAN_BUFFER: [50224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (50948) CAN_CTRL: [50229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (50953) CAN_CTRL: [50234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (50960) DATA_STAT: [50241 ms] RX=5068 Valid=5018 Invalid=0 Duplicate=0[0m
+[0;32mI (50966) DATA_STAT: [50248 ms] HB=50 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (50974) DATA_SEQ: [50255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (50980) DATA_NODE: [50262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (50988) OFFLINE: [50270 ms] Write=5021 ACK=5011 Count=10 Peak=14 Dropped=0 NextID=5022 R=915 W=925 Check=OK[0m
+[0;32mI (50998) SYS_HEAP: [50279 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (50998) MOCK_UI: [50279 ms] Read=502 Timeout=0 Seq=52742 Value=2048 Uptime=1182794ms RxTime=50271ms[0m
+[0;32mI (51005) SYS_HEAP: [50286 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (51021) SYS_STACK: [50303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (51028) SYS_STACK: [50310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (51035) SYS_CPU: [50317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (51800) TASK: [51082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (51877) TASK: [51158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (51907) TASK: [51188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (51907) MONITOR: [51189 ms] Read=52 Timeout=0 Seq=52833 Value=2048 Uptime=1183704ms RxTime=51181ms Age=8ms[0m
+[0;32mI (51909) UPLOAD: [51190 ms] Batch=511 Sent=5111 Removed=5111 Timeout=0 Error=0[0m
+[0;32mI (51911) CAN_RX_STAT: [51192 ms] RX=5165 Invalid=0 Error=0[0m
+[0;32mI (51923) CAN_TX_STAT: [51205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (51931) CAN_TX_STAT: [51213 ms] ConfigTxReject=0[0m
+[0;32mI (51936) CAN_RECOVERY: [51217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (51943) CAN_BUFFER: [51224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (51948) CAN_CTRL: [51229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (51953) CAN_CTRL: [51234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (51960) DATA_STAT: [51241 ms] RX=5169 Valid=5118 Invalid=0 Duplicate=0[0m
+[0;32mI (51966) DATA_STAT: [51248 ms] HB=51 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (51974) DATA_SEQ: [51255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (51980) DATA_NODE: [51262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (51988) OFFLINE: [51270 ms] Write=5121 ACK=5111 Count=10 Peak=14 Dropped=0 NextID=5122 R=1015 W=1025 Check=OK[0m
+[0;32mI (51998) MOCK_UI: [51279 ms] Read=512 Timeout=0 Seq=52842 Value=2048 Uptime=1183794ms RxTime=51271ms[0m
+[0;32mI (51998) SYS_HEAP: [51280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (52014) SYS_HEAP: [51295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (52022) SYS_STACK: [51303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (52028) SYS_STACK: [51310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (52035) SYS_CPU: [51317 ms] Core0=5.0% Core1=11.8% Avg=8.4%[0m
+[0;32mI (52800) TASK: [52082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (52877) TASK: [52158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (52907) TASK: [52188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (52907) MONITOR: [52189 ms] Read=53 Timeout=0 Seq=52933 Value=2048 Uptime=1184704ms RxTime=52181ms Age=8ms[0m
+[0;32mI (52909) UPLOAD: [52190 ms] Batch=521 Sent=5211 Removed=5211 Timeout=0 Error=0[0m
+[0;32mI (52911) CAN_RX_STAT: [52192 ms] RX=5266 Invalid=0 Error=0[0m
+[0;32mI (52923) CAN_TX_STAT: [52205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (52931) CAN_TX_STAT: [52213 ms] ConfigTxReject=0[0m
+[0;32mI (52935) CAN_RECOVERY: [52217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (52943) CAN_BUFFER: [52224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (52948) CAN_CTRL: [52229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (52953) CAN_CTRL: [52234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (52960) DATA_STAT: [52241 ms] RX=5270 Valid=5218 Invalid=0 Duplicate=0[0m
+[0;32mI (52966) DATA_STAT: [52248 ms] HB=52 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (52974) DATA_SEQ: [52255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (52980) DATA_NODE: [52262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (52988) OFFLINE: [52270 ms] Write=5221 ACK=5211 Count=10 Peak=14 Dropped=0 NextID=5222 R=1115 W=1125 Check=OK[0m
+[0;32mI (52998) MOCK_UI: [52279 ms] Read=522 Timeout=0 Seq=52942 Value=2048 Uptime=1184794ms RxTime=52271ms[0m
+[0;32mI (52998) SYS_HEAP: [52280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (53014) SYS_HEAP: [52295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (53022) SYS_STACK: [52303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (53028) SYS_STACK: [52310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (53035) SYS_CPU: [52317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (53800) TASK: [53082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (53877) TASK: [53158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (53907) TASK: [53188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (53907) MONITOR: [53189 ms] Read=54 Timeout=0 Seq=53033 Value=2048 Uptime=1185704ms RxTime=53181ms Age=8ms[0m
+[0;32mI (53909) UPLOAD: [53190 ms] Batch=531 Sent=5311 Removed=5311 Timeout=0 Error=0[0m
+[0;32mI (53911) CAN_RX_STAT: [53192 ms] RX=5367 Invalid=0 Error=0[0m
+[0;32mI (53923) CAN_TX_STAT: [53205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (53931) CAN_TX_STAT: [53213 ms] ConfigTxReject=0[0m
+[0;32mI (53936) CAN_RECOVERY: [53217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (53943) CAN_BUFFER: [53224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (53948) CAN_CTRL: [53229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (53953) CAN_CTRL: [53234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (53960) DATA_STAT: [53241 ms] RX=5371 Valid=5318 Invalid=0 Duplicate=0[0m
+[0;32mI (53966) DATA_STAT: [53248 ms] HB=53 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (53974) DATA_SEQ: [53255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (53980) DATA_NODE: [53262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (53988) OFFLINE: [53270 ms] Write=5321 ACK=5311 Count=10 Peak=14 Dropped=0 NextID=5322 R=1215 W=1225 Check=OK[0m
+[0;32mI (53998) MOCK_UI: [53279 ms] Read=532 Timeout=0 Seq=53042 Value=2048 Uptime=1185794ms RxTime=53271ms[0m
+[0;32mI (53998) SYS_HEAP: [53280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (54014) SYS_HEAP: [53295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (54022) SYS_STACK: [53303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (54028) SYS_STACK: [53310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (54035) SYS_CPU: [53317 ms] Core0=5.1% Core1=11.8% Avg=8.4%[0m
+[0;32mI (54800) TASK: [54082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (54877) TASK: [54158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (54907) TASK: [54188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (54907) MONITOR: [54189 ms] Read=55 Timeout=0 Seq=53133 Value=2048 Uptime=1186704ms RxTime=54181ms Age=8ms[0m
+[0;32mI (54909) UPLOAD: [54190 ms] Batch=541 Sent=5411 Removed=5411 Timeout=0 Error=0[0m
+[0;32mI (54911) CAN_RX_STAT: [54192 ms] RX=5468 Invalid=0 Error=0[0m
+[0;32mI (54923) CAN_TX_STAT: [54205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (54931) CAN_TX_STAT: [54213 ms] ConfigTxReject=0[0m
+[0;32mI (54935) CAN_RECOVERY: [54217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (54943) CAN_BUFFER: [54224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (54948) CAN_CTRL: [54229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (54953) CAN_CTRL: [54234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (54960) DATA_STAT: [54241 ms] RX=5472 Valid=5418 Invalid=0 Duplicate=0[0m
+[0;32mI (54966) DATA_STAT: [54248 ms] HB=54 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (54974) DATA_SEQ: [54255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (54980) DATA_NODE: [54262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (54988) OFFLINE: [54270 ms] Write=5421 ACK=5411 Count=10 Peak=14 Dropped=0 NextID=5422 R=1315 W=1325 Check=OK[0m
+[0;32mI (54998) MOCK_UI: [54279 ms] Read=542 Timeout=0 Seq=53142 Value=2048 Uptime=1186794ms RxTime=54271ms[0m
+[0;32mI (54998) SYS_HEAP: [54280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (55014) SYS_HEAP: [54295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (55022) SYS_STACK: [54303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (55028) SYS_STACK: [54310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (55035) SYS_CPU: [54317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (55800) TASK: [55082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (55877) TASK: [55158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (55907) TASK: [55188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (55907) MONITOR: [55189 ms] Read=56 Timeout=0 Seq=53233 Value=2048 Uptime=1187704ms RxTime=55181ms Age=8ms[0m
+[0;32mI (55909) UPLOAD: [55190 ms] Batch=551 Sent=5511 Removed=5511 Timeout=0 Error=0[0m
+[0;32mI (55911) CAN_RX_STAT: [55192 ms] RX=5569 Invalid=0 Error=0[0m
+[0;32mI (55923) CAN_TX_STAT: [55205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (55931) CAN_TX_STAT: [55213 ms] ConfigTxReject=0[0m
+[0;32mI (55936) CAN_RECOVERY: [55217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (55943) CAN_BUFFER: [55224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (55948) CAN_CTRL: [55229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (55953) CAN_CTRL: [55234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (55960) DATA_STAT: [55242 ms] RX=5573 Valid=5518 Invalid=0 Duplicate=0[0m
+[0;32mI (55966) DATA_STAT: [55248 ms] HB=55 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (55974) DATA_SEQ: [55255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (55980) DATA_NODE: [55262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (55988) OFFLINE: [55270 ms] Write=5521 ACK=5511 Count=10 Peak=14 Dropped=0 NextID=5522 R=1415 W=1425 Check=OK[0m
+[0;32mI (55998) MOCK_UI: [55279 ms] Read=552 Timeout=0 Seq=53242 Value=2048 Uptime=1187794ms RxTime=55271ms[0m
+[0;32mI (55998) SYS_HEAP: [55280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (56014) SYS_HEAP: [55295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (56022) SYS_STACK: [55303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (56028) SYS_STACK: [55310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (56035) SYS_CPU: [55317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (56800) TASK: [56082 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (56877) TASK: [56158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (56907) TASK: [56188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (56907) MONITOR: [56189 ms] Read=57 Timeout=0 Seq=53333 Value=2048 Uptime=1188704ms RxTime=56181ms Age=8ms[0m
+[0;32mI (56909) UPLOAD: [56190 ms] Batch=561 Sent=5611 Removed=5611 Timeout=0 Error=0[0m
+[0;32mI (56911) CAN_RX_STAT: [56192 ms] RX=5670 Invalid=0 Error=0[0m
+[0;32mI (56923) CAN_TX_STAT: [56205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (56931) CAN_TX_STAT: [56213 ms] ConfigTxReject=0[0m
+[0;32mI (56936) CAN_RECOVERY: [56217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (56943) CAN_BUFFER: [56224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (56948) CAN_CTRL: [56229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (56953) CAN_CTRL: [56234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (56960) DATA_STAT: [56241 ms] RX=5674 Valid=5618 Invalid=0 Duplicate=0[0m
+[0;32mI (56966) DATA_STAT: [56248 ms] HB=56 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (56974) DATA_SEQ: [56255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (56980) DATA_NODE: [56262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (56988) OFFLINE: [56270 ms] Write=5621 ACK=5611 Count=10 Peak=14 Dropped=0 NextID=5622 R=1515 W=1525 Check=OK[0m
+[0;32mI (56998) MOCK_UI: [56279 ms] Read=562 Timeout=0 Seq=53342 Value=2048 Uptime=1188794ms RxTime=56271ms[0m
+[0;32mI (56998) SYS_HEAP: [56280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (57014) SYS_HEAP: [56295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (57022) SYS_STACK: [56303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (57028) SYS_STACK: [56310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (57035) SYS_CPU: [56317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (57800) TASK: [57081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (57877) TASK: [57158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (57907) TASK: [57188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (57907) MONITOR: [57189 ms] Read=58 Timeout=0 Seq=53433 Value=2048 Uptime=1189704ms RxTime=57181ms Age=8ms[0m
+[0;32mI (57909) UPLOAD: [57190 ms] Batch=571 Sent=5711 Removed=5711 Timeout=0 Error=0[0m
+[0;32mI (57911) CAN_RX_STAT: [57192 ms] RX=5771 Invalid=0 Error=0[0m
+[0;32mI (57923) CAN_TX_STAT: [57205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (57931) CAN_TX_STAT: [57213 ms] ConfigTxReject=0[0m
+[0;32mI (57935) CAN_RECOVERY: [57217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (57943) CAN_BUFFER: [57224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (57948) CAN_CTRL: [57229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (57953) CAN_CTRL: [57234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (57960) DATA_STAT: [57241 ms] RX=5775 Valid=5718 Invalid=0 Duplicate=0[0m
+[0;32mI (57966) DATA_STAT: [57248 ms] HB=57 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (57974) DATA_SEQ: [57255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (57980) DATA_NODE: [57262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (57988) OFFLINE: [57270 ms] Write=5721 ACK=5711 Count=10 Peak=14 Dropped=0 NextID=5722 R=1615 W=1625 Check=OK[0m
+[0;32mI (57998) MOCK_UI: [57279 ms] Read=572 Timeout=0 Seq=53442 Value=2048 Uptime=1189794ms RxTime=57271ms[0m
+[0;32mI (57998) SYS_HEAP: [57280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (58014) SYS_HEAP: [57295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (58022) SYS_STACK: [57303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (58028) SYS_STACK: [57310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (58035) SYS_CPU: [57317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (58800) TASK: [58081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (58877) TASK: [58158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (58907) TASK: [58188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (58907) MONITOR: [58189 ms] Read=59 Timeout=0 Seq=53533 Value=2048 Uptime=1190704ms RxTime=58181ms Age=8ms[0m
+[0;32mI (58909) UPLOAD: [58190 ms] Batch=581 Sent=5811 Removed=5811 Timeout=0 Error=0[0m
+[0;32mI (58911) CAN_RX_STAT: [58192 ms] RX=5872 Invalid=0 Error=0[0m
+[0;32mI (58923) CAN_TX_STAT: [58205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (58931) CAN_TX_STAT: [58213 ms] ConfigTxReject=0[0m
+[0;32mI (58936) CAN_RECOVERY: [58217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (58943) CAN_BUFFER: [58224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (58948) CAN_CTRL: [58229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (58953) CAN_CTRL: [58234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (58960) DATA_STAT: [58241 ms] RX=5876 Valid=5818 Invalid=0 Duplicate=0[0m
+[0;32mI (58966) DATA_STAT: [58248 ms] HB=58 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (58974) DATA_SEQ: [58255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (58980) DATA_NODE: [58262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (58988) OFFLINE: [58270 ms] Write=5821 ACK=5811 Count=10 Peak=14 Dropped=0 NextID=5822 R=1715 W=1725 Check=OK[0m
+[0;32mI (58998) MOCK_UI: [58279 ms] Read=582 Timeout=0 Seq=53542 Value=2048 Uptime=1190794ms RxTime=58271ms[0m
+[0;32mI (58998) SYS_HEAP: [58280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (59014) SYS_HEAP: [58295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (59022) SYS_STACK: [58303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (59028) SYS_STACK: [58310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (59035) SYS_CPU: [58317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (59800) TASK: [59081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (59877) TASK: [59158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (59907) TASK: [59188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (59907) MONITOR: [59189 ms] Read=60 Timeout=0 Seq=53633 Value=2048 Uptime=1191704ms RxTime=59181ms Age=8ms[0m
+[0;32mI (59909) UPLOAD: [59190 ms] Batch=591 Sent=5911 Removed=5911 Timeout=0 Error=0[0m
+[0;32mI (59911) CAN_RX_STAT: [59192 ms] RX=5973 Invalid=0 Error=0[0m
+[0;32mI (59923) CAN_TX_STAT: [59205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (59931) CAN_TX_STAT: [59213 ms] ConfigTxReject=0[0m
+[0;32mI (59935) CAN_RECOVERY: [59217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (59943) CAN_BUFFER: [59224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (59948) CAN_CTRL: [59229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (59953) CAN_CTRL: [59234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (59960) DATA_STAT: [59241 ms] RX=5977 Valid=5918 Invalid=0 Duplicate=0[0m
+[0;32mI (59966) DATA_STAT: [59248 ms] HB=59 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (59974) DATA_SEQ: [59255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (59980) DATA_NODE: [59262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (59988) OFFLINE: [59270 ms] Write=5921 ACK=5911 Count=10 Peak=14 Dropped=0 NextID=5922 R=1815 W=1825 Check=OK[0m
+[0;32mI (59998) MOCK_UI: [59279 ms] Read=592 Timeout=0 Seq=53642 Value=2048 Uptime=1191794ms RxTime=59271ms[0m
+[0;32mI (59998) SYS_HEAP: [59280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (60014) SYS_HEAP: [59295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (60022) SYS_STACK: [59303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (60028) SYS_STACK: [59310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (60035) SYS_CPU: [59317 ms] Core0=5.1% Core1=11.9% Avg=8.5%[0m
+[0;32mI (60800) TASK: [60081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (60877) TASK: [60158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (60907) TASK: [60188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (60907) MONITOR: [60189 ms] Read=61 Timeout=0 Seq=53733 Value=2048 Uptime=1192704ms RxTime=60181ms Age=8ms[0m
+[0;32mI (60909) UPLOAD: [60190 ms] Batch=601 Sent=6011 Removed=6011 Timeout=0 Error=0[0m
+[0;32mI (60911) CAN_RX_STAT: [60192 ms] RX=6074 Invalid=0 Error=0[0m
+[0;32mI (60923) CAN_TX_STAT: [60205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (60931) CAN_TX_STAT: [60213 ms] ConfigTxReject=0[0m
+[0;32mI (60936) CAN_RECOVERY: [60217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (60943) CAN_BUFFER: [60224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (60948) CAN_CTRL: [60229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (60953) CAN_CTRL: [60234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (60960) DATA_STAT: [60241 ms] RX=6078 Valid=6018 Invalid=0 Duplicate=0[0m
+[0;32mI (60966) DATA_STAT: [60248 ms] HB=60 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (60974) DATA_SEQ: [60255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (60980) DATA_NODE: [60262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (60988) OFFLINE: [60270 ms] Write=6021 ACK=6011 Count=10 Peak=14 Dropped=0 NextID=6022 R=1915 W=1925 Check=OK[0m
+[0;32mI (60998) MOCK_UI: [60279 ms] Read=602 Timeout=0 Seq=53742 Value=2048 Uptime=1192794ms RxTime=60271ms[0m
+[0;32mI (60998) SYS_HEAP: [60280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (61014) SYS_HEAP: [60295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (61022) SYS_STACK: [60303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (61028) SYS_STACK: [60310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (61035) SYS_CPU: [60317 ms] Core0=5.2% Core1=11.9% Avg=8.5%[0m
+[0;32mI (61800) TASK: [61081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (61877) TASK: [61158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (61907) TASK: [61188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (61907) MONITOR: [61189 ms] Read=62 Timeout=0 Seq=53833 Value=2048 Uptime=1193704ms RxTime=61181ms Age=8ms[0m
+[0;32mI (61909) UPLOAD: [61190 ms] Batch=611 Sent=6111 Removed=6111 Timeout=0 Error=0[0m
+[0;32mI (61911) CAN_RX_STAT: [61192 ms] RX=6175 Invalid=0 Error=0[0m
+[0;32mI (61923) CAN_TX_STAT: [61205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (61931) CAN_TX_STAT: [61213 ms] ConfigTxReject=0[0m
+[0;32mI (61935) CAN_RECOVERY: [61217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (61943) CAN_BUFFER: [61224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (61948) CAN_CTRL: [61229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (61953) CAN_CTRL: [61234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (61960) DATA_STAT: [61241 ms] RX=6179 Valid=6118 Invalid=0 Duplicate=0[0m
+[0;32mI (61966) DATA_STAT: [61248 ms] HB=61 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (61974) DATA_SEQ: [61255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (61980) DATA_NODE: [61262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (61988) OFFLINE: [61270 ms] Write=6121 ACK=6111 Count=10 Peak=14 Dropped=0 NextID=6122 R=2015 W=2025 Check=OK[0m
+[0;32mI (61998) MOCK_UI: [61279 ms] Read=612 Timeout=0 Seq=53842 Value=2048 Uptime=1193794ms RxTime=61271ms[0m
+[0;32mI (61998) SYS_HEAP: [61280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (62014) SYS_HEAP: [61295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (62022) SYS_STACK: [61303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (62028) SYS_STACK: [61310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (62035) SYS_CPU: [61317 ms] Core0=5.2% Core1=11.9% Avg=8.5%[0m
+[0;32mI (62800) TASK: [62081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (62877) TASK: [62158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (62907) TASK: [62188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (62907) MONITOR: [62189 ms] Read=63 Timeout=0 Seq=53933 Value=2048 Uptime=1194704ms RxTime=62181ms Age=8ms[0m
+[0;32mI (62909) UPLOAD: [62190 ms] Batch=621 Sent=6211 Removed=6211 Timeout=0 Error=0[0m
+[0;32mI (62911) CAN_RX_STAT: [62192 ms] RX=6276 Invalid=0 Error=0[0m
+[0;32mI (62923) CAN_TX_STAT: [62205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (62931) CAN_TX_STAT: [62213 ms] ConfigTxReject=0[0m
+[0;32mI (62936) CAN_RECOVERY: [62217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (62943) CAN_BUFFER: [62224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (62948) CAN_CTRL: [62229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (62953) CAN_CTRL: [62234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (62960) DATA_STAT: [62241 ms] RX=6280 Valid=6218 Invalid=0 Duplicate=0[0m
+[0;32mI (62966) DATA_STAT: [62248 ms] HB=62 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (62974) DATA_SEQ: [62255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (62980) DATA_NODE: [62262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (62988) OFFLINE: [62270 ms] Write=6221 ACK=6211 Count=10 Peak=14 Dropped=0 NextID=6222 R=2115 W=2125 Check=OK[0m
+[0;32mI (62998) MOCK_UI: [62279 ms] Read=622 Timeout=0 Seq=53942 Value=2048 Uptime=1194794ms RxTime=62271ms[0m
+[0;32mI (62998) SYS_HEAP: [62280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (63014) SYS_HEAP: [62295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (63022) SYS_STACK: [62303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (63028) SYS_STACK: [62310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (63035) SYS_CPU: [62317 ms] Core0=5.0% Core1=11.8% Avg=8.4%[0m
+[0;32mI (63800) TASK: [63081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (63877) TASK: [63158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (63907) TASK: [63188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (63907) MONITOR: [63189 ms] Read=64 Timeout=0 Seq=54033 Value=2048 Uptime=1195704ms RxTime=63181ms Age=8ms[0m
+[0;32mI (63909) UPLOAD: [63190 ms] Batch=631 Sent=6311 Removed=6311 Timeout=0 Error=0[0m
+[0;32mI (63911) CAN_RX_STAT: [63192 ms] RX=6377 Invalid=0 Error=0[0m
+[0;32mI (63923) CAN_TX_STAT: [63205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (63931) CAN_TX_STAT: [63213 ms] ConfigTxReject=0[0m
+[0;32mI (63935) CAN_RECOVERY: [63217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (63943) CAN_BUFFER: [63224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (63948) CAN_CTRL: [63229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (63953) CAN_CTRL: [63234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (63960) DATA_STAT: [63241 ms] RX=6381 Valid=6318 Invalid=0 Duplicate=0[0m
+[0;32mI (63966) DATA_STAT: [63248 ms] HB=63 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (63974) DATA_SEQ: [63255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (63980) DATA_NODE: [63262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (63988) OFFLINE: [63270 ms] Write=6321 ACK=6311 Count=10 Peak=14 Dropped=0 NextID=6322 R=2215 W=2225 Check=OK[0m
+[0;32mI (63998) MOCK_UI: [63279 ms] Read=632 Timeout=0 Seq=54042 Value=2048 Uptime=1195794ms RxTime=63271ms[0m
+[0;32mI (63998) SYS_HEAP: [63280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (64014) SYS_HEAP: [63295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (64022) SYS_STACK: [63303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (64028) SYS_STACK: [63310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (64035) SYS_CPU: [63317 ms] Core0=4.9% Core1=11.9% Avg=8.4%[0m
+[0;32mI (64800) TASK: [64081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (64877) TASK: [64158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (64907) TASK: [64188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (64907) MONITOR: [64189 ms] Read=65 Timeout=0 Seq=54133 Value=2048 Uptime=1196704ms RxTime=64181ms Age=8ms[0m
+[0;32mI (64909) UPLOAD: [64190 ms] Batch=641 Sent=6411 Removed=6411 Timeout=0 Error=0[0m
+[0;32mI (64911) CAN_RX_STAT: [64192 ms] RX=6478 Invalid=0 Error=0[0m
+[0;32mI (64923) CAN_TX_STAT: [64205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (64931) CAN_TX_STAT: [64213 ms] ConfigTxReject=0[0m
+[0;32mI (64936) CAN_RECOVERY: [64217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (64943) CAN_BUFFER: [64224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (64948) CAN_CTRL: [64229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (64953) CAN_CTRL: [64234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (64960) DATA_STAT: [64241 ms] RX=6482 Valid=6418 Invalid=0 Duplicate=0[0m
+[0;32mI (64966) DATA_STAT: [64248 ms] HB=64 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (64974) DATA_SEQ: [64255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (64980) DATA_NODE: [64262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (64988) OFFLINE: [64270 ms] Write=6421 ACK=6411 Count=10 Peak=14 Dropped=0 NextID=6422 R=2315 W=2325 Check=OK[0m
+[0;32mI (64998) MOCK_UI: [64279 ms] Read=642 Timeout=0 Seq=54142 Value=2048 Uptime=1196794ms RxTime=64271ms[0m
+[0;32mI (64998) SYS_HEAP: [64280 ms] Internal Free=334211 Min=334211 Largest=258048 B[0m
+[0;32mI (65014) SYS_HEAP: [64295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (65022) SYS_STACK: [64303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (65028) SYS_STACK: [64310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (65035) SYS_CPU: [64317 ms] Core0=4.9% Core1=11.9% Avg=8.4%[0m
+[0;32mI (65800) TASK: [65081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (65877) TASK: [65158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (65907) TASK: [65188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (65907) MONITOR: [65189 ms] Read=66 Timeout=0 Seq=54233 Value=2048 Uptime=1197704ms RxTime=65181ms Age=8ms[0m
+[0;32mI (65909) UPLOAD: [65190 ms] Batch=651 Sent=6511 Removed=6511 Timeout=0 Error=0[0m
+[0;32mI (65911) CAN_RX_STAT: [65192 ms] RX=6579 Invalid=0 Error=0[0m
+[0;32mI (65923) CAN_TX_STAT: [65205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (65931) CAN_TX_STAT: [65213 ms] ConfigTxReject=0[0m
+[0;32mI (65935) CAN_RECOVERY: [65217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (65941) LCD_TEST: [65222 ms] Baseline completed[0m
+[0;32mI (65943) CAN_BUFFER: [65224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (65947) DEVICE_LCD: [65229 ms] LCD initialization started[0m
+[0;32mI (65952) CAN_CTRL: [65234 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (65960) DEVICE_LCD: [65242 ms] Backlight GPIO initialized, default OFF[0m
+[0;32mI (65963) CAN_CTRL: [65244 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (65970) BSP_SPI: [65252 ms] SPI2 initialized SCLK=3 MOSI=45 MISO=46 DMA=AUTO MaxTransfer=12800 B[0m
+[0;32mI (65976) DATA_STAT: [65258 ms] RX=6584 Valid=6519 Invalid=0 Duplicate=0[0m
+[0;32mI (65990) BSP_SPI: [65272 ms] LCD IO initialized CS=14 DC=47 Clock=10000000 Hz Mode=0 QueueDepth=4[0m
+[0;32mI (65998) MOCK_UI: [65279 ms] Read=652 Timeout=0 Seq=54242 Value=2048 Uptime=1197794ms RxTime=65271ms[0m
+[0;32mI (65991) DATA_STAT: [65273 ms] HB=65 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (66008) BSP_SPI: [65290 ms] LCD SPI initialization completed[0m
+[0;32mI (66016) DATA_SEQ: [65298 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (66028) DATA_NODE: [65310 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (66030) ili9341: LCD panel create success, version: 2.0.2[0m
+[0;32mI (66036) OFFLINE: [65318 ms] Write=6526 ACK=6521 Count=5 Peak=14 Dropped=0 NextID=6527 R=2425 W=2430 Check=OK[0m
+[0;32mI (66051) SYS_HEAP: [65333 ms] Internal Free=332447 Min=332447 Largest=258048 B[0m
+[0;32mI (66058) SYS_HEAP: [65340 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (66066) SYS_STACK: [65348 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (66070) DEVICE_LCD: [65351 ms] LCD hardware reset completed[0m
+[0;32mI (66073) SYS_STACK: [65354 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (66080) DEVICE_LCD: [65362 ms] ID4=00 00 00 00[0m
+[0;32mI (66085) SYS_CPU: [65366 ms] Core0=11.5% Core1=9.2% Avg=10.3%[0m
+[0;32mI (66090) DEVICE_LCD: [65371 ms] Controller ID unconfirmed, check display compatibility[0m
+[0;32mI (66203) DEVICE_LCD: [65485 ms] LCD initialized Size=320x240 RGB565 DMA=12800 B Lines=20 SwapXY=0 MirrorX=0 MirrorY=1[0m
+[0;32mI (66336) DEVICE_LCD: [65617 ms] Backlight ON[0m
+[0;32mI (66336) LCD_TEST: [65618 ms] Color test RED[0m
+[0;32mI (66800) TASK: [66081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (66877) TASK: [66158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (66907) TASK: [66188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (66907) MONITOR: [66189 ms] Read=67 Timeout=0 Seq=54333 Value=2048 Uptime=1198704ms RxTime=66181ms Age=8ms[0m
+[0;32mI (66909) UPLOAD: [66190 ms] Batch=661 Sent=6611 Removed=6611 Timeout=0 Error=0[0m
+[0;32mI (66911) CAN_RX_STAT: [66192 ms] RX=6680 Invalid=0 Error=0[0m
+[0;32mI (66923) CAN_TX_STAT: [66205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (66931) CAN_TX_STAT: [66213 ms] ConfigTxReject=0[0m
+[0;32mI (66936) CAN_RECOVERY: [66217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (66943) CAN_BUFFER: [66224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (66948) CAN_CTRL: [66229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (66953) CAN_CTRL: [66234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (66960) DATA_STAT: [66241 ms] RX=6684 Valid=6618 Invalid=0 Duplicate=0[0m
+[0;32mI (66966) DATA_STAT: [66248 ms] HB=66 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (66974) DATA_SEQ: [66255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (66980) DATA_NODE: [66262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (66988) OFFLINE: [66270 ms] Write=6621 ACK=6611 Count=10 Peak=14 Dropped=0 NextID=6622 R=2515 W=2525 Check=OK[0m
+[0;32mI (66998) MOCK_UI: [66279 ms] Read=662 Timeout=0 Seq=54342 Value=2048 Uptime=1198794ms RxTime=66271ms[0m
+[0;32mI (66998) SYS_HEAP: [66280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (67014) SYS_HEAP: [66295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (67022) SYS_STACK: [66303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (67028) SYS_STACK: [66310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (67035) SYS_CPU: [66317 ms] Core0=8.0% Core1=12.3% Avg=10.1%[0m
+[0;32mI (67800) TASK: [67081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (67877) TASK: [67158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (67907) TASK: [67188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (67907) MONITOR: [67189 ms] Read=68 Timeout=0 Seq=54433 Value=2048 Uptime=1199704ms RxTime=67181ms Age=8ms[0m
+[0;32mI (67909) UPLOAD: [67190 ms] Batch=671 Sent=6711 Removed=6711 Timeout=0 Error=0[0m
+[0;32mI (67911) CAN_RX_STAT: [67192 ms] RX=6781 Invalid=0 Error=0[0m
+[0;32mI (67923) CAN_TX_STAT: [67205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (67931) CAN_TX_STAT: [67213 ms] ConfigTxReject=0[0m
+[0;32mI (67935) CAN_RECOVERY: [67217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (67943) CAN_BUFFER: [67224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (67948) CAN_CTRL: [67229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (67953) CAN_CTRL: [67234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (67960) DATA_STAT: [67241 ms] RX=6785 Valid=6718 Invalid=0 Duplicate=0[0m
+[0;32mI (67966) DATA_STAT: [67248 ms] HB=67 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (67974) DATA_SEQ: [67255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (67980) DATA_NODE: [67262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (67988) OFFLINE: [67270 ms] Write=6721 ACK=6711 Count=10 Peak=14 Dropped=0 NextID=6722 R=2615 W=2625 Check=OK[0m
+[0;32mI (67998) MOCK_UI: [67279 ms] Read=672 Timeout=0 Seq=54442 Value=2048 Uptime=1199794ms RxTime=67271ms[0m
+[0;32mI (67998) SYS_HEAP: [67280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (68014) SYS_HEAP: [67295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (68022) SYS_STACK: [67303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (68028) SYS_STACK: [67310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (68035) SYS_CPU: [67317 ms] Core0=5.0% Core1=11.9% Avg=8.4%[0m
+[0;32mI (68469) LCD_TEST: [67750 ms] Color test GREEN[0m
+[0;32mI (68800) TASK: [68081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (68877) TASK: [68158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (68907) TASK: [68188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (68907) MONITOR: [68189 ms] Read=69 Timeout=0 Seq=54533 Value=2048 Uptime=1200704ms RxTime=68181ms Age=8ms[0m
+[0;32mI (68909) UPLOAD: [68190 ms] Batch=681 Sent=6811 Removed=6811 Timeout=0 Error=0[0m
+[0;32mI (68911) CAN_RX_STAT: [68192 ms] RX=6882 Invalid=0 Error=0[0m
+[0;32mI (68923) CAN_TX_STAT: [68205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (68931) CAN_TX_STAT: [68213 ms] ConfigTxReject=0[0m
+[0;32mI (68936) CAN_RECOVERY: [68217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (68943) CAN_BUFFER: [68224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (68948) CAN_CTRL: [68229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (68953) CAN_CTRL: [68234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (68960) DATA_STAT: [68241 ms] RX=6886 Valid=6818 Invalid=0 Duplicate=0[0m
+[0;32mI (68966) DATA_STAT: [68248 ms] HB=68 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (68974) DATA_SEQ: [68255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (68980) DATA_NODE: [68262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (68988) OFFLINE: [68270 ms] Write=6821 ACK=6811 Count=10 Peak=14 Dropped=0 NextID=6822 R=2715 W=2725 Check=OK[0m
+[0;32mI (68998) MOCK_UI: [68279 ms] Read=682 Timeout=0 Seq=54542 Value=2048 Uptime=1200794ms RxTime=68271ms[0m
+[0;32mI (68998) SYS_HEAP: [68280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (69014) SYS_HEAP: [68295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (69022) SYS_STACK: [68303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (69028) SYS_STACK: [68310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (69035) SYS_CPU: [68317 ms] Core0=5.4% Core1=11.9% Avg=8.6%[0m
+[0;32mI (69800) TASK: [69081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (69877) TASK: [69158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (69907) TASK: [69188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (69907) MONITOR: [69189 ms] Read=70 Timeout=0 Seq=54633 Value=2048 Uptime=1201704ms RxTime=69181ms Age=8ms[0m
+[0;32mI (69909) UPLOAD: [69190 ms] Batch=691 Sent=6911 Removed=6911 Timeout=0 Error=0[0m
+[0;32mI (69911) CAN_RX_STAT: [69192 ms] RX=6983 Invalid=0 Error=0[0m
+[0;32mI (69923) CAN_TX_STAT: [69205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (69931) CAN_TX_STAT: [69213 ms] ConfigTxReject=0[0m
+[0;32mI (69935) CAN_RECOVERY: [69217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (69943) CAN_BUFFER: [69224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (69948) CAN_CTRL: [69229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (69953) CAN_CTRL: [69234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (69960) DATA_STAT: [69241 ms] RX=6987 Valid=6918 Invalid=0 Duplicate=0[0m
+[0;32mI (69966) DATA_STAT: [69248 ms] HB=69 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (69974) DATA_SEQ: [69255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (69980) DATA_NODE: [69262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (69988) OFFLINE: [69270 ms] Write=6921 ACK=6911 Count=10 Peak=14 Dropped=0 NextID=6922 R=2815 W=2825 Check=OK[0m
+[0;32mI (69998) MOCK_UI: [69279 ms] Read=692 Timeout=0 Seq=54642 Value=2048 Uptime=1201794ms RxTime=69271ms[0m
+[0;32mI (69998) SYS_HEAP: [69280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (70014) SYS_HEAP: [69295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (70022) SYS_STACK: [69303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (70028) SYS_STACK: [69310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (70035) SYS_CPU: [69317 ms] Core0=5.0% Core1=11.9% Avg=8.4%[0m
+[0;32mI (70602) LCD_TEST: [69883 ms] Color test BLUE[0m
+[0;32mI (70800) TASK: [70081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (70877) TASK: [70158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (70907) TASK: [70188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (70907) MONITOR: [70189 ms] Read=71 Timeout=0 Seq=54733 Value=2048 Uptime=1202704ms RxTime=70181ms Age=8ms[0m
+[0;32mI (70909) UPLOAD: [70190 ms] Batch=701 Sent=7011 Removed=7011 Timeout=0 Error=0[0m
+[0;32mI (70911) CAN_RX_STAT: [70192 ms] RX=7084 Invalid=0 Error=0[0m
+[0;32mI (70923) CAN_TX_STAT: [70205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (70931) CAN_TX_STAT: [70213 ms] ConfigTxReject=0[0m
+[0;32mI (70936) CAN_RECOVERY: [70217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (70943) CAN_BUFFER: [70224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (70948) CAN_CTRL: [70229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (70953) CAN_CTRL: [70234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (70960) DATA_STAT: [70241 ms] RX=7088 Valid=7018 Invalid=0 Duplicate=0[0m
+[0;32mI (70966) DATA_STAT: [70248 ms] HB=70 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (70974) DATA_SEQ: [70255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (70980) DATA_NODE: [70262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (70988) OFFLINE: [70270 ms] Write=7021 ACK=7011 Count=10 Peak=14 Dropped=0 NextID=7022 R=2915 W=2925 Check=OK[0m
+[0;32mI (70998) MOCK_UI: [70279 ms] Read=702 Timeout=0 Seq=54742 Value=2048 Uptime=1202794ms RxTime=70271ms[0m
+[0;32mI (70998) SYS_HEAP: [70280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (71014) SYS_HEAP: [70295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (71022) SYS_STACK: [70303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (71028) SYS_STACK: [70310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (71035) SYS_CPU: [70317 ms] Core0=5.4% Core1=11.9% Avg=8.6%[0m
+[0;32mI (71799) TASK: [71081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (71877) TASK: [71158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (71907) TASK: [71188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (71907) MONITOR: [71189 ms] Read=72 Timeout=0 Seq=54833 Value=2048 Uptime=1203704ms RxTime=71181ms Age=8ms[0m
+[0;32mI (71909) UPLOAD: [71190 ms] Batch=711 Sent=7111 Removed=7111 Timeout=0 Error=0[0m
+[0;32mI (71911) CAN_RX_STAT: [71192 ms] RX=7185 Invalid=0 Error=0[0m
+[0;32mI (71923) CAN_TX_STAT: [71205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (71931) CAN_TX_STAT: [71213 ms] ConfigTxReject=0[0m
+[0;32mI (71935) CAN_RECOVERY: [71217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (71943) CAN_BUFFER: [71224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (71948) CAN_CTRL: [71229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (71953) CAN_CTRL: [71234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (71960) DATA_STAT: [71241 ms] RX=7189 Valid=7118 Invalid=0 Duplicate=0[0m
+[0;32mI (71966) DATA_STAT: [71248 ms] HB=71 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (71974) DATA_SEQ: [71255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (71980) DATA_NODE: [71262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (71988) OFFLINE: [71270 ms] Write=7121 ACK=7111 Count=10 Peak=14 Dropped=0 NextID=7122 R=3015 W=3025 Check=OK[0m
+[0;32mI (71998) MOCK_UI: [71279 ms] Read=712 Timeout=0 Seq=54842 Value=2048 Uptime=1203794ms RxTime=71271ms[0m
+[0;32mI (71998) SYS_HEAP: [71280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (72014) SYS_HEAP: [71295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (72022) SYS_STACK: [71303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (72028) SYS_STACK: [71310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (72035) SYS_CPU: [71317 ms] Core0=5.0% Core1=11.9% Avg=8.4%[0m
+[0;32mI (72734) LCD_TEST: [72015 ms] Color test BLACK[0m
+[0;32mI (72800) TASK: [72081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (72877) TASK: [72158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (72907) TASK: [72188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (72907) MONITOR: [72189 ms] Read=73 Timeout=0 Seq=54933 Value=2048 Uptime=1204704ms RxTime=72181ms Age=8ms[0m
+[0;32mI (72909) UPLOAD: [72190 ms] Batch=721 Sent=7211 Removed=7211 Timeout=0 Error=0[0m
+[0;32mI (72911) CAN_RX_STAT: [72192 ms] RX=7286 Invalid=0 Error=0[0m
+[0;32mI (72923) CAN_TX_STAT: [72205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (72931) CAN_TX_STAT: [72213 ms] ConfigTxReject=0[0m
+[0;32mI (72936) CAN_RECOVERY: [72217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (72943) CAN_BUFFER: [72224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (72948) CAN_CTRL: [72229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (72953) CAN_CTRL: [72234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (72960) DATA_STAT: [72241 ms] RX=7290 Valid=7218 Invalid=0 Duplicate=0[0m
+[0;32mI (72966) DATA_STAT: [72248 ms] HB=72 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (72974) DATA_SEQ: [72255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (72980) DATA_NODE: [72262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (72988) OFFLINE: [72270 ms] Write=7221 ACK=7211 Count=10 Peak=14 Dropped=0 NextID=7222 R=3115 W=3125 Check=OK[0m
+[0;32mI (72998) MOCK_UI: [72279 ms] Read=722 Timeout=0 Seq=54942 Value=2048 Uptime=1204794ms RxTime=72271ms[0m
+[0;32mI (72998) SYS_HEAP: [72280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (73014) SYS_HEAP: [72295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (73022) SYS_STACK: [72303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (73028) SYS_STACK: [72310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (73035) SYS_CPU: [72317 ms] Core0=5.4% Core1=11.9% Avg=8.6%[0m
+[0;32mI (73799) TASK: [73081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (73877) TASK: [73158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (73907) TASK: [73188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (73907) MONITOR: [73189 ms] Read=74 Timeout=0 Seq=55033 Value=2048 Uptime=1205704ms RxTime=73181ms Age=8ms[0m
+[0;32mI (73909) UPLOAD: [73190 ms] Batch=731 Sent=7311 Removed=7311 Timeout=0 Error=0[0m
+[0;32mI (73911) CAN_RX_STAT: [73192 ms] RX=7387 Invalid=0 Error=0[0m
+[0;32mI (73923) CAN_TX_STAT: [73205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (73931) CAN_TX_STAT: [73213 ms] ConfigTxReject=0[0m
+[0;32mI (73936) CAN_RECOVERY: [73217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (73943) CAN_BUFFER: [73224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (73948) CAN_CTRL: [73229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (73953) CAN_CTRL: [73234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (73960) DATA_STAT: [73241 ms] RX=7391 Valid=7318 Invalid=0 Duplicate=0[0m
+[0;32mI (73966) DATA_STAT: [73248 ms] HB=73 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (73974) DATA_SEQ: [73255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (73980) DATA_NODE: [73262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (73988) OFFLINE: [73270 ms] Write=7321 ACK=7311 Count=10 Peak=14 Dropped=0 NextID=7322 R=3215 W=3225 Check=OK[0m
+[0;32mI (73998) MOCK_UI: [73279 ms] Read=732 Timeout=0 Seq=55042 Value=2048 Uptime=1205794ms RxTime=73271ms[0m
+[0;32mI (73998) SYS_HEAP: [73280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (74014) SYS_HEAP: [73295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (74022) SYS_STACK: [73303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (74028) SYS_STACK: [73310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (74035) SYS_CPU: [73317 ms] Core0=5.0% Core1=11.9% Avg=8.4%[0m
+[0;32mI (74799) TASK: [74081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (74866) LCD_TEST: [74147 ms] Color test WHITE[0m
+[0;32mI (74877) TASK: [74158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (74907) TASK: [74188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (74907) MONITOR: [74189 ms] Read=75 Timeout=0 Seq=55133 Value=2048 Uptime=1206704ms RxTime=74181ms Age=8ms[0m
+[0;32mI (74909) UPLOAD: [74190 ms] Batch=741 Sent=7411 Removed=7411 Timeout=0 Error=0[0m
+[0;32mI (74911) CAN_RX_STAT: [74193 ms] RX=7488 Invalid=0 Error=0[0m
+[0;32mI (74923) CAN_TX_STAT: [74205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (74931) CAN_TX_STAT: [74213 ms] ConfigTxReject=0[0m
+[0;32mI (74936) CAN_RECOVERY: [74217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (74943) CAN_BUFFER: [74225 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (74948) CAN_CTRL: [74230 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (74953) CAN_CTRL: [74235 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (74960) DATA_STAT: [74242 ms] RX=7492 Valid=7418 Invalid=0 Duplicate=0[0m
+[0;32mI (74966) DATA_STAT: [74248 ms] HB=74 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (74974) DATA_SEQ: [74256 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (74980) DATA_NODE: [74262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (74988) OFFLINE: [74270 ms] Write=7421 ACK=7411 Count=10 Peak=14 Dropped=0 NextID=7422 R=3315 W=3325 Check=OK[0m
+[0;32mI (74998) MOCK_UI: [74279 ms] Read=742 Timeout=0 Seq=55142 Value=2048 Uptime=1206794ms RxTime=74271ms[0m
+[0;32mI (74998) SYS_HEAP: [74280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (75014) SYS_HEAP: [74296 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (75022) SYS_STACK: [74303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (75028) SYS_STACK: [74310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (75035) SYS_CPU: [74317 ms] Core0=5.5% Core1=11.9% Avg=8.7%[0m
+[0;32mI (75799) TASK: [75081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (75877) TASK: [75158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (75907) TASK: [75188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (75907) MONITOR: [75189 ms] Read=76 Timeout=0 Seq=55233 Value=2048 Uptime=1207704ms RxTime=75181ms Age=8ms[0m
+[0;32mI (75909) UPLOAD: [75190 ms] Batch=751 Sent=7511 Removed=7511 Timeout=0 Error=0[0m
+[0;32mI (75911) CAN_RX_STAT: [75192 ms] RX=7589 Invalid=0 Error=0[0m
+[0;32mI (75923) CAN_TX_STAT: [75205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (75931) CAN_TX_STAT: [75213 ms] ConfigTxReject=0[0m
+[0;32mI (75935) CAN_RECOVERY: [75217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (75943) CAN_BUFFER: [75224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (75948) CAN_CTRL: [75229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (75953) CAN_CTRL: [75234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (75960) DATA_STAT: [75241 ms] RX=7593 Valid=7518 Invalid=0 Duplicate=0[0m
+[0;32mI (75966) DATA_STAT: [75248 ms] HB=75 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (75974) DATA_SEQ: [75255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (75980) DATA_NODE: [75262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (75988) OFFLINE: [75270 ms] Write=7521 ACK=7511 Count=10 Peak=14 Dropped=0 NextID=7522 R=3415 W=3425 Check=OK[0m
+[0;32mI (75998) MOCK_UI: [75279 ms] Read=752 Timeout=0 Seq=55242 Value=2048 Uptime=1207794ms RxTime=75271ms[0m
+[0;32mI (75998) SYS_HEAP: [75280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (76014) SYS_HEAP: [75295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (76022) SYS_STACK: [75303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (76028) SYS_STACK: [75310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (76035) SYS_CPU: [75317 ms] Core0=5.0% Core1=11.9% Avg=8.4%[0m
+[0;32mI (76799) TASK: [76081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (76877) TASK: [76158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (76907) TASK: [76188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (76907) MONITOR: [76189 ms] Read=77 Timeout=0 Seq=55333 Value=2048 Uptime=1208704ms RxTime=76181ms Age=8ms[0m
+[0;32mI (76909) UPLOAD: [76190 ms] Batch=761 Sent=7611 Removed=7611 Timeout=0 Error=0[0m
+[0;32mI (76911) CAN_RX_STAT: [76192 ms] RX=7690 Invalid=0 Error=0[0m
+[0;32mI (76923) CAN_TX_STAT: [76205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (76931) CAN_TX_STAT: [76213 ms] ConfigTxReject=0[0m
+[0;32mI (76935) CAN_RECOVERY: [76217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (76943) CAN_BUFFER: [76224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (76948) CAN_CTRL: [76229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (76953) CAN_CTRL: [76234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (76960) DATA_STAT: [76241 ms] RX=7694 Valid=7618 Invalid=0 Duplicate=0[0m
+[0;32mI (76966) DATA_STAT: [76248 ms] HB=76 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (76974) DATA_SEQ: [76255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (76980) DATA_NODE: [76262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (76988) OFFLINE: [76270 ms] Write=7621 ACK=7611 Count=10 Peak=14 Dropped=0 NextID=7622 R=3515 W=3525 Check=OK[0m
+[0;32mI (76998) MOCK_UI: [76279 ms] Read=762 Timeout=0 Seq=55342 Value=2048 Uptime=1208794ms RxTime=76271ms[0m
+[0;32mI (76998) SYS_HEAP: [76280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (77007) LCD_TEST: [76288 ms] Rectangle test started[0m
+[0;32mI (77014) SYS_HEAP: [76295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (77026) SYS_STACK: [76308 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (77033) SYS_STACK: [76315 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (77040) SYS_CPU: [76321 ms] Core0=5.7% Core1=11.8% Avg=8.7%[0m
+[0;32mI (77799) TASK: [77081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (77877) TASK: [77158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (77907) TASK: [77188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (77907) MONITOR: [77189 ms] Read=78 Timeout=0 Seq=55433 Value=2048 Uptime=1209704ms RxTime=77181ms Age=8ms[0m
+[0;32mI (77909) UPLOAD: [77190 ms] Batch=771 Sent=7711 Removed=7711 Timeout=0 Error=0[0m
+[0;32mI (77911) CAN_RX_STAT: [77192 ms] RX=7791 Invalid=0 Error=0[0m
+[0;32mI (77923) CAN_TX_STAT: [77205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (77931) CAN_TX_STAT: [77213 ms] ConfigTxReject=0[0m
+[0;32mI (77935) CAN_RECOVERY: [77217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (77943) CAN_BUFFER: [77224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (77948) CAN_CTRL: [77229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (77953) CAN_CTRL: [77234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (77960) DATA_STAT: [77241 ms] RX=7795 Valid=7718 Invalid=0 Duplicate=0[0m
+[0;32mI (77966) DATA_STAT: [77248 ms] HB=77 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (77974) DATA_SEQ: [77255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (77980) DATA_NODE: [77262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (77988) OFFLINE: [77270 ms] Write=7721 ACK=7711 Count=10 Peak=14 Dropped=0 NextID=7722 R=3615 W=3625 Check=OK[0m
+[0;32mI (77998) MOCK_UI: [77279 ms] Read=772 Timeout=0 Seq=55442 Value=2048 Uptime=1209794ms RxTime=77271ms[0m
+[0;32mI (77998) SYS_HEAP: [77280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (78014) SYS_HEAP: [77295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (78022) SYS_STACK: [77303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (78028) SYS_STACK: [77310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (78035) SYS_CPU: [77317 ms] Core0=6.0% Core1=12.0% Avg=9.0%[0m
+[0;32mI (78799) TASK: [78081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (78877) TASK: [78158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (78907) TASK: [78188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (78907) MONITOR: [78189 ms] Read=79 Timeout=0 Seq=55533 Value=2048 Uptime=1210704ms RxTime=78181ms Age=8ms[0m
+[0;32mI (78909) UPLOAD: [78190 ms] Batch=781 Sent=7811 Removed=7811 Timeout=0 Error=0[0m
+[0;32mI (78911) CAN_RX_STAT: [78192 ms] RX=7892 Invalid=0 Error=0[0m
+[0;32mI (78923) CAN_TX_STAT: [78205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (78931) CAN_TX_STAT: [78213 ms] ConfigTxReject=0[0m
+[0;32mI (78935) CAN_RECOVERY: [78217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (78943) CAN_BUFFER: [78224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (78948) CAN_CTRL: [78229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (78953) CAN_CTRL: [78234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (78960) DATA_STAT: [78241 ms] RX=7896 Valid=7818 Invalid=0 Duplicate=0[0m
+[0;32mI (78966) DATA_STAT: [78248 ms] HB=78 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (78974) DATA_SEQ: [78255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (78980) DATA_NODE: [78262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (78988) OFFLINE: [78270 ms] Write=7821 ACK=7811 Count=10 Peak=14 Dropped=0 NextID=7822 R=3715 W=3725 Check=OK[0m
+[0;32mI (78998) MOCK_UI: [78279 ms] Read=782 Timeout=0 Seq=55542 Value=2048 Uptime=1210794ms RxTime=78271ms[0m
+[0;32mI (78998) SYS_HEAP: [78280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (79014) SYS_HEAP: [78295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (79022) SYS_STACK: [78303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (79028) SYS_STACK: [78310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (79035) SYS_CPU: [78317 ms] Core0=5.0% Core1=11.9% Avg=8.4%[0m
+[0;32mI (79799) TASK: [79081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (79877) TASK: [79158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (79907) TASK: [79188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (79907) MONITOR: [79189 ms] Read=80 Timeout=0 Seq=55633 Value=2048 Uptime=1211704ms RxTime=79181ms Age=8ms[0m
+[0;32mI (79909) UPLOAD: [79190 ms] Batch=791 Sent=7911 Removed=7911 Timeout=0 Error=0[0m
+[0;32mI (79911) CAN_RX_STAT: [79192 ms] RX=7993 Invalid=0 Error=0[0m
+[0;32mI (79923) CAN_TX_STAT: [79205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (79931) CAN_TX_STAT: [79213 ms] ConfigTxReject=0[0m
+[0;32mI (79936) CAN_RECOVERY: [79217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (79943) CAN_BUFFER: [79224 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (79948) CAN_CTRL: [79229 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (79953) CAN_CTRL: [79234 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (79960) DATA_STAT: [79241 ms] RX=7997 Valid=7918 Invalid=0 Duplicate=0[0m
+[0;32mI (79966) DATA_STAT: [79248 ms] HB=79 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (79974) DATA_SEQ: [79255 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (79980) DATA_NODE: [79262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (79988) OFFLINE: [79270 ms] Write=7921 ACK=7911 Count=10 Peak=14 Dropped=0 NextID=7922 R=3815 W=3825 Check=OK[0m
+[0;32mI (79998) MOCK_UI: [79279 ms] Read=792 Timeout=0 Seq=55642 Value=2048 Uptime=1211794ms RxTime=79271ms[0m
+[0;32mI (79998) SYS_HEAP: [79280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (80014) SYS_HEAP: [79295 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (80022) SYS_STACK: [79303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (80028) SYS_STACK: [79310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (80035) SYS_CPU: [79317 ms] Core0=5.0% Core1=11.9% Avg=8.4%[0m
+[0;32mI (80202) LCD_TEST: [79483 ms] Rectangle test completed[0m
+[0;32mI (80202) LCD_TEST: [79483 ms] Continuous refresh started[0m
+[0;32mI (80799) TASK: [80081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (80877) TASK: [80158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (80907) TASK: [80188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (80907) MONITOR: [80189 ms] Read=81 Timeout=0 Seq=55733 Value=2048 Uptime=1212704ms RxTime=80181ms Age=8ms[0m
+[0;32mI (80909) UPLOAD: [80190 ms] Batch=801 Sent=8011 Removed=8011 Timeout=0 Error=0[0m
+[0;32mI (80911) CAN_RX_STAT: [80193 ms] RX=8094 Invalid=0 Error=0[0m
+[0;32mI (80923) CAN_TX_STAT: [80205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (80931) CAN_TX_STAT: [80213 ms] ConfigTxReject=0[0m
+[0;32mI (80936) CAN_RECOVERY: [80217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (80943) CAN_BUFFER: [80225 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (80948) CAN_CTRL: [80230 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (80953) CAN_CTRL: [80235 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (80960) DATA_STAT: [80242 ms] RX=8098 Valid=8018 Invalid=0 Duplicate=0[0m
+[0;32mI (80966) DATA_STAT: [80248 ms] HB=80 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (80974) DATA_SEQ: [80256 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (80980) DATA_NODE: [80262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (80988) OFFLINE: [80270 ms] Write=8021 ACK=8011 Count=10 Peak=14 Dropped=0 NextID=8022 R=3915 W=3925 Check=OK[0m
+[0;32mI (80998) MOCK_UI: [80279 ms] Read=802 Timeout=0 Seq=55742 Value=2048 Uptime=1212794ms RxTime=80271ms[0m
+[0;32mI (80998) SYS_HEAP: [80280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (81014) SYS_HEAP: [80296 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (81022) SYS_STACK: [80303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (81028) SYS_STACK: [80310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (81035) SYS_CPU: [80317 ms] Core0=9.6% Core1=12.0% Avg=10.8%[0m
+[0;32mI (81799) TASK: [81081 ms] Task=CanRxTask Core=1 Priority=12[0m
+[0;32mI (81877) TASK: [81158 ms] Task=DataTask Core=0 Priority=10[0m
+[0;32mI (81907) TASK: [81188 ms] Task=MonitorTask Core=0 Priority=3[0m
+[0;32mI (81907) MONITOR: [81189 ms] Read=82 Timeout=0 Seq=55833 Value=2048 Uptime=1213704ms RxTime=81181ms Age=8ms[0m
+[0;32mI (81909) UPLOAD: [81190 ms] Batch=811 Sent=8111 Removed=8111 Timeout=0 Error=0[0m
+[0;32mI (81911) CAN_RX_STAT: [81193 ms] RX=8195 Invalid=0 Error=0[0m
+[0;32mI (81923) CAN_TX_STAT: [81205 ms] Submit=0 Busy=0 Timeout=0 Invalid=0 Unavailable=0 Other=0[0m
+[0;32mI (81931) CAN_TX_STAT: [81213 ms] ConfigTxReject=0[0m
+[0;32mI (81936) CAN_RECOVERY: [81217 ms] BusOff=0 Request=0 Success=0 Fail=0 Timeout=0[0m
+[0;32mI (81943) CAN_BUFFER: [81225 ms] RX_Reject=0 TX_Reject=0[0m
+[0;32mI (81948) CAN_CTRL: [81230 ms] State=RUNNING TEC=0 REC=0[0m
+[0;32mI (81953) CAN_CTRL: [81235 ms] TX_Failed=0 RX_Missed=0 RX_Overrun=0 BusError=0[0m
+[0;32mI (81960) DATA_STAT: [81242 ms] RX=8199 Valid=8118 Invalid=0 Duplicate=0[0m
+[0;32mI (81966) DATA_STAT: [81248 ms] HB=81 Config=0 ConfigReject=0 OtherInvalid=0 Unknown=0[0m
+[0;32mI (81974) DATA_SEQ: [81256 ms] GapEvent=0 Gap=0 DownsampleGap=0 SeqWrap=0[0m
+[0;32mI (81980) DATA_NODE: [81262 ms] SampleWrap=0 HeartbeatWrap=0 Restart=0 BaselineReset=0[0m
+[0;32mI (81988) OFFLINE: [81270 ms] Write=8121 ACK=8111 Count=10 Peak=14 Dropped=0 NextID=8122 R=4015 W=4025 Check=OK[0m
+[0;32mI (81998) MOCK_UI: [81279 ms] Read=812 Timeout=0 Seq=55842 Value=2048 Uptime=1213794ms RxTime=81271ms[0m
+[0;32mI (81998) SYS_HEAP: [81280 ms] Internal Free=319547 Min=319547 Largest=245760 B[0m
+[0;32mI (82014) SYS_HEAP: [81296 ms] PSRAM Free=8287440 Min=8287440 Largest=8257536 B[0m
+[0;32mI (82022) SYS_STACK: [81303 ms] Tasks=12 CanRx=1952 CanTx=1992 Data=1920 Config=1884 B[0m
+[0;32mI (82028) SYS_STACK: [81310 ms] MockUi=1852 MockUpload=1392 Monitor=1640 B[0m
+[0;32mI (82035) SYS_CPU: [81317 ms] Core0=11.2% Core1=12.0% Avg=11.6%[0m

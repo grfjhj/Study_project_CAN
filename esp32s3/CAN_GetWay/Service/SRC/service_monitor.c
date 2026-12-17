@@ -9,10 +9,13 @@
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "freertos/idf_additions.h"
 
 #include <inttypes.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdbool.h>
+#include <string.h>
 
 /* ==================== 任务参数 ==================== */
 
@@ -23,9 +26,22 @@
 #define MONITOR_LOG_PERIOD_MS      1000U
 #define MONITOR_LOG_BUFFER_SIZE    192U
 
+/* ==================== 系统资源监控参数 ==================== */
+
+// 最多采集的 FreeRTOS 任务数量
+#define MONITOR_MAX_TASKS          32U
+
+// CPU 使用率采用千分比计算，1000 表示 100.0%
+#define MONITOR_CPU_SCALE          1000U
+
+
 /* ==================== 模块私有变量 ==================== */
 
 static TaskHandle_t monitor_task_handle = NULL;
+
+// 任务状态采集缓冲区，避免占用 MonitorTask 栈空间
+static TaskStatus_t monitor_task_status[MONITOR_MAX_TASKS];
+
 
 static void Monitor_LogSnapshot(
     const DataSnapshot_t *snapshot,
@@ -261,6 +277,281 @@ static void Monitor_LogDataStats(void)
     );
 }
 
+//CPU 负载统计
+static void Monitor_LogCpuStats(
+    uint64_t total_time,
+    uint64_t idle0_time,
+    uint64_t idle1_time,
+    bool valid)
+{
+    // 上一次采集的运行时间
+    static uint64_t last_total_time = 0U;
+    static uint64_t last_idle0_time = 0U;
+    static uint64_t last_idle1_time = 0U;
+
+    // 是否已经建立有效统计基准
+    static bool baseline_valid = false;
+
+    /* ---------- 1. 检查本次采集结果 ---------- */
+
+    if (!valid)
+    {
+        baseline_valid = false;
+
+        Platform_LogInfo(
+            "SYS_CPU",
+            "CPU statistics unavailable"
+        );
+
+        return;
+    }
+
+    /* ---------- 2. 首次采集建立基准 ---------- */
+
+    if (!baseline_valid)
+    {
+        last_total_time = total_time;
+        last_idle0_time = idle0_time;
+        last_idle1_time = idle1_time;
+
+        baseline_valid = true;
+
+        Platform_LogInfo(
+            "SYS_CPU",
+            "CPU baseline initialized"
+        );
+
+        return;
+    }
+
+    /* ---------- 3. 计算相邻两次采集的时间差 ---------- */
+
+    uint64_t total_delta =
+        total_time - last_total_time;
+
+    uint64_t idle0_delta =
+        idle0_time - last_idle0_time;
+
+    uint64_t idle1_delta =
+        idle1_time - last_idle1_time;
+
+    /* ---------- 4. 更新下一次统计基准 ---------- */
+
+    last_total_time = total_time;
+    last_idle0_time = idle0_time;
+    last_idle1_time = idle1_time;
+
+    /* ---------- 5. 检查时间差有效性 ---------- */
+
+    if (total_delta == 0U ||
+        idle0_delta > total_delta ||
+        idle1_delta > total_delta)
+    {
+        Platform_LogInfo(
+            "SYS_CPU",
+            "Invalid CPU statistics interval"
+        );
+
+        return;
+    }
+
+    /* ---------- 6. 计算各核心 CPU 使用率 ---------- */
+
+    uint32_t core0_load = (uint32_t)(
+        ((total_delta - idle0_delta) *
+         MONITOR_CPU_SCALE) / total_delta
+    );
+
+    uint32_t core1_load = (uint32_t)(
+        ((total_delta - idle1_delta) *
+         MONITOR_CPU_SCALE) / total_delta
+    );
+
+    /* ---------- 7. 计算双核平均使用率 ---------- */
+
+    uint32_t average_load =
+        (core0_load + core1_load) / 2U;
+
+    /* ---------- 8. 输出统计结果 ---------- */
+
+    Monitor_LogFormat(
+        "SYS_CPU",
+        "Core0=%" PRIu32 ".%" PRIu32 "%% "
+        "Core1=%" PRIu32 ".%" PRIu32 "%% "
+        "Avg=%" PRIu32 ".%" PRIu32 "%%",
+        core0_load / 10U,
+        core0_load % 10U,
+        core1_load / 10U,
+        core1_load % 10U,
+        average_load / 10U,
+        average_load % 10U
+    );
+}
+
+static void Monitor_LogTaskStats(void)
+{
+    // FreeRTOS 运行时间统计时钟
+    configRUN_TIME_COUNTER_TYPE total_time = 0U;
+
+    // 两个核心的空闲任务累计运行时间
+    uint64_t idle0_time = 0U;
+    uint64_t idle1_time = 0U;
+
+    bool idle0_found = false;
+    bool idle1_found = false;
+
+    // 关键任务历史最小剩余栈空间，单位 B
+    // -1 表示本次未找到对应任务
+    int32_t can_rx_stack = -1;
+    int32_t can_tx_stack = -1;
+    int32_t data_stack = -1;
+    int32_t config_stack = -1;
+
+    int32_t mock_ui_stack = -1;
+    int32_t mock_upload_stack = -1;
+    int32_t monitor_stack = -1;
+
+    /* ---------- 1. 获取两个核心的空闲任务句柄 ---------- */
+
+    TaskHandle_t idle0_handle =
+        xTaskGetIdleTaskHandleForCore(0);
+
+    TaskHandle_t idle1_handle =
+        xTaskGetIdleTaskHandleForCore(1);
+
+    /* ---------- 2. 获取系统任务状态 ---------- */
+
+    UBaseType_t task_count = uxTaskGetSystemState(
+        monitor_task_status,
+        MONITOR_MAX_TASKS,
+        &total_time
+    );
+
+    /* ---------- 3. 检查任务状态采集结果 ---------- */
+
+    if (task_count == 0U)
+    {
+        Monitor_LogFormat(
+            "SYS_STACK",
+            "Get task state failed Tasks=%u Capacity=%u",
+            (unsigned int)uxTaskGetNumberOfTasks(),
+            (unsigned int)MONITOR_MAX_TASKS
+        );
+
+        Monitor_LogCpuStats(0U, 0U, 0U, false);
+
+        return;
+    }
+
+    /* ---------- 4. 遍历任务状态 ---------- */
+
+    for (UBaseType_t i = 0U; i < task_count; i++)
+    {
+        const TaskStatus_t *task =
+            &monitor_task_status[i];
+
+        /* 获取 Core 0 空闲任务累计运行时间 */
+
+        if (task->xHandle == idle0_handle)
+        {
+            idle0_time = task->ulRunTimeCounter;
+            idle0_found = true;
+
+            continue;
+        }
+
+        /* 获取 Core 1 空闲任务累计运行时间 */
+
+        if (task->xHandle == idle1_handle)
+        {
+            idle1_time = task->ulRunTimeCounter;
+            idle1_found = true;
+
+            continue;
+        }
+
+        /* 获取任务栈历史最小剩余空间 */
+
+        int32_t stack_free =
+            (int32_t)task->usStackHighWaterMark;
+
+        const char *task_name =
+            task->pcTaskName;
+
+        if (task_name == NULL)
+        {
+            continue;
+        }
+
+        if (strcmp(task_name, "CanRxTask") == 0)
+        {
+            can_rx_stack = stack_free;
+        }
+        else if (strcmp(task_name, "CanTxTask") == 0)
+        {
+            can_tx_stack = stack_free;
+        }
+        else if (strcmp(task_name, "DataTask") == 0)
+        {
+            data_stack = stack_free;
+        }
+        else if (strcmp(task_name, "ConfigTask") == 0)
+        {
+            config_stack = stack_free;
+        }
+        else if (strcmp(task_name, "MockUiTask") == 0)
+        {
+            mock_ui_stack = stack_free;
+        }
+        else if (strcmp(task_name, "MockUploadTask") == 0 ||
+                 strcmp(task_name, "MockUploadTest") == 0)
+        {
+            mock_upload_stack = stack_free;
+        }
+        else if (strcmp(task_name, "MonitorTask") == 0)
+        {
+            monitor_stack = stack_free;
+        }
+    }
+
+    /* ---------- 5. 输出 CAN 及数据任务栈统计 ---------- */
+
+    Monitor_LogFormat(
+        "SYS_STACK",
+        "Tasks=%u "
+        "CanRx=%" PRId32 " "
+        "CanTx=%" PRId32 " "
+        "Data=%" PRId32 " "
+        "Config=%" PRId32 " B",
+        (unsigned int)task_count,
+        can_rx_stack,
+        can_tx_stack,
+        data_stack,
+        config_stack
+    );
+
+    /* ---------- 6. 输出其他业务任务栈统计 ---------- */
+
+    Monitor_LogFormat(
+        "SYS_STACK",
+        "MockUi=%" PRId32 " "
+        "MockUpload=%" PRId32 " "
+        "Monitor=%" PRId32 " B",
+        mock_ui_stack,
+        mock_upload_stack,
+        monitor_stack
+    );
+
+    /* ---------- 7. 使用本次采集结果计算 CPU 负载 ---------- */
+
+    Monitor_LogCpuStats(
+        total_time,
+        idle0_time,
+        idle1_time,
+        idle0_found && idle1_found
+    );
+}
+
 static void MonitorTask(void *arg)
 {
     (void)arg;
@@ -343,8 +634,14 @@ static void MonitorTask(void *arg)
         // 5. 输出离线缓存统计
         Service_OfflineCache_LogStats();
 
-        // 6. 保持固定监控周期
-        vTaskDelayUntil(&last_wake_time,monitor_period);
+        // 6. 输出内部 RAM 和 PSRAM 统计
+        Service_Monitor_LogHeapStats();
+
+        // 7. 输出任务栈余量及双核 CPU 负载
+        Monitor_LogTaskStats();
+
+        // 8. 保持固定监控周期
+        vTaskDelayUntil(&last_wake_time, monitor_period);
     }
 }
 

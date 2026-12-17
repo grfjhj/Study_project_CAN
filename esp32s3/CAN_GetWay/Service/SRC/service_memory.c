@@ -122,3 +122,89 @@ void Service_Monitor_LogMemoryInfo(void)
     Service_OfflineCache_LogMemoryInfo();
 #endif
 }
+
+
+/* ==================== 运行期间堆内存统计 ==================== */
+
+void Service_Monitor_LogHeapStats(void)
+{
+    char log_buffer[DATA_MEMORY_LOG_SIZE];
+
+    int written;
+
+    /* ---------- 1. 内部 RAM 统计 ---------- */
+
+    const uint32_t internal_caps =
+        MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
+
+    size_t internal_free =
+        heap_caps_get_free_size(internal_caps);
+
+    size_t internal_min =
+        heap_caps_get_minimum_free_size(internal_caps);
+
+    size_t internal_largest =
+        heap_caps_get_largest_free_block(internal_caps);
+
+    /* ---------- 2. 外部 PSRAM 统计 ---------- */
+
+    const uint32_t psram_caps =
+        MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT;
+
+    size_t psram_free =
+        heap_caps_get_free_size(psram_caps);
+
+    size_t psram_min =
+        heap_caps_get_minimum_free_size(psram_caps);
+
+    size_t psram_largest =
+        heap_caps_get_largest_free_block(psram_caps);
+
+    /* ---------- 3. 输出内部 RAM 统计 ---------- */
+
+    written = snprintf(
+        log_buffer,
+        sizeof(log_buffer),
+        "Internal Free=%zu Min=%zu Largest=%zu B",
+        internal_free,
+        internal_min,
+        internal_largest
+    );
+
+    if (written > 0 &&
+        (size_t)written < sizeof(log_buffer))
+    {
+        Platform_LogInfo("SYS_HEAP", log_buffer);
+    }
+    else
+    {
+        Platform_LogInfo(
+            "SYS_HEAP",
+            "Internal RAM formatting failed"
+        );
+    }
+
+    /* ---------- 4. 输出外部 PSRAM 统计 ---------- */
+
+    written = snprintf(
+        log_buffer,
+        sizeof(log_buffer),
+        "PSRAM Free=%zu Min=%zu Largest=%zu B",
+        psram_free,
+        psram_min,
+        psram_largest
+    );
+
+    if (written > 0 &&
+        (size_t)written < sizeof(log_buffer))
+    {
+        Platform_LogInfo("SYS_HEAP", log_buffer);
+    }
+    else
+    {
+        Platform_LogInfo(
+            "SYS_HEAP",
+            "PSRAM formatting failed"
+        );
+    }
+}
