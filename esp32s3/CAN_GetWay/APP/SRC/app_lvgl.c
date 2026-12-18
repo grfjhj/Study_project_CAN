@@ -4,6 +4,9 @@
 #include "device_touch.h"
 #include "service_data.h"
 #include "service_monitor.h"
+#include "service_node.h"
+#include "service_config.h"
+#include "service_offline_cache.h"
 #include "platform_log.h"
 
 #include "freertos/FreeRTOS.h"
@@ -15,6 +18,8 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <inttypes.h>
+#include <string.h>
+
 
 /* ==================== 任务参数 ==================== */
 
@@ -56,10 +61,7 @@
 #define LVGL_COLOR_TEXT            0xFFFFFFU
 #define LVGL_COLOR_SECONDARY       0xA0B4C8U
 #define LVGL_COLOR_ACCENT          0x00D4AAU
-#define LVGL_COLOR_RED             0xFF0000U
-#define LVGL_COLOR_GREEN           0x00FF00U
-#define LVGL_COLOR_BLUE            0x0000FFU
-#define LVGL_COLOR_WHITE           0xFFFFFFU
+#define LVGL_COLOR_SAMPLE_VALUE    0xFFFF00U
 
 /* ==================== LVGL 刷新统计 ==================== */
 
@@ -107,15 +109,31 @@ static LvglFlushStats_t lvgl_flush_stats = {0};
 // 刷新失败后，在下一轮 LVGL 处理前重新请求绘制
 static bool lvgl_redraw_pending = false;
 
-// 动态控件及统计仅由 LvglTask 使用
-static lv_obj_t *value_label = NULL;
-static lv_obj_t *sequence_label = NULL;
-static lv_obj_t *frequency_label = NULL;
-static lv_obj_t *dynamic_block = NULL;
+// 页面控件及统计仅由 LvglTask 使用
+static lv_obj_t *value_label = NULL;    //	当前采样值标签
+static lv_obj_t *sequence_label = NULL; //	当前采样序号标签
+static lv_obj_t *source_label = NULL;   //	仪表页的当前数据源标签
+static lv_obj_t *node_label = NULL;     //	节点状态标签
+static lv_obj_t *freshness_label = NULL;    //采样数据新鲜度标签，如无样本、已过期
+static lv_obj_t *cache_label = NULL;    //	离线缓存深度标签
 
-static LvglUiStats_t lvgl_ui_stats = {0};
-static bool lvgl_update_pending = false;
-static uint8_t lvgl_color_index = 0U;
+static lv_obj_t *settings_screen = NULL;    //	参数设置页对象
+static lv_obj_t *sample_period_dropdown = NULL; //	采样周期下拉框
+static lv_obj_t *report_period_dropdown = NULL; //上报周期下拉框
+static lv_obj_t *source_dropdown = NULL;    //	数据源下拉框
+static lv_obj_t *sample_period_actual_label = NULL; //	实际生效的采样周期标签
+static lv_obj_t *report_period_actual_label = NULL; //	实际生效的上报周期标签
+static lv_obj_t *source_actual_label = NULL;        //	实际生效的数据源标签
+static lv_obj_t *sampling_state_label = NULL;   //	采集启停状态标签
+static lv_obj_t *config_feedback_label = NULL;  //配置结果标签，如等待、成功、拒绝、超时、
+static uint32_t lvgl_config_request_id = 0U;    //0 表示触屏当前没有等待中的请求
+
+static lv_obj_t *start_button = NULL;
+static lv_obj_t *stop_button = NULL;
+static lv_obj_t *query_button = NULL;   //查询实际生效参数的按钮
+
+static LvglUiStats_t lvgl_ui_stats = {0};   //	界面运行统计，如快照读取次数和绘制完成次数
+static bool lvgl_update_pending = false;    //标记本次界面更新是否还在等待绘制完成
 
 /* ==================== LVGL 触摸相关变量 ==================== */
 
@@ -162,9 +180,7 @@ static ProjectError_t Lvgl_CreateTouchCross(
 
 static ProjectError_t Lvgl_CreateTouchScreen(void);
 
-static void Lvgl_TouchButtonEvent(
-    lv_event_t *event
-);
+static void Lvgl_TouchButtonEvent(lv_event_t *event);
 
 static void Lvgl_UpdateTouchLabel(void);
 
@@ -870,79 +886,26 @@ static ProjectError_t Lvgl_CreateTouchCross(
     return PROJECT_OK;
 }
 
-//主页面和触摸测试页面的按钮事件
-static void Lvgl_TouchButtonEvent(
-    lv_event_t *event)
+// 处理页面导航按钮的短按
+static void Lvgl_TouchButtonEvent(lv_event_t *event)
 {
-     lv_event_code_t code =
-        lv_event_get_code(event);
+    lv_obj_t *target_screen = lv_event_get_user_data(event);
 
-    lv_obj_t *target_screen =
-        (lv_obj_t *)lv_event_get_user_data(event);
-
-    if (target_screen == NULL)
+    if (target_screen == NULL || target_screen == lv_screen_active())
     {
         return;
     }
 
-    bool enter_test =
-        (target_screen == lvgl_touch_screen);
+    // 上一页未完成的绘制统计到此结束
+    lvgl_update_pending = false;
+    lv_screen_load(target_screen);
 
-    switch (code)
-    {
-        case LV_EVENT_PRESSED:
-
-            Platform_LogInfo(
-                LVGL_LOG_TAG,
-                enter_test
-                    ? "TOUCH TEST pressed"
-                    : "BACK pressed"
-            );
-
-            break;
-
-        case LV_EVENT_RELEASED:
-
-            Platform_LogInfo(
-                LVGL_LOG_TAG,
-                enter_test
-                    ? "TOUCH TEST released"
-                    : "BACK released"
-            );
-
-            break;
-
-        case LV_EVENT_PRESS_LOST:
-
-            Platform_LogInfo(
-                LVGL_LOG_TAG,
-                enter_test
-                    ? "TOUCH TEST press lost"
-                    : "BACK press lost"
-            );
-
-            break;
-
-        case LV_EVENT_CLICKED:
-
-            Platform_LogInfo(
-                LVGL_LOG_TAG,
-                enter_test
-                    ? "TOUCH TEST clicked"
-                    : "BACK clicked"
-            );
-
-            /* 切换到已经创建好的目标页面 */
-            lv_screen_load(target_screen);
-
-            /* 切页后清除上一页尚未完成的更新标记 */
-            lvgl_update_pending = false;
-
-            break;
-
-        default:
-            break;
-    }
+    Platform_LogInfo(
+        LVGL_LOG_TAG,
+        target_screen == settings_screen
+            ? "Screen: settings"
+            : "Screen: dashboard"
+    );
 }
 
 //创建触摸测试及固定校准采样页面
@@ -1109,6 +1072,7 @@ static ProjectError_t Lvgl_CreateTouchScreen(void)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
+    lv_obj_remove_flag(back_button, LV_OBJ_FLAG_PRESS_LOCK);
 
     lv_obj_set_size(
         back_button,
@@ -1186,7 +1150,7 @@ static ProjectError_t Lvgl_CreateTouchScreen(void)
     if (lv_obj_add_event_cb(
             back_button,
             Lvgl_TouchButtonEvent,
-            LV_EVENT_ALL,
+            LV_EVENT_SHORT_CLICKED,
             lvgl_main_screen) == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;
@@ -1200,205 +1164,614 @@ static ProjectError_t Lvgl_CreateTouchScreen(void)
     return PROJECT_OK;
 }
 
-/* ==================== 创建 LVGL 测试界面 ==================== */
-
-static ProjectError_t Lvgl_CreateWidgets(void)
+/* ==================== 创建正式页面 ==================== */
+static void Lvgl_StyleScreen(lv_obj_t *screen)
 {
-    lv_obj_t *screen = lv_screen_active();
-
-    /* 保存当前主页面 */
-    lvgl_main_screen = screen;
-
-    /* 提前创建触摸测试页面，供按钮事件使用 */
-    ProjectError_t ret = Lvgl_CreateTouchScreen();
-
-    if (ret != PROJECT_OK)
-    {
-        Platform_LogInfo(
-            LVGL_LOG_TAG,
-            "Touch screen creation failed"
-        );
-
-        return ret;
-    }
-
-    if (screen == NULL)
-    {
-        return PROJECT_ERR_UNAVAILABLE;
-    }
-
     lv_obj_set_style_bg_color(screen, lv_color_hex(LVGL_COLOR_BG), 0);
     lv_obj_set_style_bg_opa(screen, LV_OPA_COVER, 0);
     lv_obj_set_style_text_color(screen, lv_color_hex(LVGL_COLOR_TEXT), 0);
+    lv_obj_set_style_border_width(screen, 0, 0);
     lv_obj_set_style_pad_all(screen, 0, 0);
     lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
+}
 
-    /* ---------- 1. 标题和采样面板 ---------- */
+static lv_obj_t *Lvgl_CreateLabel(
+    lv_obj_t *parent,
+    const char *text,
+    int32_t x,
+    int32_t y,
+    int32_t width)
+{
+    lv_obj_t *label = lv_label_create(parent);
+    if (label == NULL)
+    {
+        return NULL;
+    }
 
-    lv_obj_t *title = lv_label_create(screen);
-    lv_obj_t *day_label = lv_label_create(screen);
-    lv_obj_t *value_panel = lv_obj_create(screen);
+    lv_obj_set_pos(label, x, y);
+    lv_obj_set_width(label, width);
+    lv_label_set_text(label, text);
 
-    if (title == NULL || day_label == NULL || value_panel == NULL)
+    return label;
+}
+
+static lv_obj_t *Lvgl_CreateButton(
+    lv_obj_t *parent,
+    const char *text,
+    int32_t x,
+    int32_t y,
+    int32_t width)
+{
+    lv_obj_t *button = lv_button_create(parent);
+    if (button == NULL)
+    {
+        return NULL;
+    }
+
+    lv_obj_set_pos(button, x, y);
+    lv_obj_set_size(button, width, 32);
+    lv_obj_remove_flag(button, LV_OBJ_FLAG_PRESS_LOCK);
+    lv_obj_set_style_radius(button, 6, 0);
+    lv_obj_set_style_pad_all(button, 0, 0);
+    lv_obj_set_style_shadow_width(button, 0, 0);
+    lv_obj_set_style_bg_opa(button, LV_OPA_COVER, 0);
+    lv_obj_set_style_bg_color(button, lv_color_hex(LVGL_COLOR_ACCENT), 0);
+    lv_obj_set_style_bg_color(button, lv_color_hex(0x008C73U), LV_STATE_PRESSED);
+    lv_obj_set_style_bg_color(button, lv_color_hex(LVGL_COLOR_PANEL), LV_STATE_DISABLED);
+    lv_obj_set_style_text_color(button, lv_color_hex(LVGL_COLOR_BG), 0);
+    lv_obj_set_style_text_color(button, lv_color_hex(LVGL_COLOR_SECONDARY), LV_STATE_DISABLED);
+
+    lv_obj_t *label = lv_label_create(button);
+    if (label == NULL)
+    {
+        lv_obj_delete(button);
+        return NULL;
+    }
+
+    lv_label_set_text(label, text);
+    lv_obj_center(label);
+
+    return button;
+}
+
+static ProjectError_t Lvgl_CreateDashboard(lv_obj_t *screen)
+{
+    Lvgl_StyleScreen(screen);
+
+    lv_obj_t *title = Lvgl_CreateLabel(screen, "Live Dashboard", 12, 16, 178);
+    lv_obj_t *settings_button = Lvgl_CreateButton(screen, "Settings", 212, 8, 96);
+    lv_obj_t *sample_panel = lv_obj_create(screen);
+
+    if (title == NULL || settings_button == NULL || sample_panel == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    lv_label_set_text(title, "CAN GATEWAY");
-    lv_obj_set_pos(title, 16, 12);
     lv_obj_set_style_text_color(title, lv_color_hex(LVGL_COLOR_ACCENT), 0);
 
-    lv_label_set_text(day_label, "DAY 14");
-    lv_obj_align(day_label, LV_ALIGN_TOP_RIGHT, -16, 12);
+    lv_obj_set_pos(sample_panel, 12, 48);
+    lv_obj_set_size(sample_panel, 296, 64);
+    lv_obj_set_style_bg_color(sample_panel, lv_color_hex(LVGL_COLOR_PANEL), 0);
+    lv_obj_set_style_bg_opa(sample_panel, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(sample_panel, 0, 0);
+    lv_obj_set_style_pad_all(sample_panel, 0, 0);
+    lv_obj_set_style_radius(sample_panel, 6, 0);
+    lv_obj_remove_flag(sample_panel, LV_OBJ_FLAG_SCROLLABLE);
 
-    lv_obj_set_pos(value_panel, 16, 38);
-    lv_obj_set_size(value_panel, 288, 70);
-    lv_obj_set_style_bg_color(value_panel, lv_color_hex(LVGL_COLOR_PANEL), 0);
-    lv_obj_set_style_bg_opa(value_panel, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_width(value_panel, 0, 0);
-    lv_obj_set_style_radius(value_panel, 6, 0);
-    lv_obj_set_style_pad_all(value_panel, 0, 0);
-    lv_obj_remove_flag(value_panel, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_t *sample_title =
+        Lvgl_CreateLabel(sample_panel, "Sample value", 10, 8, 136);
 
-    /* ---------- 2. 采样值、序号和完成频率 ---------- */
+    value_label = Lvgl_CreateLabel(sample_panel, "--", 10, 34, 136);
 
-    lv_obj_t *value_title = lv_label_create(value_panel);
-    value_label = lv_label_create(value_panel);
-    sequence_label = lv_label_create(screen);
-    frequency_label = lv_label_create(screen);
+    lv_obj_t *range_label =
+        Lvgl_CreateLabel(sample_panel, "Range: 0-4095", 156, 8, 134);
 
-    if (value_title == NULL || value_label == NULL ||
-        sequence_label == NULL || frequency_label == NULL)
+    sequence_label =
+        Lvgl_CreateLabel(sample_panel, "SEQ: --", 156, 34, 134);
+
+    source_label = Lvgl_CreateLabel(screen, "Source: --", 12, 122, 296);
+    node_label = Lvgl_CreateLabel(screen, "Node: unknown", 12, 142, 296);
+    freshness_label = Lvgl_CreateLabel(screen, "Data: no sample", 12, 162, 296);
+    cache_label = Lvgl_CreateLabel(screen, "Cache: --", 12, 182, 296);
+
+    lv_obj_t *network_label =
+        Lvgl_CreateLabel(screen, "Network: N/A  IP: --", 12, 208, 196);
+
+    lv_obj_t *ota_label =
+        Lvgl_CreateLabel(screen, "OTA: N/A", 220, 208, 88);
+
+    if (sample_title == NULL || value_label == NULL || range_label == NULL ||
+        sequence_label == NULL || source_label == NULL || node_label == NULL ||
+        freshness_label == NULL || cache_label == NULL ||
+        network_label == NULL || ota_label == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    lv_label_set_text(value_title, "SAMPLE VALUE");
-    lv_obj_set_style_text_color(value_title, lv_color_hex(LVGL_COLOR_SECONDARY), 0);
-    lv_obj_align(value_title, LV_ALIGN_TOP_MID, 0, 8);
+    lv_color_t sample_text_color = lv_color_hex(LVGL_COLOR_TEXT);
+    lv_obj_set_style_text_color(sample_title, sample_text_color, 0);
+    lv_obj_set_style_text_color(range_label, sample_text_color, 0);
+    lv_obj_set_style_text_color(sequence_label, sample_text_color, 0);
+    lv_obj_set_style_text_color(value_label, lv_color_hex(LVGL_COLOR_SAMPLE_VALUE), 0);
 
-    lv_label_set_text(value_label, "--");
-    lv_obj_set_width(value_label, 180);
-    lv_obj_set_style_text_align(value_label, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_set_style_text_color(value_label, lv_color_hex(LVGL_COLOR_ACCENT), 0);
-    lv_obj_align(value_label, LV_ALIGN_TOP_MID, 0, 38);
-
-    lv_label_set_text(sequence_label, "SEQ: --");
-    lv_obj_set_width(sequence_label, 150);
-    lv_obj_set_pos(sequence_label, 16, 117);
-
-    lv_label_set_text(frequency_label, "0.0 Hz");
-    lv_obj_set_width(frequency_label, 125);
-    lv_obj_set_style_text_align(frequency_label, LV_TEXT_ALIGN_RIGHT, 0);
-    lv_obj_set_style_text_color(frequency_label, lv_color_hex(LVGL_COLOR_ACCENT), 0);
-    lv_obj_set_pos(frequency_label, 179, 117);
-
-    /* ---------- 3. RGB 固定色块 ---------- */
-
-    static const uint32_t colors[] =
+    if (lv_obj_add_event_cb(
+            settings_button,
+            Lvgl_TouchButtonEvent,
+            LV_EVENT_SHORT_CLICKED,
+            settings_screen) == NULL)
     {
-        LVGL_COLOR_RED, LVGL_COLOR_GREEN, LVGL_COLOR_BLUE
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    return PROJECT_OK;
+}
+
+static const char *Lvgl_ConfigParameterName(uint8_t parameter)
+{
+    switch (parameter & CAN_CONFIG_PARAM_MASK)
+    {
+        case CAN_CONFIG_PARAM_SAMPLE_PERIOD:
+            return "Sample";
+
+        case CAN_CONFIG_PARAM_REPORT_PERIOD:
+            return "Report";
+
+        case CAN_CONFIG_PARAM_SOURCE:
+            return "Source";
+
+        case CAN_CONFIG_PARAM_ENABLED:
+            return "Sampling";
+
+        default:
+            return "Request";
+    }
+}
+
+static void Lvgl_ShowConfigStatus(uint8_t parameter, const char *status)
+{
+    const char *operation = Lvgl_ConfigParameterName(parameter);
+
+    if ((parameter & CAN_CONFIG_QUERY_FLAG) != 0U)
+    {
+        lv_label_set_text_fmt(config_feedback_label, "Query %s: %s",
+                              operation, status);
+    }
+    else
+    {
+        lv_label_set_text_fmt(config_feedback_label, "Config %s: %s",
+                              operation, status);
+    }
+}
+
+static void Lvgl_SubmitConfig(uint8_t parameter, uint16_t value)
+{
+    if (lvgl_config_request_id != 0U)
+    {
+        Lvgl_ShowConfigStatus(parameter, "BUSY");
+        return;
+    }
+
+    ConfigRequest_t request = {
+        .node_id = CAN_ID_F103_NODE,
+        .parameter_id = parameter,
+        .value = value
     };
 
-    for (uint32_t i = 0U; i < 3U; i++)
-    {
-        lv_obj_t *block = lv_obj_create(screen);
+    ProjectError_t ret = Service_Config_SubmitTracked(
+        &request,
+        CONFIG_SOURCE_TOUCH,
+        &lvgl_config_request_id
+    );
 
-        if (block == NULL)
+    switch (ret)
+    {
+        case PROJECT_OK:
+            Lvgl_ShowConfigStatus(parameter, "Waiting");
+            break;
+
+        case PROJECT_ERR_BUSY:
+            Lvgl_ShowConfigStatus(parameter, "BUSY");
+            break;
+
+        default:
+            Lvgl_ShowConfigStatus(parameter, "Unavailable");
+            break;
+    }
+}
+
+static void Lvgl_ConfigDropdownEvent(lv_event_t *event)
+{
+    static const uint16_t sample_periods[] = {10U, 20U, 50U, 100U};
+    static const uint16_t report_periods[] = {10U, 20U, 50U, 100U, 500U};
+    static const uint16_t sources[] = {
+        CAN_CONFIG_SOURCE_TRIANGLE,
+        CAN_CONFIG_SOURCE_CONSTANT,
+        CAN_CONFIG_SOURCE_STEP,
+        CAN_CONFIG_SOURCE_NOISE
+    };
+     lv_obj_t *dropdown = lv_event_get_target_obj(event);
+    uint32_t selected = lv_dropdown_get_selected(dropdown);
+
+    if (selected == 0U)
+    {
+        return;
+    }
+
+    // 恢复 Choose，便于重试时再次选择同一项。
+    lv_dropdown_set_selected(dropdown, 0U);
+    size_t index = selected - 1U;
+
+    if (dropdown == sample_period_dropdown &&
+        index < sizeof(sample_periods) / sizeof(sample_periods[0]))
+    {
+        Lvgl_SubmitConfig(CAN_CONFIG_PARAM_SAMPLE_PERIOD, sample_periods[index]);
+    }
+    else if (dropdown == report_period_dropdown &&
+             index < sizeof(report_periods) / sizeof(report_periods[0]))
+    {
+        Lvgl_SubmitConfig(CAN_CONFIG_PARAM_REPORT_PERIOD, report_periods[index]);
+    }
+    else if (dropdown == source_dropdown &&
+             index < sizeof(sources) / sizeof(sources[0]))
+    {
+        Lvgl_SubmitConfig(CAN_CONFIG_PARAM_SOURCE, sources[index]);
+    }
+}
+
+static void Lvgl_ConfigButtonEvent(lv_event_t *event)
+{
+    lv_obj_t *button = lv_event_get_target_obj(event);
+
+    if (button == start_button)
+    {
+        Lvgl_SubmitConfig(CAN_CONFIG_PARAM_ENABLED, 1U);
+    }
+    else if (button == stop_button)
+    {
+        Lvgl_SubmitConfig(CAN_CONFIG_PARAM_ENABLED, 0U);
+    }
+    else if (button == query_button)
+    {
+        Lvgl_SubmitConfig(CAN_CONFIG_QUERY_SAMPLE_PERIOD, 0U);
+    }
+}
+
+static void Lvgl_UpdateConfigResult(void)
+{
+    if (lvgl_config_request_id == 0U)
+    {
+        return;
+    }
+
+    ConfigSnapshot_t snapshot = {0};
+    if (Service_Config_GetSnapshot(&snapshot) != PROJECT_OK)
+    {
+        return;
+    }
+
+    const ConfigResult_t *result = &snapshot.last_touch_result;
+    if (!result->valid || result->request_id != lvgl_config_request_id)
+    {
+        return;
+    }
+
+    lvgl_config_request_id = 0U;
+
+    if (result->state == CONFIG_STATE_SUCCESS)
+    {
+        if (result->parameter_id >= CAN_CONFIG_QUERY_SAMPLE_PERIOD &&
+            result->parameter_id < CAN_CONFIG_QUERY_ENABLED)
+        {
+            // 四个查询编号连续，本项成功后再提交下一项。
+            Lvgl_SubmitConfig((uint8_t)(result->parameter_id + 1U), 0U);
+        }
+        else if (result->parameter_id == CAN_CONFIG_QUERY_ENABLED)
+        {
+            lv_label_set_text(config_feedback_label, "Query: Success");
+        }
+        else
+        {
+            Lvgl_ShowConfigStatus(result->parameter_id, "Success");
+        }
+
+        return;
+    }
+    const char *status = "Failed";
+
+    if (result->state == CONFIG_STATE_TIMEOUT)
+    {
+        status = "Timeout";
+    }
+    else if (result->response_valid &&
+             result->result_code != CAN_CONFIG_RESULT_OK)
+    {
+        status = "Rejected";
+    }
+    else if (result->error_code == PROJECT_ERR_BUSY)
+    {
+        status = "BUSY";
+    }
+
+    Lvgl_ShowConfigStatus(result->parameter_id, status);
+
+}
+
+static ProjectError_t Lvgl_CreateSettingsScreen(lv_obj_t *screen)
+{
+    Lvgl_StyleScreen(screen);
+
+    lv_obj_t *title = Lvgl_CreateLabel(screen, "Settings", 12, 16, 100);
+    lv_obj_t *back_button = Lvgl_CreateButton(screen, "Back", 228, 8, 80);
+
+    if (title == NULL || back_button == NULL ||
+        Lvgl_CreateLabel(screen, "Select", 112, 42, 112) == NULL ||
+        Lvgl_CreateLabel(screen, "Actual", 232, 42, 76) == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
+
+    lv_obj_set_style_text_color(title, lv_color_hex(LVGL_COLOR_ACCENT), 0);
+
+    static const struct
+    {
+        const char *name;
+        const char *options;
+        int32_t y;
+        lv_obj_t **dropdown;
+        lv_obj_t **actual_label;
+    } rows[] =
+    {
+        {
+            "Sample (ms)", "Choose\n10\n20\n50\n100", 60,
+            &sample_period_dropdown, &sample_period_actual_label
+        },
+        {
+            "Report (ms)", "Choose\n10\n20\n50\n100\n500", 94,
+            &report_period_dropdown, &report_period_actual_label
+        },
+        {
+            "Data source", "Choose\nTriangle\nConstant\nStep\nPR Noise", 128,
+            &source_dropdown, &source_actual_label
+        }
+    };
+
+    for (size_t i = 0U; i < sizeof(rows) / sizeof(rows[0]); ++i)
+    {
+        lv_obj_t *name_label =
+            Lvgl_CreateLabel(screen, rows[i].name, 12, rows[i].y + 7, 96);
+
+        lv_obj_t *dropdown = lv_dropdown_create(screen);
+
+        lv_obj_t *actual =
+            Lvgl_CreateLabel(screen, "--", 232, rows[i].y + 7, 76);
+
+        if (name_label == NULL || dropdown == NULL || actual == NULL)
         {
             return PROJECT_ERR_UNAVAILABLE;
         }
 
-        lv_obj_set_pos(block, 16 + (int32_t)i * 98, 144);
-        lv_obj_set_size(block, 92, 30);
-        lv_obj_set_style_bg_color(block, lv_color_hex(colors[i]), 0);
-        lv_obj_set_style_bg_opa(block, LV_OPA_COVER, 0);
-        lv_obj_set_style_border_width(block, 0, 0);
-        lv_obj_set_style_radius(block, 0, 0);
-        lv_obj_set_style_pad_all(block, 0, 0);
-        lv_obj_remove_flag(block, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_set_pos(dropdown, 112, rows[i].y);
+        lv_obj_set_size(dropdown, 112, 30);
+        lv_obj_set_style_pad_left(dropdown, 6, 0);
+        lv_obj_set_style_pad_right(dropdown, 6, 0);
+        lv_obj_set_style_pad_top(dropdown, 5, 0);
+        lv_obj_set_style_pad_bottom(dropdown, 5, 0);
+        lv_dropdown_set_options_static(dropdown, rows[i].options);
+
+        *rows[i].dropdown = dropdown;
+        *rows[i].actual_label = actual;
     }
 
-    /* ---------- 4. 测试按钮及动态色块 ---------- */
+    lv_obj_t *adc_label =
+        Lvgl_CreateLabel(screen, "ADC: disabled", 12, 163, 136);
 
-    lv_obj_t *button = lv_button_create(screen);
-    dynamic_block = lv_obj_create(screen);
+    sampling_state_label =
+        Lvgl_CreateLabel(screen, "Sampling: --", 166, 163, 142);
 
-    if (button == NULL || dynamic_block == NULL)
+    start_button = Lvgl_CreateButton(screen, "Start", 12, 183, 92);
+    stop_button = Lvgl_CreateButton(screen, "Stop", 114, 183, 92);
+    query_button = Lvgl_CreateButton(screen, "Query", 216, 183, 92);
+
+    config_feedback_label =
+        Lvgl_CreateLabel(screen, "Config: --", 12, 219, 296);
+
+    if (adc_label == NULL || sampling_state_label == NULL ||
+        start_button == NULL || stop_button == NULL ||
+        query_button == NULL || config_feedback_label == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    lv_obj_set_pos(button, 16, 188);
-    lv_obj_set_size(button, 140, 36);
-    lv_obj_set_style_bg_color(button, lv_color_hex(LVGL_COLOR_ACCENT), 0);
-    lv_obj_set_style_bg_opa(button, LV_OPA_COVER, 0);
-    lv_obj_set_style_radius(button, 6, 0);
-    lv_obj_set_style_shadow_width(button, 0, 0);
-    lv_obj_set_style_pad_all(button, 0, 0);
+    lv_obj_set_style_text_color(adc_label, lv_color_hex(LVGL_COLOR_SECONDARY), 0);
 
-    /* 按下时改变按钮背景颜色 */
-    lv_obj_set_style_bg_color(
-        button,
-        lv_color_hex(0x008C73U),
-        LV_STATE_PRESSED
-    );
+        if (lv_obj_add_event_cb(
+            sample_period_dropdown, Lvgl_ConfigDropdownEvent,
+            LV_EVENT_VALUE_CHANGED, NULL) == NULL ||
+        lv_obj_add_event_cb(
+            report_period_dropdown, Lvgl_ConfigDropdownEvent,
+            LV_EVENT_VALUE_CHANGED, NULL) == NULL ||
+        lv_obj_add_event_cb(
+            source_dropdown, Lvgl_ConfigDropdownEvent,
+            LV_EVENT_VALUE_CHANGED, NULL) == NULL ||
+        lv_obj_add_event_cb(
+            start_button, Lvgl_ConfigButtonEvent,
+            LV_EVENT_SHORT_CLICKED, NULL) == NULL ||
+        lv_obj_add_event_cb(
+            stop_button, Lvgl_ConfigButtonEvent,
+            LV_EVENT_SHORT_CLICKED, NULL) == NULL ||
+        lv_obj_add_event_cb(
+            query_button, Lvgl_ConfigButtonEvent,
+            LV_EVENT_SHORT_CLICKED, NULL) == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
 
-    /* 注册触摸测试页面切换事件 */
     if (lv_obj_add_event_cb(
-            button,
+            back_button,
             Lvgl_TouchButtonEvent,
-            LV_EVENT_ALL,
-            lvgl_touch_screen) == NULL)
+            LV_EVENT_SHORT_CLICKED,
+            lvgl_main_screen) == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    lv_obj_t *button_label = lv_label_create(button);
-    if (button_label == NULL)
+    return PROJECT_OK;
+}
+
+static ProjectError_t Lvgl_CreateWidgets(void)
+{
+    lvgl_main_screen = lv_screen_active();
+    if (lvgl_main_screen == NULL)
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    lv_label_set_text(button_label, "TOUCH TEST");
-    lv_obj_set_style_text_color(button_label, lv_color_hex(LVGL_COLOR_BG), 0);
-    lv_obj_center(button_label);
+    settings_screen = lv_obj_create(NULL);
+    if (settings_screen == NULL)
+    {
+        return PROJECT_ERR_UNAVAILABLE;
+    }
 
-    lv_obj_set_pos(dynamic_block, 164, 188);
-    lv_obj_set_size(dynamic_block, 140, 36);
-    lv_obj_set_style_bg_color(dynamic_block, lv_color_hex(LVGL_COLOR_WHITE), 0);
-    lv_obj_set_style_bg_opa(dynamic_block, LV_OPA_COVER, 0);
-    lv_obj_set_style_border_width(dynamic_block, 0, 0);
-    lv_obj_set_style_radius(dynamic_block, 0, 0);
-    lv_obj_set_style_pad_all(dynamic_block, 0, 0);
-    lv_obj_remove_flag(dynamic_block, LV_OBJ_FLAG_SCROLLABLE);
+    ProjectError_t ret = Lvgl_CreateDashboard(lvgl_main_screen);
+    if (ret != PROJECT_OK)
+    {
+        return ret;
+    }
 
-    Platform_LogInfo(LVGL_LOG_TAG, "LVGL widgets created successfully");
+    ret = Lvgl_CreateSettingsScreen(settings_screen);
+    if (ret != PROJECT_OK)
+    {
+        return ret;
+    }
+
+    if (!lvgl_touch_calibrated)
+    {
+        return Lvgl_CreateTouchScreen();
+    }
+
     return PROJECT_OK;
 }
 
 /* ==================== 更新 LVGL 界面数据 ==================== */
+static void Lvgl_SetDashboardLabel(lv_obj_t *label, const char *text)
+{
+    if (strcmp(lv_label_get_text(label), text) != 0)
+    {
+        lv_label_set_text(label, text);
+        lvgl_update_pending = true;
+    }
+}
+
+static const char *Lvgl_GetSourceName(uint8_t source)
+{
+    switch (source)
+    {
+        case CAN_CONFIG_SOURCE_TRIANGLE:
+            return "Triangle";
+
+        case CAN_CONFIG_SOURCE_CONSTANT:
+            return "Constant";
+
+        case CAN_CONFIG_SOURCE_STEP:
+            return "Step";
+
+        case CAN_CONFIG_SOURCE_NOISE:
+            return "PR Noise";
+
+        case CAN_CONFIG_SOURCE_ADC:
+            return "ADC";
+
+        default:
+            return "--";
+    }
+}
+
+static void Lvgl_UpdateSettings(void)
+{
+    static bool displayed = false;
+    static uint32_t displayed_version = 0U;
+
+    ConfigConfirmed_t config = {0};
+
+    if (Service_Config_GetConfirmed(&config) != PROJECT_OK)
+    {
+        // 本轮未取得快照，下个周期重读。
+        return;
+    }
+    if (displayed && displayed_version == config.version)
+    {
+        return;
+    }
+
+    char sample_period[16] = "--";
+    char report_period[16] = "--";
+
+     if (config.sample_period_confirmed)
+    {
+        snprintf(sample_period, sizeof(sample_period), "%u ms",
+                 (unsigned int)config.sample_period_ms);
+    }
+
+    if (config.report_period_confirmed)
+    {
+        snprintf(report_period, sizeof(report_period), "%u ms",
+                 (unsigned int)config.report_period_ms);
+    }
+    const char *source = config.data_source_confirmed
+        ? Lvgl_GetSourceName(config.data_source)
+        : "--";
+
+    const char *sampling = "Sampling: --";
+    if (config.sampling_enabled_confirmed)
+    {
+        sampling = config.sampling_enabled
+            ? "Sampling: running"
+            : "Sampling: stopped";
+    }
+
+    lv_label_set_text(sample_period_actual_label, sample_period);
+    lv_label_set_text(report_period_actual_label, report_period);
+    lv_label_set_text(source_actual_label, source);
+    lv_label_set_text(sampling_state_label, sampling);
+
+    displayed_version = config.version;
+    displayed = true;
+}
 
 static void Lvgl_UpdateWidgets(void)
 {
-    DataSnapshot_t snapshot = {0};
-    ProjectError_t ret = Service_Data_GetSnapshot(&snapshot);
+    DataSnapshot_t sample = {0};
+    NodeSnapshot_t node = {0};
+    ConfigConfirmed_t config = {0};
+    OfflineCacheStats_t cache = {0};
 
-    // 读取接口已释放快照锁，后续仅访问局部副本
-    switch (ret)
+    ProjectError_t sample_ret = Service_Data_GetSnapshot(&sample);
+    ProjectError_t node_ret = Service_Node_GetSnapshot(&node);
+    ProjectError_t config_ret = Service_Config_GetConfirmed(&config);
+    ProjectError_t cache_ret = Service_OfflineCache_GetStats(&cache);
+
+    char text[48];
+    lvgl_ui_stats.update_count++;
+
+    // 采样快照保存最近一次收到的值，包括离线前的历史样本。
+    switch (sample_ret)
     {
         case PROJECT_OK:
             lvgl_ui_stats.read_count++;
-            lv_label_set_text_fmt(value_label, "%u",
-                                  (unsigned int)snapshot.record.sample.value);
-            lv_label_set_text_fmt(sequence_label, "SEQ: %05u",
-                                  (unsigned int)snapshot.record.sample.sequence);
+
+            snprintf(text, sizeof(text), "%u",
+                     (unsigned int)sample.record.sample.value);
+            Lvgl_SetDashboardLabel(value_label, text);
+
+            snprintf(text, sizeof(text), "SEQ: %05u",
+                     (unsigned int)sample.record.sample.sequence);
+            Lvgl_SetDashboardLabel(sequence_label, text);
             break;
 
         case PROJECT_ERR_NO_DATA:
             lvgl_ui_stats.no_data_count++;
-            lv_label_set_text(value_label, "--");
-            lv_label_set_text(sequence_label, "SEQ: --");
+            Lvgl_SetDashboardLabel(value_label, "--");
+            Lvgl_SetDashboardLabel(sequence_label, "SEQ: --");
             break;
 
         case PROJECT_ERR_TIMEOUT:
@@ -1410,27 +1783,62 @@ static void Lvgl_UpdateWidgets(void)
             break;
     }
 
-    // 采样值不变时也持续产生局部刷新
-    static const uint32_t dynamic_colors[] =
+    if (node_ret == PROJECT_OK)
     {
-        LVGL_COLOR_RED, LVGL_COLOR_GREEN, LVGL_COLOR_BLUE, LVGL_COLOR_WHITE
-    };
-
-    lv_obj_set_style_bg_color(
-        dynamic_block,
-        lv_color_hex(dynamic_colors[lvgl_color_index]),
-        0
-    );
-
-    lvgl_color_index++;
-    if (lvgl_color_index >= sizeof(dynamic_colors) / sizeof(dynamic_colors[0]))
-    {
-        lvgl_color_index = 0U;
+        snprintf(text, sizeof(text), "Node: %s",
+                 Service_Node_StateToString(node.state));
+        Lvgl_SetDashboardLabel(node_label, text);
     }
 
-    lvgl_ui_stats.update_count++;
-    lvgl_update_pending = true;
+    if (sample_ret == PROJECT_ERR_NO_DATA)
+    {
+        Lvgl_SetDashboardLabel(freshness_label, "Data: no sample");
+    }
+    else if (node_ret == PROJECT_OK &&
+             (sample_ret == PROJECT_OK ||
+              strcmp(lv_label_get_text(value_label), "--") != 0))
+    {
+        if (node.state == NODE_STATE_OFFLINE || node.data_stale)
+        {
+            Lvgl_SetDashboardLabel(freshness_label, "Data: stale");
+        }
+        else if (sample_ret == PROJECT_OK)
+        {
+            // 两个快照独立读取，只有接收时间一致时才标为新鲜。
+            const char *data_text =
+                node.sample_valid &&
+                sample.record.rx_time_ms == node.last_sample_ms
+                    ? "Data: fresh"
+                    : "Data: checking";
+
+            Lvgl_SetDashboardLabel(freshness_label, data_text);
+        }
+    }
+
+    if (node_ret == PROJECT_OK &&
+        (node.state == NODE_STATE_OFFLINE ||
+         node.state == NODE_STATE_RECOVERING))
+    {
+        Lvgl_SetDashboardLabel(source_label, "Source: --");
+    }
+    else if (config_ret == PROJECT_OK)
+    {
+        const char *source_name = config.data_source_confirmed
+            ? Lvgl_GetSourceName(config.data_source)
+            : "--";
+
+        snprintf(text, sizeof(text), "Source: %s", source_name);
+        Lvgl_SetDashboardLabel(source_label, text);
+    }
+
+    if (cache_ret == PROJECT_OK)
+    {
+        snprintf(text, sizeof(text), "Cache: %zu / %u",
+                 cache.count, (unsigned int)OFFLINE_CACHE_CAPACITY);
+        Lvgl_SetDashboardLabel(cache_label, text);
+    }
 }
+
 
 //更新触摸测试页面的坐标显示
 static void Lvgl_UpdateTouchLabel(void)
@@ -1529,11 +1937,6 @@ static void Lvgl_LogStats(void)
     lvgl_ui_stats.last_flush_count = lvgl_flush_stats.flush_count;
     lvgl_ui_stats.last_stats_ms = now_ms;
 
-    lv_label_set_text_fmt(
-        frequency_label, "%u.%u Hz",
-        (unsigned int)(completed_hz_x10 / 10U),
-        (unsigned int)(completed_hz_x10 % 10U)
-    );
 
     int written = snprintf(
         log_buffer, sizeof(log_buffer),
@@ -1669,7 +2072,7 @@ static void LvglTask(void *arg)
         return;
     }
 
-    /* ---------- 4. 创建主页面及触摸测试页面 ---------- */
+    /* ---------- 4. 创建正式页面，未校准时创建诊断页面 ---------- */
 
     ret = Lvgl_CreateWidgets();
 
@@ -1739,9 +2142,17 @@ static void LvglTask(void *arg)
             next_update_ms +=
                 elapsed_periods * LVGL_UPDATE_PERIOD_MS;
 
-            if (lv_screen_active() == lvgl_main_screen)
+            Lvgl_UpdateConfigResult();
+
+            lv_obj_t *active_screen = lv_screen_active();
+
+            if (active_screen == lvgl_main_screen)
             {
                 Lvgl_UpdateWidgets();
+            }
+            else if (active_screen == settings_screen)
+            {
+                Lvgl_UpdateSettings();
             }
         }
 

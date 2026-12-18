@@ -38,6 +38,15 @@ typedef enum
 
 } ConfigState_t;
 
+typedef enum
+{
+    CONFIG_SOURCE_LEGACY = 0,    // 现有调用入口，包括历史测试
+    CONFIG_SOURCE_TOUCH,
+    CONFIG_SOURCE_HOST,         // 后续上位机共用
+    CONFIG_SOURCE_NODE_RECOVERY,
+    CONFIG_SOURCE_NVS_RESTORE
+} ConfigSource_t;
+
 typedef struct
 {
     uint8_t node_id;                // 目标节点号
@@ -45,6 +54,10 @@ typedef struct
     uint8_t parameter_id;           // 配置参数编号
 
     uint16_t value;                 // 目标参数值
+
+     // 由配置服务填写，调用方只需填写节点、参数和目标值。
+    ConfigSource_t source;
+    uint32_t request_id;
 
 } ConfigRequest_t;
 
@@ -78,8 +91,12 @@ typedef struct
 {
     bool valid;                     // 是否存在已完成请求
 
+    ConfigSource_t source;
+    uint32_t request_id;        // S3 本地请求 ID
+
     uint8_t node_id;                // 目标节点号
 
+    bool request_sequence_assigned; // 发送前拒绝时为 false
     uint16_t request_sequence;      // 请求序号
 
     uint8_t parameter_id;           // 配置参数编号
@@ -144,6 +161,7 @@ typedef struct
     ConfigRequest_t request;
 
     // 当前请求序号
+    bool request_sequence_assigned;
     uint16_t request_sequence;
 
     // 当前请求重试次数
@@ -158,6 +176,10 @@ typedef struct
     // 最近一次已完成请求的结果
     ConfigResult_t last_result;
 
+    // 各调用方保留自己的最近一次结果，内部恢复请求不会覆盖这些字段。
+    ConfigResult_t last_touch_result;
+    ConfigResult_t last_host_result;
+
 } ConfigSnapshot_t;
 
 
@@ -165,6 +187,13 @@ ProjectError_t Service_Config_Start(void);
 
 //配置请求提交
 ProjectError_t Service_Config_Submit(const ConfigRequest_t *request);
+
+// 每个调用方同一时间跟踪一笔请求。提交成功时返回非零请求 ID。
+ProjectError_t Service_Config_SubmitTracked(
+    const ConfigRequest_t *request,
+    ConfigSource_t source,
+    uint32_t *out_request_id
+);
 
 //配置应答处理
 ProjectError_t Service_Config_OnResponse(const ConfigResponseRecord_t *record);

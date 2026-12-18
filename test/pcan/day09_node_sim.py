@@ -11,6 +11,8 @@ from day08_sample_sender import message
 # 10 ms 采样和上报，三角波，采集开启。
 QUERY_VALUES = {0x81: 10, 0x82: 10, 0x83: 0, 0x84: 1}
 CASES = ("normal", "wrong", "duplicate", "retry", "late", "silent")
+TOUCH_CASES = ("reject", "delay")
+DELAY_MS = 800  # 单轮超时 1000 ms，四项连续查询留出约 3.2 s 切页时间。
 # D01～D11 每项预期收到的请求帧数（包含首次发送）。
 FAULT_ATTEMPTS = (1, 1, 1, 1, 1, 1, 1, 1, 4, 3, 4)
 REQUEST = struct.Struct("<HBH")
@@ -42,7 +44,7 @@ class Node:
             return
         seq, param, value = REQUEST.unpack(msg.data)
         query = param in QUERY_VALUES
-        target = 20 if self.scenario == "fault" else 10
+        target = 20 if self.scenario == "fault" or self.scenario in TOUCH_CASES else 10
         if not query and (param, value) != (2, target):
             print(f"{now}ms ignore unsupported request {msg.data.hex(' ')}", flush=True)
             return
@@ -58,6 +60,8 @@ class Node:
                 self.fault_attempts.append(0)
                 self.report_ms = value
             else:
+                if self.scenario == "delay":
+                    self.report_ms = value
                 self.case = (CASES[self.settings % len(CASES)]
                              if self.scenario == "cycle" else self.scenario)
                 self.settings += 1
@@ -76,7 +80,13 @@ class Node:
             self.pending.append((now + delay, can_id, payload, self.case))
 
         if query:
-            schedule(20, result=2 if value != 0 else 0)
+            delay = DELAY_MS if self.scenario == "delay" else 20
+            schedule(delay, result=2 if value != 0 else 0)
+        elif self.scenario == "reject":
+            # 仅拒绝上报周期设置，返回原生效值，查询仍正常响应。
+            schedule(200, result=0x03, applied=self.report_ms)
+        elif self.scenario == "delay":
+            schedule(DELAY_MS)
         elif self.scenario == "fault":
             self.fault_attempts[-1] += 1
             if self.case == "D09":
@@ -181,7 +191,7 @@ def dry_run():
     """两个虚拟端点按模拟毫秒时间推进，校验模拟节点的输出。"""
     options = dict(interface="virtual", channel="day09", ignore_config=True)
     with can.Bus(**options) as bus, can.Bus(**options) as gateway:
-        for scenario in ("cycle", "states", "fault"):
+        for scenario in ("cycle", "states", "fault") + TOUCH_CASES:
             node = Node(bus, scenario)
             replies, beats, samples = [], [], []
             expected = []
@@ -217,6 +227,21 @@ def dry_run():
                 expected.extend((i * 6000 + 200, 0x101, (17 + i, 2, 0, 20))
                                 for i in range(1, 7))
                 expected.sort()
+            elif scenario in TOUCH_CASES:
+                # 先查询四项，再改上报周期并回读，覆盖序号回绕。
+                delayed = scenario == "delay"
+                for i, effective in enumerate((10, 10, 0, 1)):
+                    start = i * 900
+                    seq = 65532 + i
+                    requests[start] = (seq, 0x81 + i, 0)
+                    expected.append((start + (800 if delayed else 20),
+                                     (seq, 0x81 + i, 0, effective)))
+                requests[3600] = (0, 2, 20)
+                requests[4500] = (1, 0x82, 0)
+                if delayed:
+                    expected.extend([(4400, (0, 2, 0, 20)), (5300, (1, 0x82, 0, 20))])
+                else:
+                    expected.extend([(3800, (0, 2, 3, 10)), (4520, (1, 0x82, 0, 10))])
             else:
                 for i, effective in enumerate((10, 10, 0, 1)):
                     t = 6010 + 40 * i
@@ -224,7 +249,8 @@ def dry_run():
                     expected.append((t + 20, (i + 1, 0x81 + i, 0, effective)))
                 requests[6200] = (5, 0x84, 1)
                 expected.append((6220, (5, 0x84, 2, 1)))
-            end = {"cycle": 36000, "states": 8000, "fault": 66000}[scenario]
+            end = {"cycle": 36000, "states": 8000, "fault": 66000,
+                   "reject": 6000, "delay": 6000}[scenario]
             for now in range(0, end, 10):
                 if now in requests:
                     gateway.send(frame(0x081, REQUEST.pack(*requests[now])))
@@ -253,8 +279,11 @@ def dry_run():
             if beats != [(t, 1) for t in range(0, end, 1000)
                          if scenario != "states" or not 3000 <= t < 6000]:
                 raise ValueError("Heartbeat timing mismatch")
-            if samples != [t for t in range(0, end, 20 if scenario == "fault" else 10)
-                           if scenario != "states" or not 1500 <= t < 2000]:
+            expected_samples = [t for t in range(0, end, 20 if scenario == "fault" else 10)
+                                if scenario != "states" or not 1500 <= t < 2000]
+            if scenario == "delay":
+                expected_samples = list(range(0, 3600, 10)) + list(range(3600, end, 20))
+            if samples != expected_samples:
                 raise ValueError("Sample timing mismatch")
             print(f"PASS {scenario}: samples={len(samples)} HB={len(beats)} replies={len(replies)}")
 
@@ -265,8 +294,10 @@ if __name__ == "__main__":
     mode.add_argument("--dry-run", action="store_true", help="虚拟总线自检（默认）")
     mode.add_argument("--pcan", action="store_true", help="连接 PCAN 并发送模拟帧")
     parser.add_argument("--channel", default="PCAN_USBBUS1")
-    parser.add_argument("--scenario", choices=("cycle", "states", "fault") + CASES, default="cycle",
-                        help="cycle 轮换六种应答，states 注入采样和心跳中断，fault 执行 D01～D11")
+    parser.add_argument("--scenario", choices=("cycle", "states", "fault") + CASES + TOUCH_CASES,
+                        default="cycle",
+                        help="cycle 轮换六种应答，states 注入采样和心跳中断，fault 执行 D01～D11，"
+                             "reject 拒绝设置上报周期 20 ms，delay 延迟 800 ms 应答查询和上报周期 20 ms 设置")
     parser.add_argument("--duration", type=int, help="实物模式运行秒数，fault 默认 90，其余 45")
     args = parser.parse_args()
     if args.duration is None:

@@ -315,6 +315,10 @@ static ConfigNvsRecord_t fault_original;
 // 下一个请求序号
 static uint16_t next_request_sequence =
     CONFIG_INITIAL_SEQUENCE;
+
+// 由 config_mutex 保护。0 保留给界面的空闲状态。
+static uint32_t next_request_id = 1U;
+
 // 当前请求编码后的 CAN 帧
 static CanFrame_t current_request_frame = {0};
 // 当前发送等待开始时间
@@ -328,6 +332,10 @@ static bool invalidate_pending = false;
 // 保护初始化状态及离线事件
 static portMUX_TYPE config_event_lock =
     portMUX_INITIALIZER_UNLOCKED;
+
+
+static bool Config_HasInvalidateEvent(void);
+
 
 //日志输出
 static void Config_Log(const char *format, ...)
@@ -892,8 +900,8 @@ static void Config_RestoreOnResult(
     {
         Config_Log(
             "NVS restore request failed "
-            "Seq=%u Param=0x%02X State=%s",
-            (unsigned int)result->request_sequence,
+            "Req=%" PRIu32 " Param=0x%02X State=%s",
+            result->request_id,
             (unsigned int)result->parameter_id,
             Service_Config_StateToString(result->state)
         );
@@ -1068,7 +1076,10 @@ ProjectError_t Service_Config_GetSnapshot(ConfigSnapshot_t *out_snapshot)
     *out_snapshot = config_snapshot;
 
     // 普通请求在排队、初始化或上电恢复期间均不能提交。
-    out_snapshot->busy = request_reserved || restore_reserved;
+    out_snapshot->busy = request_reserved ||
+                         restore_reserved ||
+                         recovery_query != 0U ||
+                         Config_HasInvalidateEvent();
 
     xSemaphoreGive(config_mutex);
 
@@ -1118,78 +1129,116 @@ ProjectError_t Service_Config_GetConfirmed(ConfigConfirmed_t *out_confirmed)
     return PROJECT_OK;
 }
 
+static const char *Config_SourceToString(ConfigSource_t source)
+{
+    switch (source)
+    {
+        case CONFIG_SOURCE_TOUCH:
+            return "TOUCH";
+
+        case CONFIG_SOURCE_HOST:
+            return "HOST";
+
+        case CONFIG_SOURCE_NODE_RECOVERY:
+            return "NODE_RECOVERY";
+
+        case CONFIG_SOURCE_NVS_RESTORE:
+            return "NVS_RESTORE";
+
+        default:
+            return "LEGACY";
+    }
+}
+
 //配置请求统一提交入口
 static ProjectError_t Config_SubmitRequest(
     const ConfigRequest_t *request,
-    bool internal_request)
+    ConfigSource_t source,
+    uint32_t *out_request_id)
 {
-    /* ---------- 1. 检查请求参数 ---------- */
+    if (out_request_id != NULL)
+    {
+        *out_request_id = 0U;
+    }
 
     if (!Config_IsValidRequest(request))
     {
         return PROJECT_ERR_INVALID_ARG;
     }
 
-    /* ---------- 2. 检查配置服务初始化状态 ---------- */
-
     if (!Config_IsReady())
     {
         return PROJECT_ERR_UNAVAILABLE;
     }
 
-    /* ---------- 3. 获取请求入口保护锁 ---------- */
-
     if (xSemaphoreTake(config_mutex, 0U) != pdTRUE)
     {
         return PROJECT_ERR_BUSY;
     }
+    const bool internal_request =
+        source == CONFIG_SOURCE_NODE_RECOVERY ||
+        source == CONFIG_SOURCE_NVS_RESTORE;
 
-    /* ---------- 4. 检查请求入口占用状态 ---------- */
-
-    if (request_reserved ||
-        (!internal_request && restore_reserved))
+    if (request_reserved || Config_HasInvalidateEvent() ||
+        (!internal_request && (restore_reserved || recovery_query != 0U)))
     {
         xSemaphoreGive(config_mutex);
-
         return PROJECT_ERR_BUSY;
     }
 
-    /* ---------- 5. 提前占用请求入口 ---------- */
+    ConfigRequest_t queued_request = *request;
+    queued_request.source = source;
+    queued_request.request_id = next_request_id;
 
     request_reserved = true;
 
-    /* ---------- 6. 提交请求副本 ---------- */
-
-    if (xQueueSend(
-            request_queue,
-            request,
-            0U
-        ) != pdPASS)
+    if (xQueueSend(request_queue, &queued_request, 0U) != pdPASS)
     {
         request_reserved = false;
-
         xSemaphoreGive(config_mutex);
-
         return PROJECT_ERR_BUSY;
     }
 
+    if (++next_request_id == 0U)
+    {
+        next_request_id = 1U;
+    }
+
+    if (out_request_id != NULL)
+    {
+        *out_request_id = queued_request.request_id;
+    }
+
     xSemaphoreGive(config_mutex);
-
-    /* ---------- 7. 唤醒配置任务 ---------- */
-
     xTaskNotifyGive(config_task_handle);
 
     return PROJECT_OK;
 }
 
-//普通业务配置请求提交
-ProjectError_t Service_Config_Submit(
-    const ConfigRequest_t *request)
+ProjectError_t Service_Config_Submit(const ConfigRequest_t *request)
 {
-    return Config_SubmitRequest(
-        request,
-        false
-    );
+    return Config_SubmitRequest(request, CONFIG_SOURCE_LEGACY, NULL);
+}
+
+
+//普通业务配置请求提交
+ProjectError_t Service_Config_SubmitTracked(
+    const ConfigRequest_t *request,
+    ConfigSource_t source,
+    uint32_t *out_request_id)
+{
+    if (out_request_id == NULL)
+    {
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    if (source != CONFIG_SOURCE_TOUCH && source != CONFIG_SOURCE_HOST)
+    {
+        *out_request_id = 0U;
+        return PROJECT_ERR_INVALID_ARG;
+    }
+
+    return Config_SubmitRequest(request, source, out_request_id);
 }
 
 //配置应答转交
@@ -1294,6 +1343,8 @@ static void Config_InvalidateConfirmed(void)
 
     confirmed_config.version++;
 
+    recovery_query = CAN_CONFIG_QUERY_SAMPLE_PERIOD;
+
     portENTER_CRITICAL(&config_event_lock);
     invalidate_pending = false;
     portEXIT_CRITICAL(&config_event_lock);
@@ -1382,129 +1433,127 @@ static void Config_UpdateConfirmed(const CanConfigResponse_t *response)
 static void Config_FinishRequest(
     ConfigState_t final_state,
     ProjectError_t error_code,
-    const ConfigResponseRecord_t *record
-)
+    const ConfigResponseRecord_t *record)
 {
-    ConfigResult_t result = {0};
+    const ConfigRequest_t *request = &config_context.request;
 
-    // 保存请求基本信息
-    result.valid = true;
+    ConfigResult_t result = {
+        .valid = true,
+        .source = request->source,
+        .request_id = request->request_id,
+        .node_id = request->node_id,
+        .request_sequence_assigned = config_context.request_sequence_assigned,
+        .request_sequence = config_context.request_sequence,
+        .parameter_id = request->parameter_id,
+        .requested_value = request->value,
+        .error_code = error_code,
+        .state = final_state,
+        .retry_count = config_context.retry_count,
+        .complete_time_ms = Platform_GetUptimeMs()
+    };
 
-    result.node_id =
-        config_context.request.node_id;
-
-    result.request_sequence =
-        config_context.request_sequence;
-
-    result.parameter_id =
-        config_context.request.parameter_id;
-
-    result.requested_value =
-        config_context.request.value;
-
-    result.retry_count =
-        config_context.retry_count;
-
-    result.state = final_state;
-
-    result.error_code = error_code;
-
-    result.complete_time_ms = Platform_GetUptimeMs();
-
-    // 如果存在有效匹配应答，保存节点返回结果
     if (record != NULL)
     {
         result.response_valid = true;
-
-        result.result_code =
-            record->response.result_code;
-
-        result.effective_value =
-            record->response.effective_period_ms;
+        result.result_code = record->response.result_code;
+        result.effective_value = record->response.effective_period_ms;
     }
 
-    // 更新运行上下文
     config_context.state = final_state;
-
     config_context.busy = false;
-
     config_context.last_result = result;
-
-    /* ---------- NVS 恢复结果与业务保存分流 ---------- */
 
     if (restore_request_active)
     {
-        /* 内部恢复请求只推进恢复流程 */
         Config_RestoreOnResult(&result);
     }
     else if (!CONFIG_DEBUG_LOG_ENABLE && !Config_HasInvalidateEvent())
     {
-        /* 只有普通业务设置成功后才允许持久化 */
+        // 保存函数继续检查成功应答、设置操作、实际生效值和变化量。
         Config_NvsSaveConfirmed(&result);
     }
 
-    // 失败即结束本轮，不能用新序号绕过重试上限。
-    if (recovery_query != 0U && result.parameter_id == recovery_query)
-    {
-        if (final_state != CONFIG_STATE_SUCCESS ||
-            recovery_query == CAN_CONFIG_QUERY_ENABLED)
-        {
-            recovery_query = 0U;
-        }
-        else
-        {
-            recovery_query++;
-        }
-    }
+    const bool node_recovery = result.source == CONFIG_SOURCE_NODE_RECOVERY;
 
-    /* 原有恢复查询失败时，不能继续上电配置恢复 */
-    if (restore_stage == CONFIG_RESTORE_WAIT_NODE &&
-        (result.parameter_id & CAN_CONFIG_QUERY_FLAG) != 0U &&
+    if (node_recovery &&
+        restore_stage == CONFIG_RESTORE_WAIT_NODE &&
         final_state != CONFIG_STATE_SUCCESS)
     {
-        Config_RestoreFinish(
-            false,
-            "NodeRecoveryQueryFailed"
-        );
+        Config_RestoreFinish(false, "NodeRecoveryQueryFailed");
     }
 
-    // 同时发布结果并释放请求入口
-    if (xSemaphoreTake(config_mutex, portMAX_DELAY)
-        == pdTRUE)
+    if (xSemaphoreTake(config_mutex, portMAX_DELAY) == pdTRUE)
     {
+        if (node_recovery && recovery_query != 0U &&
+            result.parameter_id == recovery_query)
+        {
+            if (final_state != CONFIG_STATE_SUCCESS ||
+                recovery_query == CAN_CONFIG_QUERY_ENABLED)
+            {
+                recovery_query = 0U;
+            }
+            else
+            {
+                recovery_query++;
+            }
+        }
+
+        if (result.source == CONFIG_SOURCE_TOUCH)
+        {
+            config_context.last_touch_result = result;
+        }
+        else if (result.source == CONFIG_SOURCE_HOST)
+        {
+            config_context.last_host_result = result;
+        }
+
         config_snapshot = config_context;
-
         request_reserved = false;
-
         xSemaphoreGive(config_mutex);
     }
 
-    // 在互斥锁外输出日志
-    if (result.response_valid)
+    if (!result.request_sequence_assigned)
+    {
+        Config_Log(
+            "%s Node=%u Seq=unassigned Param=0x%02X"
+            " Error=%d Source=%s Req=%" PRIu32,
+            Service_Config_StateToString(final_state),
+            (unsigned int)result.node_id,
+            (unsigned int)result.parameter_id,
+            (int)result.error_code,
+            Config_SourceToString(result.source),
+            result.request_id
+        );
+    }
+    else if (result.response_valid)
     {
         Config_Log(
             "%s Node=%u Seq=%u Param=0x%02X"
-            " Result=0x%02X Effective=%u Retry=%u",
+            " Result=0x%02X Effective=%u Retry=%u Source=%s Req=%" PRIu32,
             Service_Config_StateToString(final_state),
             (unsigned int)result.node_id,
             (unsigned int)result.request_sequence,
             (unsigned int)result.parameter_id,
             (unsigned int)result.result_code,
             (unsigned int)result.effective_value,
-            (unsigned int)result.retry_count
+            (unsigned int)result.retry_count,
+            Config_SourceToString(result.source),
+            result.request_id
         );
     }
     else
     {
         Config_Log(
             "%s Node=%u Seq=%u Param=0x%02X"
-            " Error=%d Retry=%u",
+            " Error=%d Retry=%u Source=%s Req=%" PRIu32,
             Service_Config_StateToString(final_state),
             (unsigned int)result.node_id,
             (unsigned int)result.request_sequence,
             (unsigned int)result.parameter_id,
             (int)result.error_code,
-            (unsigned int)result.retry_count
+            (unsigned int)result.retry_count,
+            Config_SourceToString(result.source),
+            result.request_id
         );
     }
 }
@@ -1567,21 +1616,39 @@ static void Config_StartRequest(const ConfigRequest_t *request)
 
     config_context.state = CONFIG_STATE_WAIT_TX;
 
-    // 2. 分配 16 位请求序号
-    config_context.request_sequence =
-        next_request_sequence;
-
-    // uint16_t 自然回绕
-    next_request_sequence++;
-
-    // 3. 清除本次请求的重试记录
+    // 2. 清除上一笔请求的序号和重试记录
+    config_context.request_sequence_assigned = false;
+    config_context.request_sequence = 0U;
     config_context.retry_count = 0U;
 
-    // 4. 保存首次提交时间
+    // 3. 保存首次提交时间
     config_context.submit_time_ms =
         Platform_GetUptimeMs();
 
     config_context.last_tx_time_ms = 0U;
+
+    if (Config_HasInvalidateEvent() ||
+        (recovery_query != 0U &&
+         request->source != CONFIG_SOURCE_NODE_RECOVERY))
+    {
+        Config_FinishRequest(CONFIG_STATE_FAILED, PROJECT_ERR_BUSY, NULL);
+        return;
+    }
+
+    // 4. 检查通过后分配 CAN 序号，uint16_t 自然回绕。
+    config_context.request_sequence = next_request_sequence++;
+    config_context.request_sequence_assigned = true;
+
+    Config_Log(
+        "START Node=%u Seq=%u Param=0x%02X Source=%s Req=%" PRIu32
+        " Value=%u",
+        (unsigned int)request->node_id,
+        (unsigned int)config_context.request_sequence,
+        (unsigned int)request->parameter_id,
+        Config_SourceToString(request->source),
+        request->request_id,
+        (unsigned int)request->value
+    );
 
     // 5. 构造公共协议请求结构
     protocol_request.request_sequence =
@@ -1685,7 +1752,7 @@ static bool Config_IsLastResultResponse(const ConfigResponseRecord_t *record)
     const ConfigResult_t *last =
         &config_context.last_result;
 
-    if (!last->valid)
+    if (!last->valid || !last->request_sequence_assigned)
     {
         return false;
     }
@@ -2092,7 +2159,8 @@ static void ConfigTest_Process(ConfigTestContext_t *test, uint64_t now_ms)
     if (test->waiting_result)
     {
         const ConfigResult_t *result = &config_context.last_result;
-        if (!result->valid || result->request_sequence != test->request_sequence)
+        if (!result->valid || !result->request_sequence_assigned ||
+            result->request_sequence != test->request_sequence)
         {
             ConfigTest_Finish(test, "RequestSequenceMismatch");
             return;
@@ -2471,10 +2539,7 @@ static void Config_RestoreProcess(void)
 
     /* ---------- 8. 复用现有配置请求入口 ---------- */
 
-    ret = Config_SubmitRequest(
-        &request,
-        true
-    );
+    ret = Config_SubmitRequest(&request, CONFIG_SOURCE_NVS_RESTORE, NULL);
 
     if (ret == PROJECT_ERR_BUSY)
     {
@@ -2647,7 +2712,6 @@ static void ConfigTask(void *arg)
                 ConfigTest_Finish(&day10_test, "NodeOfflineOrRestarted");
             }
 #endif
-            Config_InvalidateConfirmed();
 
             /* 节点离线时终止已开始的 NVS 恢复 */
             if (restore_stage == CONFIG_RESTORE_WRITE ||
@@ -2668,7 +2732,7 @@ static void ConfigTask(void *arg)
                     NULL
                 );
             }
-            recovery_query = CAN_CONFIG_QUERY_SAMPLE_PERIOD;
+            Config_InvalidateConfirmed();
         }
         // 2. 处理 CAN 发送结果
         while (xQueueReceive(
@@ -2719,10 +2783,7 @@ static void ConfigTask(void *arg)
                 .parameter_id = recovery_query,
                 .value = 0U
             };
-            (void)Config_SubmitRequest(
-                &query,
-                true
-            );
+            (void)Config_SubmitRequest(&query, CONFIG_SOURCE_NODE_RECOVERY, NULL);
         }
 
 #if CONFIG_PERIODIC_TEST
@@ -2868,6 +2929,8 @@ ProjectError_t Service_Config_Start(void)
     // 4. 初始化请求管理变量
     next_request_sequence =
         CONFIG_INITIAL_SEQUENCE;
+
+    next_request_id = 1U;
 
     current_request_frame = (CanFrame_t){0};
 
